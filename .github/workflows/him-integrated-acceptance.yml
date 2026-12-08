@@ -1,7 +1,7 @@
 name: Home Internet Match - integrated commercial, geographic and SEO acceptance
 on:
   push:
-    branches: [him-integrated-acceptance-2026-12-08, him-compact-checkout-consent-2026-12-08]
+    branches: [main]
 permissions:
   contents: read
 jobs:

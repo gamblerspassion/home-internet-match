@@ -1,7 +1,7 @@
 name: Home Internet Match - isolated production publication rehearsal
 on:
   push:
-    branches: [him-release-readiness-2026-12-08]
+    branches: [main]
 permissions:
   contents: read
 jobs:

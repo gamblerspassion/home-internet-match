@@ -1,7 +1,7 @@
 name: Home Internet Match - production preparation source acceptance
 on:
   push:
-    branches: [him-production-preparation-2026-12-08]
+    branches: [main]
 permissions:
   contents: read
 jobs:
@@ -19,7 +19,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Source-only production and shared receiver tests
+      - name: Source-only production and receiver regression tests
         run: |
           set -euo pipefail
           mkdir -p evidence
