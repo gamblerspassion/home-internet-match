@@ -9,3 +9,6 @@
 - Latest pre-migration integrated acceptance: run 48103216661, artifact 16190905688.
 - First homepage-card candidate at 346ff96ee25c164853296ec0ef02feb12264c82b passed workflow 48162807409; artifact 16216778702. Actual screenshot inspection found desktop unused fourth track, wrapped numeric monthly prices, and poor contrast in the additional-provider heading. Do not deploy that revision.
 - Corrective scope: preserve original homepage and static geographic pages; only style the dynamic ZIP/geographic shopping renderer to match homepage provider-card style. All plan details remain on demand. Preserve research, links, offer/coverage data, ranking, checkout, contact and receiver. No production change pending fresh visual evidence.
+
+## Owner's exact deployed reproduction
+`/internet-providers/cincinnati-oh/?zip=45238` uses GeographicZipOffers → ProviderSearch → static-market, hiding static area cards and auto-expanding the first dynamic provider in main. Added explicit four-viewport tests for the exact URL and homepage navigation to it, five provider cards, Spectrum $30/100 Mbps, three plans available on demand, preserved selected ZIP and provider at checkout, no auto-expanded plans. Existing main remains unchanged pending rendered proof.
