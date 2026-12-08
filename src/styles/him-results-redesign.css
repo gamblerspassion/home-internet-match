@@ -1,0 +1,57 @@
+/* Independent HIM shopping-results design. Scoped to ZIP shopping and local geographic results; homepage, checkout and contact excluded. */
+body#i4a-marketplace #ps-root:is([data-search-mode="zip-results"],[data-search-mode="geographic"]) #ps-results.ps-marketplace{
+  background:#f3f7fb!important;color:#102d53!important;border:1px solid #d7e4ef!important;border-radius:18px!important;padding:clamp(12px,2.2vw,26px)!important;box-shadow:none!important
+}
+body#i4a-marketplace #ps-root:is([data-search-mode="zip-results"],[data-search-mode="geographic"]) #ps-results.ps-marketplace :is(.ps-result-count,.ps-shop-toolbar label,.ps-offer-group>h3,.ps-plan-lineup){color:#0b2d6b!important;-webkit-text-fill-color:#0b2d6b!important}
+body#i4a-marketplace #ps-root:is([data-search-mode="zip-results"],[data-search-mode="geographic"]) #ps-results.ps-marketplace .ps-offer-group>h3{display:block!important;font-size:clamp(20px,2.2vw,27px)!important;letter-spacing:-.035em!important;margin:10px 0 3px!important}
+body#i4a-marketplace #ps-root:is([data-search-mode="zip-results"],[data-search-mode="geographic"]) #ps-results.ps-marketplace .ps-tech-filter{background:white!important;color:#0b2d6b!important;border:1px solid #bdcfe2!important;border-radius:20px!important}
+body#i4a-marketplace #ps-root:is([data-search-mode="zip-results"],[data-search-mode="geographic"]) #ps-results.ps-marketplace .ps-tech-filter[aria-pressed="true"]{background:#0b2d6b!important;color:white!important;border-color:#0b2d6b!important}
+body#i4a-marketplace #ps-root:is([data-search-mode="zip-results"],[data-search-mode="geographic"]) #ps-results.ps-marketplace .ps-row.ps-plan-first-row{
+ display:grid!important;grid-template-columns:minmax(90px,140px) minmax(0,1fr) minmax(160px,1fr) minmax(140px,180px)!important;gap:12px 20px!important;background:white!important;color:#0b2d6b!important;border:1px solid #cddbea!important;border-radius:14px!important;padding:clamp(13px,2vw,22px)!important;box-shadow:none!important
+}
+body#i4a-marketplace #ps-root:is([data-search-mode="zip-results"],[data-search-mode="geographic"]) #ps-results.ps-marketplace .ps-logo{background:white!important;border:0!important;max-width:140px!important;height:65px!important;object-fit:contain!important;padding:4px!important}
+body#i4a-marketplace #ps-root:is([data-search-mode="zip-results"],[data-search-mode="geographic"]) #ps-results.ps-marketplace :is(.ps-provider-link,.ps-price-value,.ps-speed-value){color:#0b2d6b!important;-webkit-text-fill-color:#0b2d6b!important}
+body#i4a-marketplace #ps-root:is([data-search-mode="zip-results"],[data-search-mode="geographic"]) #ps-results.ps-marketplace :is(.ps-info p,.ps-price-label,.ps-offer-terms,.ps-offer-terms summary,.ps-offer-terms p,.ps-coverage-inline,.ps-other-options>p){color:#43536b!important;-webkit-text-fill-color:#43536b!important}
+body#i4a-marketplace #ps-root:is([data-search-mode="zip-results"],[data-search-mode="geographic"]) #ps-results.ps-marketplace .ps-metrics{background:#f0f6fc!important;padding:10px!important;border-radius:9px!important;border:0!important}
+body#i4a-marketplace #ps-root:is([data-search-mode="zip-results"],[data-search-mode="geographic"]) #ps-results.ps-marketplace .ps-card-actions .ps-direct-order{background:#087d35!important;border:1px solid #087d35!important;color:white!important;order:-1}
+body#i4a-marketplace #ps-root:is([data-search-mode="zip-results"],[data-search-mode="geographic"]) #ps-results.ps-marketplace .ps-card-actions .ps-view-plans{background:white!important;border:1px solid #7896bc!important;color:#0b2d6b!important}
+body#i4a-marketplace #ps-root:is([data-search-mode="zip-results"],[data-search-mode="geographic"]) #ps-results.ps-marketplace .ps-plans{grid-column:1/-1!important;min-width:0!important;border-top:1px solid #dce7f1!important;padding-top:10px!important}
+body#i4a-marketplace #ps-root:is([data-search-mode="zip-results"],[data-search-mode="geographic"]) #ps-results.ps-marketplace .ps-plan-lineup{background:none!important;padding:0!important;margin:0 0 10px!important;font-size:13px!important}
+body#i4a-marketplace #ps-root:is([data-search-mode="zip-results"],[data-search-mode="geographic"]) #ps-results.ps-marketplace .him-results-plan-grid,
+body#i4a-marketplace [data-him-results] .him-results-inline-grid{
+ display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr))!important;gap:10px!important;align-items:stretch!important;min-width:0!important
+}
+body#i4a-marketplace #ps-root:is([data-search-mode="zip-results"],[data-search-mode="geographic"]) #ps-results.ps-marketplace .him-results-plan-grid .ps-plan-row{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:8px!important;padding:14px!important;margin:0!important;min-width:0!important;border:1px solid #ccdaea!important;border-top:3px solid #087d35!important;border-radius:10px!important;background:#fff!important;color:#0b2d6b!important;box-shadow:0 2px 8px #0b2d6b0a!important
+}
+body#i4a-marketplace #ps-root:is([data-search-mode="zip-results"],[data-search-mode="geographic"]) #ps-results.ps-marketplace .him-results-plan-grid .ps-plan-identity{padding:0!important;min-height:0!important;display:flex!important;flex-direction:column!important;gap:4px!important}
+body#i4a-marketplace #ps-root:is([data-search-mode="zip-results"],[data-search-mode="geographic"]) #ps-results.ps-marketplace .him-results-plan-grid .ps-speed-mark{display:none!important}
+body#i4a-marketplace #ps-root:is([data-search-mode="zip-results"],[data-search-mode="geographic"]) #ps-results.ps-marketplace .him-results-plan-grid .ps-plan-identity strong{color:#43536b!important;font-size:12px!important;line-height:1.3!important}
+body#i4a-marketplace #ps-root:is([data-search-mode="zip-results"],[data-search-mode="geographic"]) #ps-results.ps-marketplace .him-results-plan-grid .ps-plan-identity p{font-size:clamp(17px,2vw,23px)!important;line-height:1.16!important;font-weight:800!important;color:#0b2d6b!important;overflow-wrap:anywhere!important}
+body#i4a-marketplace #ps-root:is([data-search-mode="zip-results"],[data-search-mode="geographic"]) #ps-results.ps-marketplace .him-results-plan-grid .ps-plan-cost{min-width:0!important;display:block!important}
+body#i4a-marketplace #ps-root:is([data-search-mode="zip-results"],[data-search-mode="geographic"]) #ps-results.ps-marketplace .him-results-plan-grid .ps-plan-cost p{font-size:clamp(21px,2.5vw,30px)!important;text-align:left!important;line-height:1.2!important;font-weight:800!important;color:#075fce!important;overflow-wrap:anywhere!important}
+body#i4a-marketplace #ps-root:is([data-search-mode="zip-results"],[data-search-mode="geographic"]) #ps-results.ps-marketplace .him-results-plan-grid .ps-plan-unit{font-size:11px!important;color:#43536b!important;white-space:nowrap}
+body#i4a-marketplace #ps-root:is([data-search-mode="zip-results"],[data-search-mode="geographic"]) #ps-results.ps-marketplace .him-results-plan-grid .ps-plan-row>.btn{background:#087d35!important;border:1px solid #087d35!important;color:white!important;width:100%!important;min-width:0!important;min-height:44px!important;order:3;margin-top:auto!important}
+body#i4a-marketplace #ps-root:is([data-search-mode="zip-results"],[data-search-mode="geographic"]) #ps-results.ps-marketplace .him-results-plan-grid .ps-plan-disclosure{order:2;min-width:0!important;margin:0!important;overflow-wrap:anywhere!important}
+body#i4a-marketplace #ps-root:is([data-search-mode="zip-results"],[data-search-mode="geographic"]) #ps-results.ps-marketplace .him-results-plan-grid .ps-plan-disclosure :is(summary,p,li){color:#43536b!important;font-size:12px!important;-webkit-text-fill-color:#43536b!important}
+body#i4a-marketplace [data-him-results] #static-providers{background:#f3f7fb!important;color:#0b2d6b!important;max-width:none!important;border:1px solid #d7e4ef!important;border-radius:18px!important;padding:clamp(12px,2vw,24px)!important}
+body#i4a-marketplace [data-him-results] #static-providers>.flex.flex-col{display:flex!important;flex-direction:column!important;gap:12px!important}
+body#i4a-marketplace [data-him-results] #static-providers :is(.local-offers-heading h2,.local-offers-heading span,.local-offers-note){color:#0b2d6b!important;-webkit-text-fill-color:#0b2d6b!important}
+body#i4a-marketplace [data-him-results] .him-results-inline-grid{margin:0 0 18px!important}
+body#i4a-marketplace [data-him-results] .him-results-inline-grid .plan-card{display:flex!important;flex-direction:column!important;gap:6px!important;min-width:0!important;background:white!important;border:1px solid #ccdaea!important;border-top:3px solid #087d35!important;border-radius:10px!important;padding:14px!important;color:#0b2d6b!important;box-shadow:none!important}
+body#i4a-marketplace [data-him-results] .him-results-inline-grid .plan-card :is(.plan-name,.plan-speed,.plan-price,.plan-speed-unit,.plan-features,.plan-original-price){color:#0b2d6b!important;-webkit-text-fill-color:#0b2d6b!important;overflow-wrap:anywhere!important}
+body#i4a-marketplace [data-him-results] .him-results-inline-grid .plan-card .plan-price{color:#075fce!important;-webkit-text-fill-color:#075fce!important;font-size:clamp(22px,2.5vw,30px)!important}
+body#i4a-marketplace [data-him-results] .him-results-inline-grid .plan-card .btn{background:#087d35!important;color:white!important;border-color:#087d35!important;margin-top:auto!important;min-height:44px!important}
+@media(max-width:800px){
+ body#i4a-marketplace #ps-root:is([data-search-mode="zip-results"],[data-search-mode="geographic"]) #ps-results.ps-marketplace .ps-row.ps-plan-first-row{grid-template-columns:minmax(76px,30%) minmax(0,1fr)!important;gap:9px 12px!important}
+ body#i4a-marketplace #ps-root:is([data-search-mode="zip-results"],[data-search-mode="geographic"]) #ps-results.ps-marketplace :is(.ps-metrics,.ps-card-actions){grid-column:1/-1!important}
+ body#i4a-marketplace #ps-root:is([data-search-mode="zip-results"],[data-search-mode="geographic"]) #ps-results.ps-marketplace .ps-card-actions{display:grid!important;grid-template-columns:1fr 1fr!important}
+ body#i4a-marketplace #ps-root:is([data-search-mode="zip-results"],[data-search-mode="geographic"]) #ps-results.ps-marketplace .him-results-plan-grid,
+ body#i4a-marketplace [data-him-results] .him-results-inline-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,134px),1fr))!important;gap:8px!important}
+ body#i4a-marketplace #ps-root:is([data-search-mode="zip-results"],[data-search-mode="geographic"]) #ps-results.ps-marketplace .him-results-plan-grid .ps-plan-row,
+ body#i4a-marketplace [data-him-results] .him-results-inline-grid .plan-card{padding:10px!important}
+}
+@media(max-width:359px){
+ body#i4a-marketplace #ps-root:is([data-search-mode="zip-results"],[data-search-mode="geographic"]) #ps-results.ps-marketplace .him-results-plan-grid,
+ body#i4a-marketplace [data-him-results] .him-results-inline-grid{grid-template-columns:minmax(0,1fr)!important}
+}

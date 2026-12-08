@@ -202,7 +202,7 @@ const badgeLabels: Record<string, string> = {
 </div>
 
 {showPlans && (
-  <div class="grid grid-3" style="margin-top: var(--space-md); margin-bottom: var(--space-lg);">
+  <div class="grid grid-3 him-results-inline-grid" style="margin-top: var(--space-md); margin-bottom: var(--space-lg);">
     {provider.plans.map((plan, i) => (
       <div class={`plan-card ${!provider.marketEvidence && i === Math.floor(provider.plans.length / 2) ? 'plan-card--featured gradient-border' : ''}`}>
         <div class="plan-name">{plan.name}</div>
