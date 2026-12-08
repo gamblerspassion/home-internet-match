@@ -21,6 +21,9 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci --no-audit --no-fund
+      - name: Verify unchanged source content, checkout and receiver
+        run: |
+          node --test qa/him-original-checkout-contract.test.mjs qa/him-fin-bridge.test.mjs qa/him-publication-mode.test.mjs qa/him-local-buying-highlights.test.mjs qa/him-geographic-comparison.test.mjs
       - run: npm run build
       - run: npm install --no-save --package-lock=false --no-audit --no-fund playwright && npx playwright install --with-deps chromium
       - name: Verify actual ZIP shopping layout without sending submissions
@@ -32,6 +35,8 @@ jobs:
           trap 'kill "$pid" 2>/dev/null || true' EXIT
           for i in $(seq 1 60); do if curl --fail --silent http://127.0.0.1:4173/ -o /dev/null; then break; fi; sleep 2; done
           node qa/him-results-redesign.mjs
+          node qa/him-exact-geographic-browser.mjs
+          node qa/him-approved-visual.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -55,3 +55,33 @@ body#i4a-marketplace [data-him-results] .him-results-inline-grid .plan-card .btn
  body#i4a-marketplace #ps-root:is([data-search-mode="zip-results"],[data-search-mode="geographic"]) #ps-results.ps-marketplace .him-results-plan-grid,
  body#i4a-marketplace [data-him-results] .him-results-inline-grid{grid-template-columns:minmax(0,1fr)!important}
 }
+
+/* Second visual pass: no inherited grid placement, no clipped logos, compact plan-first header. */
+body#i4a-marketplace #ps-root:is([data-search-mode="zip-results"],[data-search-mode="geographic"]) #ps-results.ps-marketplace .ps-row.ps-plan-first-row{
+ grid-template-areas:"logo info metrics actions" "plans plans plans plans"!important;grid-template-rows:auto auto!important;align-items:center!important
+}
+body#i4a-marketplace #ps-root:is([data-search-mode="zip-results"],[data-search-mode="geographic"]) #ps-results.ps-marketplace .ps-row.ps-plan-first-row>.ps-logo{
+ grid-area:logo!important;width:100%!important;max-width:100%!important;min-width:0!important;object-fit:contain!important;justify-self:stretch!important
+}
+body#i4a-marketplace #ps-root:is([data-search-mode="zip-results"],[data-search-mode="geographic"]) #ps-results.ps-marketplace .ps-row.ps-plan-first-row>.ps-info{grid-area:info!important;min-width:0!important;overflow-wrap:anywhere!important}
+body#i4a-marketplace #ps-root:is([data-search-mode="zip-results"],[data-search-mode="geographic"]) #ps-results.ps-marketplace .ps-row.ps-plan-first-row>.ps-metrics{grid-area:metrics!important;min-width:0!important}
+body#i4a-marketplace #ps-root:is([data-search-mode="zip-results"],[data-search-mode="geographic"]) #ps-results.ps-marketplace .ps-row.ps-plan-first-row>.ps-card-actions{grid-area:actions!important;min-width:0!important}
+body#i4a-marketplace #ps-root:is([data-search-mode="zip-results"],[data-search-mode="geographic"]) #ps-results.ps-marketplace .ps-row.ps-plan-first-row>.ps-plans{grid-area:plans!important;border:0!important;background:transparent!important}
+body#i4a-marketplace #ps-root:is([data-search-mode="zip-results"],[data-search-mode="geographic"]) #ps-results.ps-marketplace .ps-row:has(.ps-plans[open])>.ps-metrics{padding:4px 8px!important;background:transparent!important}
+body#i4a-marketplace .zip-plan-workspace .zip-shop-heading h1{font-size:clamp(26px,3vw,42px)!important;line-height:1.12!important;letter-spacing:-.035em!important;min-height:0!important;margin-bottom:6px!important;color:#0b2d6b!important}
+body#i4a-marketplace .zip-plan-workspace .zip-shop-heading{margin-bottom:14px!important}
+body#i4a-marketplace .zip-plan-workspace .zip-shop-heading p{margin:0!important}
+body#i4a-marketplace .local-landing [data-him-results] #static-providers[data-him-zip-provider-count]{max-width:none!important}
+body#i4a-marketplace .local-landing [data-him-results] #static-providers>.flex.flex-col{display:flex!important;flex-direction:column!important}
+body#i4a-marketplace [data-him-results] #static-providers>.flex.flex-col>div.reveal{width:100%!important;min-width:0}
+body#i4a-marketplace [data-him-results] #static-providers .provider-card.i4a-offer-row{margin-bottom:8px!important;border:1px solid #cddbea!important;border-radius:12px!important;box-shadow:none!important;background:#fff!important}
+body#i4a-marketplace [data-him-results] .him-results-inline-grid{padding:0!important;background:transparent!important}
+@media(max-width:800px){
+ body#i4a-marketplace #ps-root:is([data-search-mode="zip-results"],[data-search-mode="geographic"]) #ps-results.ps-marketplace .ps-row.ps-plan-first-row{grid-template-areas:"logo info" "metrics metrics" "actions actions" "plans plans"!important;grid-template-rows:auto auto auto auto!important}
+ body#i4a-marketplace #ps-root:is([data-search-mode="zip-results"],[data-search-mode="geographic"]) #ps-results.ps-marketplace .ps-row.ps-plan-first-row>.ps-logo{height:48px!important;padding:2px!important}
+ body#i4a-marketplace #ps-root:is([data-search-mode="zip-results"],[data-search-mode="geographic"]) #ps-results.ps-marketplace .ps-row:has(.ps-plans[open])>.ps-metrics{padding:0!important}
+ body#i4a-marketplace #ps-root:is([data-search-mode="zip-results"],[data-search-mode="geographic"]) #ps-results.ps-marketplace .him-results-plan-grid .ps-plan-disclosure summary{min-height:32px!important;padding:4px 0!important;justify-content:flex-start!important}
+}
+@media(min-width:360px) and (max-width:599px){
+ body#i4a-marketplace #ps-root:is([data-search-mode="zip-results"],[data-search-mode="geographic"]) #ps-results.ps-marketplace .him-results-plan-grid:has(>.ps-plan-row:nth-child(2))>.ps-plan-row:last-child:nth-child(odd){grid-column:1/-1}
+}
