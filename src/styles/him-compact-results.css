@@ -1,30 +1,42 @@
+/* Phase 1: shared reference rules live in him-approved-identity.css.
+   Only layout adapters and dynamic dialog rules belong here. */
 body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid{
- display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:15px!important;align-items:stretch!important
+ display:grid!important;grid-template-columns:repeat(var(--him-visible-providers,1),minmax(0,1fr))!important;gap:15px!important;align-items:stretch!important
 }
 body#i4a-marketplace #ps-results.ps-marketplace .him-compact-provider-grid> :is(h3,p){grid-column:1/-1}
 body#i4a-marketplace #ps-results.ps-marketplace .him-compact-provider-grid>h3{display:block!important;margin:0 0 2px!important}
-body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid .him-compact-provider{
- display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"logo" "info" "metrics" "actions"!important;grid-template-rows:auto 1fr auto auto!important;gap:9px!important;padding:15px!important;border:1px solid #cbd8e5!important;border-radius:11px!important;background:#fff!important;color:#0b2d6b!important;min-height:0!important;max-width:none!important;margin:0!important;box-shadow:0 2px 7px #061d4c26!important;overflow:visible!important;align-items:stretch!important
+body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid .him-compact-provider{max-width:100%!important;align-content:start!important;align-items:stretch!important;justify-content:stretch!important;position:relative!important}
+body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid .him-compact-provider .pc-col-logo{display:flex!important;flex-direction:column!important;background:white!important;min-width:0!important}
+body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid .him-compact-provider .pc-logo-link{display:flex!important;align-items:center!important}
+body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid .him-compact-provider .pc-col-info{grid-column:1!important;grid-row:2!important;flex-direction:row!important;justify-content:flex-start!important;text-align:left!important;min-width:0!important}
+body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid .him-compact-provider .pc-tags{display:flex!important;flex-wrap:wrap!important;gap:4px!important}
+body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid .him-compact-provider .pc-contract{width:100%;margin:0!important}
+body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid .him-compact-provider .pc-col-metrics{grid-column:1!important;grid-row:3!important;min-width:0!important}
+body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid .him-compact-provider .pc-metric{display:flex!important;flex-direction:column!important;grid-area:auto!important;min-width:0!important}
+body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid .him-compact-provider .pc-metric-value{color:#0b2d6b!important;-webkit-text-fill-color:#0b2d6b!important;align-items:baseline!important;font-weight:400!important}
+body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid .him-compact-provider .pc-metric-value strong{white-space:normal!important;overflow-wrap:anywhere!important}
+body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid .him-compact-provider .him-rate-amount{white-space:nowrap!important;overflow-wrap:normal!important;word-break:normal!important}
+body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid .him-compact-provider .pc-metric-value .pc-metric-unit{white-space:nowrap!important;font-weight:400!important}
+body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid .him-compact-provider .ps-price-label{display:block!important}
+body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid .him-compact-provider .pc-col-actions{grid-column:1!important;grid-row:4!important;justify-self:stretch!important;align-self:end!important;min-width:0!important}
+body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid .him-compact-provider .pc-col-actions :is(a,button){min-width:0!important;margin:0!important;text-decoration:none!important}
+body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid .him-compact-provider .pc-offer-terms{grid-column:1!important;grid-row:5!important;border:0!important;background:white!important}
+body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid .him-compact-provider .pc-offer-terms :is(summary,p){color:#43536b!important;-webkit-text-fill-color:#43536b!important;text-align:left!important;font-size:11px!important}
+body#i4a-marketplace#i4a-marketplace#i4a-marketplace:not([data-him-home]) main .him-standard-provider-card:not(:is(#static-providers,.local-landing .supplemental-shopping) *){max-width:100%!important;align-self:stretch!important}
+body#i4a-marketplace#i4a-marketplace#i4a-marketplace:not([data-him-home]) main .him-standard-provider-card:not(:is(#static-providers,.local-landing .supplemental-shopping) *) .pc-col-info{flex-direction:row!important;justify-content:flex-start!important;align-self:start!important}
+body#i4a-marketplace#i4a-marketplace#i4a-marketplace:not([data-him-home]) main .him-standard-provider-card:not(:is(#static-providers,.local-landing .supplemental-shopping) *) .pc-col-logo{background:white!important}
+body#i4a-marketplace:not([data-him-home]) main :is(.flex.flex-col,.supplemental-offer-grid,.availability-offer-grid):not(:is(#static-providers,.local-landing .supplemental-shopping) *):has(>.him-standard-provider-card,>div>.him-standard-provider-card){display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr))!important;gap:15px!important;align-items:stretch!important}
+body#i4a-marketplace:not([data-him-home]) main :is(.flex.flex-col,.supplemental-offer-grid,.availability-offer-grid):has(>div>.him-standard-provider-card)>div:has(>.him-standard-provider-card){min-width:0!important}
+@media(min-width:1101px){
+ body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid{grid-template-columns:repeat(var(--him-visible-providers,1),minmax(0,1fr))!important}
 }
-body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider>.ps-logo{
- grid-area:logo!important;display:block!important;width:160px!important;max-width:100%!important;height:48px!important;padding:0!important;margin:0!important;object-fit:contain!important;object-position:left center!important;justify-self:start!important;background:white!important
+@media(max-width:1100px){
+ body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid{grid-template-columns:repeat(min(2,var(--him-visible-providers,1)),minmax(0,1fr))!important}
 }
-body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider>.ps-info{grid-area:info!important;grid-column:1!important;grid-row:2!important;min-width:0!important;text-align:left!important;padding:0!important;margin:0!important;align-self:start!important}
-body#i4a-marketplace #ps-results.ps-marketplace .him-compact-provider :is(.ps-provider-link,.ps-info p,.ps-coverage-inline){color:#43536b!important;font-size:13px!important;line-height:1.3!important;-webkit-text-fill-color:#43536b!important}
-body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider>.ps-metrics{
- grid-area:metrics!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important;align-items:end!important;padding:10px!important;background:#f3f6f9!important;border:1px solid #d5e0eb!important;border-radius:7px!important;min-width:0!important;margin:0!important
+@media(max-width:760px){
+ body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid{grid-template-columns:minmax(0,1fr)!important;gap:11px!important}
+ body#i4a-marketplace:not([data-him-home]) main :is(.flex.flex-col,.supplemental-offer-grid,.availability-offer-grid):not(:is(#static-providers,.local-landing .supplemental-shopping) *):has(>.him-standard-provider-card,>div>.him-standard-provider-card){grid-template-columns:minmax(0,1fr)!important;gap:11px!important}
 }
-body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider .ps-rate{display:block!important;grid-area:auto!important;min-width:0!important;text-align:left!important;padding:0!important}
-body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider .ps-speed{display:block!important;grid-area:auto!important;min-width:0!important;text-align:right!important;border-left:1px solid #d5e0eb!important;padding-left:7px!important}
-body#i4a-marketplace #ps-results.ps-marketplace .him-compact-provider :is(.ps-price-label,.ps-price-unit){font-size:11px!important;color:#43536b!important;-webkit-text-fill-color:#43536b!important;white-space:normal!important}
-body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider :is(.ps-price-value,.ps-speed-value){color:#0b2d6b!important;-webkit-text-fill-color:#0b2d6b!important;font-weight:780!important;line-height:1.1!important;font-size:clamp(23px,2vw,30px)!important;overflow-wrap:anywhere!important}
-body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider .ps-speed-value{font-size:clamp(17px,1.45vw,22px)!important}
-body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider .ps-offer-terms{grid-area:auto!important;grid-column:1/-1!important;border:0!important;margin:0!important;padding:0!important}
-body#i4a-marketplace #ps-results.ps-marketplace .him-compact-provider .ps-offer-terms :is(summary,p){color:#43536b!important;-webkit-text-fill-color:#43536b!important;text-align:left!important;font-size:11px!important;min-height:0!important;text-decoration:none!important}
-body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider>.ps-card-actions{grid-area:actions!important;display:grid!important;grid-template-columns:1fr 1.1fr!important;gap:8px!important;align-items:stretch!important;justify-self:stretch!important;padding:0!important;margin:0!important;min-width:0!important}
-body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider .ps-card-actions .btn{width:100%!important;min-width:0!important;min-height:44px!important;padding:8px 4px!important;font-size:13px!important;line-height:1.2!important;white-space:normal!important;border-radius:7px!important;justify-self:stretch!important;margin:0!important}
-body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider .ps-direct-order{order:1!important;background:#075fce!important;border:1px solid #075fce!important;color:white!important;text-decoration:none!important}
-body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider .ps-view-plans{order:0!important;background:white!important;color:#075fce!important;border:1px solid #859fbd!important}
 body#i4a-marketplace #ps-results.ps-marketplace .him-plan-dialog:not([open]){display:none!important}
 body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-plan-dialog[open]{position:fixed!important;inset:0!important;display:block!important;width:min(700px,calc(100% - 24px))!important;max-width:none!important;max-height:85dvh!important;margin:auto!important;padding:16px!important;overflow:auto!important;background:#fff!important;color:#0b2d6b!important;border:1px solid #cbd8e5!important;border-radius:12px!important;box-shadow:0 12px 50px #0005!important}
 .him-plan-dialog::backdrop{background:#10233c88}
@@ -33,75 +45,12 @@ body#i4a-marketplace #ps-results.ps-marketplace .him-plan-dialog-head h3{color:#
 .him-plan-dialog-close{width:44px;height:44px;border:1px solid #cbd8e5;border-radius:8px;background:white;color:#0b2d6b;font-size:24px;cursor:pointer}
 body#i4a-marketplace #ps-results.ps-marketplace .him-plan-dialog :is(.ps-plan-lineup,.ps-plan-identity strong,.ps-plan-identity p,.ps-plan-cost p,.ps-plan-unit,.ps-plan-disclosure,.ps-plan-disclosure summary,.ps-plan-disclosure p,.ps-plan-disclosure li){color:#0b2d6b!important;-webkit-text-fill-color:#0b2d6b!important}
 body#i4a-marketplace #ps-results.ps-marketplace .him-plan-dialog .ps-plan-row{background:#f3f6f9!important;border:1px solid #d5e0eb!important;border-radius:7px!important;margin:8px 0!important;padding:12px!important}
-@media(max-width:1100px){
- body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-}
-@media(max-width:760px){
- body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid{grid-template-columns:minmax(0,1fr)!important;gap:11px!important}
- body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid .him-compact-provider{padding:12px 14px!important;gap:7px!important}
- body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider>.ps-metrics{padding:8px 10px!important}
-}
 
-/* Match the original city/homepage card proportions without touching those pages. */
-@media(min-width:1101px){
- body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr))!important}
-}
-body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider .ps-price-value:has(.ps-price-unit){font-size:clamp(21px,1.9vw,28px)!important;white-space:nowrap!important;overflow-wrap:normal!important;word-break:normal!important;letter-spacing:-.035em!important}
-body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider .ps-price-unit{white-space:nowrap!important;font-size:10px!important}
 body#i4a-marketplace .zip-plan-workspace .zip-shop-heading h1{font-size:clamp(26px,3.2vw,43px)!important;min-height:0!important;line-height:1.1!important;letter-spacing:-.035em!important;margin-bottom:6px!important}
 body#i4a-marketplace .zip-plan-workspace .zip-shop-heading{margin-bottom:12px!important}
 body#i4a-marketplace .zip-plan-workspace .zip-shop-heading p{margin-bottom:0!important}
 body#i4a-marketplace #ps-root #ps-results.ps-marketplace .additional-provider-section{background:#f3f6f9!important;border:1px solid #cbd8e5!important;border-radius:11px!important;padding:clamp(12px,2vw,22px)!important;color:#0b2d6b!important}
 body#i4a-marketplace #ps-results.ps-marketplace .additional-provider-section>h3{color:#0b2d6b!important;-webkit-text-fill-color:#0b2d6b!important}
 body#i4a-marketplace #ps-results.ps-marketplace .additional-provider-section>p{color:#43536b!important;-webkit-text-fill-color:#43536b!important}
-@media(max-width:359px){
- body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider .ps-price-value:has(.ps-price-unit){font-size:20px!important}
-}
-
-/* Site-wide provider-card standard: derived from the approved homepage.
-   The homepage itself and editorial/plan-specific sections are excluded. */
-body#i4a-marketplace:not([data-him-home]) main .him-standard-provider-card.i4a-offer-row{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"logo" "info" "metrics" "actions" "terms"!important;grid-template-rows:auto 1fr auto auto auto!important;gap:9px!important;padding:15px!important;border:1px solid #cbd8e5!important;border-radius:11px!important;background:#fff!important;color:var(--him-navy)!important;min-height:0!important;height:100%!important;box-shadow:0 2px 7px #061d4c26!important;overflow:visible!important}
-body#i4a-marketplace:not([data-him-home]) main .him-standard-provider-card :is(.pc-col-logo,.pc-col-info,.pc-col-metrics,.pc-col-actions){padding:0!important;border:0!important;min-width:0!important;margin:0!important}
-body#i4a-marketplace:not([data-him-home]) main .him-standard-provider-card .pc-col-logo{grid-area:logo!important;align-items:flex-start!important;justify-content:flex-start!important}
-body#i4a-marketplace:not([data-him-home]) main .him-standard-provider-card .pc-logo-link{width:160px!important;max-width:100%!important;height:48px!important;border:0!important;box-shadow:none!important;padding:0!important;background:transparent!important;justify-content:flex-start!important}
-body#i4a-marketplace:not([data-him-home]) main .him-standard-provider-card .pc-logo-link img{object-position:left center!important;width:100%!important;height:100%!important;object-fit:contain!important}
-body#i4a-marketplace:not([data-him-home]) main .him-standard-provider-card .pc-col-info{grid-area:info!important;display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:4px 7px!important;align-content:start!important}
-body#i4a-marketplace:not([data-him-home]) main .him-standard-provider-card .pc-name{font-size:13px!important;color:#43536b!important;white-space:normal!important}
-body#i4a-marketplace:not([data-him-home]) main .him-standard-provider-card :is(.pc-contract,.pc-benefits,.pc-promo){font-size:11px!important;line-height:1.3!important;color:#43536b!important}
-body#i4a-marketplace:not([data-him-home]) main .him-standard-provider-card .pc-tags .tag{background:#f3f6f9!important;color:var(--him-navy)!important;border:1px solid #cdd9e5!important;border-radius:5px!important;font-size:10px!important}
-body#i4a-marketplace:not([data-him-home]) main .him-standard-provider-card .pc-col-metrics{grid-area:metrics!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:5px!important;background:#f3f6f9!important;border:1px solid #d5e0eb!important;border-radius:7px!important;padding:10px!important;align-items:end!important}
-body#i4a-marketplace:not([data-him-home]) main .him-standard-provider-card .pc-metric{padding:0!important;border:0!important;align-items:flex-start!important;text-align:left!important;min-width:0!important;gap:2px!important}
-body#i4a-marketplace:not([data-him-home]) main .him-standard-provider-card .pc-metric:nth-child(2){border-left:1px solid #d5e0eb!important;padding-left:7px!important;align-items:flex-end!important;text-align:right!important}
-body#i4a-marketplace:not([data-him-home]) main .him-standard-provider-card .him-speed-gauge{display:block!important;color:#087d35!important;margin:0 0 1px}
-body#i4a-marketplace:not([data-him-home]) main .him-standard-provider-card .pc-metric-label{color:#43536b!important;font-size:10px!important;text-align:inherit!important;white-space:normal!important;line-height:1.15!important}
-body#i4a-marketplace:not([data-him-home]) main .him-standard-provider-card .pc-metric-value{display:flex!important;flex-wrap:wrap!important;justify-content:inherit!important;gap:2px!important}
-body#i4a-marketplace:not([data-him-home]) main .him-standard-provider-card .pc-metric-value strong{color:#0b2d6b!important;font-size:clamp(23px,2vw,30px)!important;font-weight:780!important;line-height:1.1!important}
-body#i4a-marketplace:not([data-him-home]) main .him-standard-provider-card .pc-metric:nth-child(2) .pc-metric-value strong{font-size:clamp(17px,1.45vw,22px)!important}
-body#i4a-marketplace:not([data-him-home]) main .him-standard-provider-card .pc-metric-unit{color:#43536b!important;font-size:11px!important}
-body#i4a-marketplace:not([data-him-home]) main .him-standard-provider-card .pc-col-actions{grid-area:actions!important;display:grid!important;grid-template-columns:1fr 1.1fr!important;gap:8px!important;align-items:stretch!important}
-body#i4a-marketplace:not([data-him-home]) main .him-standard-provider-card .pc-col-actions :is(a,button){width:100%!important;min-height:44px!important;padding:8px 4px!important;white-space:normal!important;font-size:13px!important;line-height:1.2!important;border-radius:7px!important}
-body#i4a-marketplace:not([data-him-home]) main .him-standard-provider-card .pc-col-actions .pc-direct-request{order:1!important;background:#075fce!important;color:white!important;border-color:#075fce!important}
-body#i4a-marketplace:not([data-him-home]) main .him-standard-provider-card .pc-view-plans-btn{order:0!important;background:#fff!important;color:#075fce!important;border:1px solid #859fbd!important}
-body#i4a-marketplace:not([data-him-home]) main .him-standard-provider-card .pc-offer-terms{grid-area:terms!important;color:#43536b!important;font-size:11px!important;padding:0!important;margin:0!important}
-body#i4a-marketplace:not([data-him-home]) main .him-standard-provider-card.i4a-offer-row{grid-template-areas:"logo" "info" "metrics" "actions" "terms"!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto 1fr auto auto auto!important;max-width:100%!important;align-self:stretch!important}
-body#i4a-marketplace:not([data-him-home]) main .him-standard-provider-card .pc-col-info{flex-direction:row!important;justify-content:flex-start!important;align-self:start!important}
-body#i4a-marketplace:not([data-him-home]) main .him-standard-provider-card .pc-col-logo{background:white!important}
-body#i4a-marketplace:not([data-him-home]) main .him-standard-provider-card .pc-offer-terms summary{font-size:11px!important;min-height:0!important;text-align:left!important}
-body#i4a-marketplace:not([data-him-home]) main :is(.flex.flex-col,.supplemental-offer-grid,.availability-offer-grid):has(>.him-standard-provider-card,>div>.him-standard-provider-card){
- display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr))!important;gap:15px!important;align-items:stretch!important
-}
-body#i4a-marketplace:not([data-him-home]) main :is(.flex.flex-col,.supplemental-offer-grid,.availability-offer-grid):has(>div>.him-standard-provider-card)>div:has(>.him-standard-provider-card){min-width:0!important;display:flex!important;flex-direction:column!important}
-body#i4a-marketplace:not([data-him-home]) main .him-standard-provider-card .pc-col-actions .pc-direct-request{order:1!important}
-body#i4a-marketplace:not([data-him-home]) main .him-standard-provider-card .pc-col-actions .pc-view-plans-btn{order:0!important}
 body#i4a-marketplace #ps-root #ps-results.ps-marketplace .ps-location-heading{grid-column:1/-1}
 body#i4a-marketplace #ps-root #ps-results.ps-marketplace .ps-location-heading :is(h2,p){color:#fff!important;-webkit-text-fill-color:#fff!important}
-body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider .ps-rate .ps-price-value:has(.ps-price-unit){font-size:clamp(20px,1.7vw,26px)!important;display:flex!important;flex-wrap:wrap!important;align-items:baseline!important;gap:2px!important}
-body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider .ps-price-unit{display:inline-block!important}
-@media(max-width:1100px){
- body#i4a-marketplace:not([data-him-home]) main :is(.flex.flex-col,.supplemental-offer-grid,.availability-offer-grid):has(>.him-standard-provider-card,>div>.him-standard-provider-card){grid-template-columns:repeat(2,minmax(0,1fr))!important}
-}
-@media(max-width:760px){
- body#i4a-marketplace:not([data-him-home]) main :is(.flex.flex-col,.supplemental-offer-grid,.availability-offer-grid):has(>.him-standard-provider-card,>div>.him-standard-provider-card){grid-template-columns:minmax(0,1fr)!important;gap:11px!important}
- body#i4a-marketplace:not([data-him-home]) main .him-standard-provider-card.i4a-offer-row{padding:12px 14px!important;gap:7px!important}
-}
-body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-rate-amount{white-space:nowrap!important;overflow-wrap:normal!important;word-break:normal!important;max-width:100%!important}
