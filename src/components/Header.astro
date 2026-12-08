@@ -1,0 +1,94 @@
+---
+---
+<header class="site-header">
+  <div class="container header-inner">
+
+    <!-- Logo -->
+    <a href="/" class="logo" aria-label="Home Internet Match Home">
+      <img src="/him-logo.webp" alt="Home Internet Match" class="him-brand-logo" width="395" height="96" decoding="async" />
+    </a>
+
+    <!-- Desktop nav (hidden on mobile via CSS) -->
+    <nav id="main-nav" aria-label="Main navigation">
+      <a href="/providers" class="nav-direct">Providers</a>
+      <a href="/deals" class="nav-direct">Internet Deals</a>
+      <div class="nav-group" data-group="tools">
+        <button class="nav-trigger" aria-expanded="false" aria-controls="nav-tools">Tools &amp; Guides <span aria-hidden="true">⌄</span></button>
+        <div class="nav-dropdown" id="nav-tools" inert role="region" aria-label="Tools and guides">
+          <a href="/speed-test"><strong>Speed Test</strong><em>Measure your connection</em></a>
+          <a href="/bill-analyzer"><strong>Bill Analyzer</strong><em>Review your internet costs</em></a>
+          <a href="/quiz"><strong>Plan Finder</strong><em>Choose a speed tier</em></a>
+          <a href="/resources"><strong>Internet Guides</strong><em>Advice and comparisons</em></a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Desktop CTA -->
+    <a href="/zip-results/" class="btn btn-primary header-cta" data-shop-internet data-event="shop-internet" data-event-category="cta" data-event-label="header-shop">Search</a>
+
+    <button type="button" class="shop-location" data-shop-location hidden aria-label="Change shopping ZIP"></button>
+
+    <!-- Hamburger (mobile only) -->
+    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+      <span class="ham-bar"></span>
+      <span class="ham-bar"></span>
+      <span class="ham-bar"></span>
+    </button>
+
+  </div>
+</header>
+
+<!-- Mobile scrim + drawer are injected into <body> by JS to escape header stacking context -->
+<div class="nav-scrim" id="nav-scrim" aria-hidden="true"></div>
+
+<div class="mobile-drawer" id="mobile-drawer" inert role="dialog" aria-modal="true" aria-label="Navigation menu" aria-hidden="true">
+
+  <div class="drawer-header">
+    <a href="/" class="drawer-logo" aria-label="Home">
+      <img src="/him-logo.webp" alt="Home Internet Match" class="him-brand-logo" width="395" height="96" decoding="async" />
+    </a>
+    <button class="drawer-close" id="drawer-close" aria-label="Close menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="20" height="20"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+
+  <!-- ZIP search -->
+  <div class="drawer-zip">
+    <label for="drawer-zip-input" class="drawer-zip-label">Internet plans in your area</label>
+    <div class="drawer-zip-row">
+      <input type="text" id="drawer-zip-input" class="drawer-zip-input" placeholder="Enter ZIP code" maxlength="5" inputmode="numeric" pattern="\d{5}" autocomplete="postal-code" aria-describedby="drawer-zip-feedback">
+      <button class="drawer-zip-btn" id="drawer-zip-go" aria-label="Search by ZIP">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="18" height="18"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+    <p id="drawer-zip-feedback" class="drawer-zip-feedback" role="status"></p>
+  </div>
+
+  <!-- Accordion nav groups -->
+  <nav class="drawer-nav" aria-label="Site navigation">
+    <a class="drawer-direct" href="/providers">Providers <span aria-hidden="true">→</span></a>
+    <a class="drawer-direct" href="/deals">Internet Deals <span aria-hidden="true">→</span></a>
+    <div class="drawer-group" data-group="tools"><button class="drawer-group-btn" aria-expanded="false" aria-controls="drawer-tools">Tools &amp; Guides <span class="drawer-chevron" aria-hidden="true">⌄</span></button><div class="drawer-links" id="drawer-tools" inert><a href="/speed-test">Speed Test</a><a href="/bill-analyzer">Bill Analyzer</a><a href="/quiz">Plan Finder</a><a href="/resources">Internet Guides</a></div></div>
+    <a class="drawer-direct drawer-secondary" href="/internet-providers/">Browse by location <span aria-hidden="true">→</span></a>
+    <a class="drawer-direct drawer-secondary" href="/movers">Moving guide <span aria-hidden="true">→</span></a>
+  </nav>
+
+  <!-- Sticky bottom CTA -->
+  <div class="drawer-cta">
+    <a href="/check-availability/" class="btn btn-secondary drawer-availability-cta">Check your address</a>
+  </div>
+
+</div>
+
+<dialog id="shop-internet-dialog" aria-labelledby="shop-internet-title" class="shop-dialog">
+  <div class="shop-dialog-head"><h2 id="shop-internet-title">Internet plans in your area</h2><button type="button" id="shop-dialog-close" aria-label="Close search">×</button></div>
+  <p>Compare providers, speeds and monthly prices.</p>
+  <form action="/zip-results/" method="get" class="shop-dialog-form"><label for="shop-zip">ZIP code</label><div><input id="shop-zip" name="zip" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" required placeholder="Enter ZIP code"/><button class="btn btn-primary" type="submit">Search Plans</button></div></form>
+  <a href="/internet-providers/">Browse by location</a>
+</dialog>
+<script>
+  import { initSiteNavigation } from '../lib/client/site-navigation.mjs';
+  import { initShopInternet } from '../lib/client/shop-internet.mjs';
+  const goShop=initShopInternet();
+  initSiteNavigation({onZip:goShop});
+</script>

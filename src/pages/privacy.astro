@@ -1,0 +1,35 @@
+---
+import Base from '@layouts/Base.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import StickyCallBar from '@components/StickyCallBar.astro';
+import { generateBreadcrumbSchema } from '@lib/utils';
+const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+---
+<Base
+  title="Privacy Policy"
+  description="How Home Internet Match collects, uses, and protects your personal information. Read our full privacy policy."
+  schema={[generateBreadcrumbSchema([{ name: 'Home', url: 'https://homeinternetmatch.com' }, { name: 'Privacy Policy', url: 'https://homeinternetmatch.com/privacy' }])]}
+>
+  <section class="section utility-legal" style="padding-top:var(--space-xl);">
+    <div class="container">
+      <Breadcrumb items={[{ name: 'Privacy Policy' }]} />
+      <h1 class="reveal legal-title">Privacy <span class="gradient-text">Policy</span></h1>
+      
+
+      <div class="reveal legal-reader" style="max-width:760px;margin:var(--space-xl) auto;">
+        <p>Home Internet Match is operated by Stance Marketing. We help customers compare internet plans and request service.</p>
+        <h2>Information we collect</h2>
+        <p>We collect the details you provide when you search, contact us or request service, including your contact and service address, selected provider and plan, and information required for identity verification by certain providers. We may also receive approximate visitor location, such as city and state, and basic website usage information.</p>
+        <h2>How we use and share information</h2>
+        <p>We use this information to show relevant plans, process your request, contact you about service and offers, and operate our website. We share information needed to fulfill your request with service providers and the systems that process requests. Providers handle information submitted on their own websites under their privacy policies.</p>
+        <h2>Data protection and your choices</h2>
+        <p>We use safeguards intended to protect your information and limit access to those who need it to process your request. You may request access, correction or deletion of your information and opt out of marketing communications by contacting us. Some information may need to be retained for legitimate business or legal purposes.</p>
+        <h2>Contact us</h2>
+        <p>Stance Marketing · <a href="mailto:support@stance-marketing.com">support@stance-marketing.com</a></p>
+        <p>Last updated: {monthYear}</p>
+      </div>
+    </div>
+  </section>
+
+  <StickyCallBar text="Need help finding internet? Compare plans for your home." />
+</Base>

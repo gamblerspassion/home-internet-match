@@ -1,0 +1,87 @@
+---
+import {stateDirectory} from '@lib/market-context.mjs';
+const footerStates=stateDirectory().filter(st=>['CA','TX','FL','NY','IL','PA','OH','GA','NC','MI','NJ','VA','WA','AZ','CO'].includes(st.state));
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-lead">
+      <div class="footer-lead-copy">
+        <span class="footer-eyebrow">INTERNET FOR YOUR HOME</span>
+        <h2>Compare internet plans near you</h2>
+        <p>Explore local providers, speeds and monthly prices.</p>
+      </div>
+      <a href="/zip-results/" data-shop-internet class="btn btn-primary footer-search-cta" data-event="shop-internet" data-event-category="conversion" data-event-label="footer-shop">Search <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="logo" aria-label="Home Internet Match Home">
+          <img src="/him-logo.webp" alt="Home Internet Match" class="him-brand-logo" width="395" height="96" decoding="async" />
+        </a>
+        <p>Compare home internet providers, plans and prices across the United States.</p>
+        <p class="footer-hours"><a href="/contact/">Request help choosing a plan</a></p>
+      </div>
+
+      <details open data-mobile-collapse class="footer-col footer-disclosure"><summary><h4>Find Internet</h4></summary>
+        <a href="/check-availability">Check Availability</a>
+        <a href="/providers">Compare Providers</a>
+        <a href="/best-internet">Best Internet</a>
+        <a href="/fastest-internet">Fastest Plans</a>
+        <a href="/cheap-internet">Budget Options</a>
+        <a href="/affordable-internet">Affordable Plans</a>
+        <a href="/no-contract-internet">No-Contract Plans</a>
+        <a href="/low-income-internet">Income Programs</a>
+        <a href="/deals">Current Deals</a>
+        <a href="/compare">Compare Plans</a>
+      </details>
+
+      <details open data-mobile-collapse class="footer-col footer-disclosure"><summary><h4>Internet Types</h4></summary>
+        <a href="/internet-types/fiber">Fiber Internet</a>
+        <a href="/internet-types/cable">Cable Internet</a>
+        <a href="/internet-types/5g">5G Home Internet</a>
+        <a href="/internet-types/dsl">DSL Internet</a>
+        <a href="/internet-types/satellite">Satellite Internet</a>
+        <a href="/wireless-internet">Wireless Internet</a>
+        <a href="/broadband-internet">Broadband Internet</a>
+        <a href="/coverage-map">Coverage Map</a>
+        <a href="/provider/starlink/">Starlink</a>
+        <a href="/provider/tmobile-5g/">T-Mobile Home Internet</a>
+        <a href="/provider/att-air/">AT&amp;T Internet Air</a>
+        <a href="/business-internet">Business Internet</a>
+        <a href="/bundles">Internet Bundles</a>
+      </details>
+
+      <details open data-mobile-collapse class="footer-col footer-disclosure"><summary><h4>Tools &amp; Resources</h4></summary>
+        <a href="/speed-test">Speed Test</a>
+        <a href="/bill-analyzer">Bill Analyzer</a>
+        <a href="/quiz">Provider Quiz</a>
+        <a href="/movers">Moving Guide</a>
+        <a href="/switch">Switch Provider</a>
+        <a href="/resources">All Resources</a>
+        <a href="/blog">Blog</a>
+        <a href="/methodology">Our Methodology</a>
+      </details>
+
+      <details open data-mobile-collapse class="footer-col footer-disclosure"><summary><h4>Company</h4></summary>
+        <a href="/about">About Us</a>
+        <a href="/why-us">Why Choose Us</a>
+        <a href="/contact">Contact</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+        <a href="/privacy#do-not-sell">Do Not Sell My Info</a>
+      </details>
+    </div>
+
+    <div class="footer-states-inline">
+      <span>Browse by state:</span>
+      {footerStates.map(st=><a href={st.path}>{st.state}</a>)}
+      <span class="footer-states-more"><a href="/internet-providers">All state guides</a></span>
+    </div>
+
+    <div class="footer-bottom">
+      <p><a href="https://logo.dev" target="_blank" rel="noopener noreferrer">Logos provided by Logo.dev</a>.</p>
+      <p>&copy; {year} Home Internet Match. All rights reserved. Home Internet Match is a Stance LLC company.</p>
+      <p>Home Internet Match is an independent comparison service. We may earn commissions from partner providers when you sign up through our site. <a href="/methodology">Learn more</a>.</p>
+    </div>
+  </div>
+</footer>

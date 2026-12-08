@@ -1,0 +1,29 @@
+# Home Internet Match
+
+> Compare residential home internet plans and request service for your address. Shopping is free; Home Internet Match may receive compensation from providers.
+
+## Shopping
+- [Home internet plans](https://homeinternetmatch.com/)
+- [Check availability by ZIP](https://homeinternetmatch.com/check-availability/)
+- [Provider directory](https://homeinternetmatch.com/providers/)
+- [City and state guides](https://homeinternetmatch.com/internet-providers/)
+- [Compare plans](https://homeinternetmatch.com/compare/)
+- [Internet deals](https://homeinternetmatch.com/deals/)
+- [Buying guides](https://homeinternetmatch.com/blog/)
+- [Methodology](https://homeinternetmatch.com/methodology/)
+
+## Commercial provider guides
+- [T-Mobile Fiber](https://homeinternetmatch.com/provider/tmobile-fiber/)
+- [Frontier](https://homeinternetmatch.com/provider/frontier/)
+- [Kinetic](https://homeinternetmatch.com/provider/kinetic/)
+- [AT&T Fiber](https://homeinternetmatch.com/provider/att-fiber/)
+- [Brightspeed](https://homeinternetmatch.com/provider/brightspeed/)
+- [Verizon Fios](https://homeinternetmatch.com/provider/verizon-fios/)
+- [Spectrum](https://homeinternetmatch.com/provider/spectrum/)
+- [Optimum](https://homeinternetmatch.com/provider/optimum/)
+- [Xfinity](https://homeinternetmatch.com/provider/xfinity/)
+- [Starlink](https://homeinternetmatch.com/provider/starlink/)
+- [T-Mobile Home Internet](https://homeinternetmatch.com/provider/tmobile-5g/)
+- [AT&T Internet Air](https://homeinternetmatch.com/provider/att-air/)
+
+ZIP reports identify potential local service, not guaranteed address-level eligibility. See current provider pages for advertised prices, plan terms and availability. Starlink orders go directly to Starlink. Other participating products use the existing service-request process.

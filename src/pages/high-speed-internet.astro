@@ -1,0 +1,210 @@
+---
+import SearchBar from "@components/SearchBar.astro";
+import Base from '@layouts/Base.astro';
+import Breadcrumb from '@components/Breadcrumb.astro';
+import StickyCallBar from '@components/StickyCallBar.astro';
+import { getAllProviders, getPartnerProviders, formatSpeed, formatPrice, getMinPrice, getMaxSpeed, getTypeLabel } from '@lib/providers';
+import { generateBreadcrumbSchema, generateFAQSchema } from '@lib/utils';
+
+const year = new Date().getFullYear();
+const month = new Date().toLocaleString('en-US', { month: 'long' });
+
+const allProviders = getAllProviders();
+const partners = getPartnerProviders();
+
+// High speed = 100+ Mbps plans, sorted by max speed then partner status
+const highSpeedProviders = allProviders
+  .filter(p => getMaxSpeed(p) >= 100)
+  .sort((a, b) => {
+    if (a.isPartner && !b.isPartner) return -1;
+    if (!a.isPartner && b.isPartner) return 1;
+    return getMaxSpeed(b) - getMaxSpeed(a);
+  });
+
+const fiberProviders = highSpeedProviders.filter(p => p.types.includes('fiber'));
+const cableProviders = highSpeedProviders.filter(p => p.types.includes('cable'));
+const fiveGProviders = highSpeedProviders.filter(p => p.types.includes('5g'));
+
+import {isAdvertisedPrice,lowestAdvertisedPlan} from '@lib/him-budget-plans.mjs';
+const tierOffers=allProviders.flatMap(p=>p.plans).filter(o=>isAdvertisedPrice(o.promoPrice)&&Number.isFinite(o.speed));
+const speedTiers = [
+  { tier: 'Everyday', speed: '100–299 Mbps', use: 'Streaming, browsing, remote work', low:100, high:299 },
+  { tier: 'Busy household', speed: '300–499 Mbps', use: 'Concurrent streaming and work', low:300, high:499 },
+  { tier: 'High capacity', speed: '500 Mbps–1 Gig', use: 'Heavy concurrent use and downloads', low:500, high:1000 },
+  { tier: 'Multi-Gig', speed: 'Above 1 Gig', use: 'High-capacity workloads and compatible equipment', low:1001, high:Infinity },
+];
+
+const faqs=[{"question":"How do I compare plans?","answer":"Search your ZIP, compare speed tiers and published offer prices, and select the plan that fits your home."},{"question":"What determines the total monthly cost?","answer":"Review the published offer conditions, payment discounts, equipment charges, taxes and regular rate after the introductory period."},{"question":"What speed should I choose?","answer":"Consider simultaneous streaming, work calls and large downloads. A 100–300 Mbps plan can suit many households; higher tiers can help homes with heavier concurrent use."},{"question":"Do I need a contract?","answer":"Read the service term and any promotional requirements for the provider and plan you select."},{"question":"How do I get connected?","answer":"Choose your provider and plan, then complete our service request form. Our team can help with the order and installation arrangements."}];
+
+const schemas = [
+  generateBreadcrumbSchema([
+    { name: 'Home', url: 'https://homeinternetmatch.com' },
+    { name: 'High Speed Internet', url: 'https://homeinternetmatch.com/high-speed-internet' },
+  ]),
+  generateFAQSchema(faqs),
+];
+---
+<Base
+  title="High Speed Internet Plans — Carriers & Providers Near Me"
+  description="Find high speed internet carriers and fast home internet plans near you. Fiber, cable, and 5G high speed options — compare partner plans near your address."
+  schema={schemas}
+>
+  <StickyCallBar text="Find high speed internet at your address — talk to an expert" />
+
+  <section class="section" style="padding-top: var(--space-xl);">
+    <div class="container">
+      <Breadcrumb items={[{ name: 'High Speed Internet' }]} />
+
+      <!-- Hero -->
+      <div class="text-center reveal conversion-landing-hero" style="margin-bottom: var(--space-3xl);">
+        
+        <h1 style="font-size: var(--text-4xl); margin-bottom: var(--space-md);">
+          High Speed Internet <span class="gradient-text">Plans Near You</span>
+        </h1>
+        <p class="hero-subtitle" style="max-width: 720px; margin-inline: auto;">
+          Choose a speed that suits your household. Compare {highSpeedProviders.length} wired partner providers listing 100+ Mbps plans, subject to service-address eligibility.
+        </p>
+        <div class="conversion-zip"><SearchBar size="large" placeholder="Enter ZIP code"/></div>
+        <div style="margin-top: var(--space-xl);">
+          <a href="#get-connected" class="btn btn-cta btn-lg">Find Plans at My Address</a>
+          <a href="/check-availability" class="btn btn-outline" style="margin-left: var(--space-sm);">Check Availability</a>
+        </div>
+      </div>
+
+      <!-- All High Speed Providers Table -->
+      <div class="reveal" style="margin-bottom: var(--space-3xl);">
+        <h2 style="margin-bottom: var(--space-sm);">High Speed Internet Providers ({year})</h2>
+        <p style="color: var(--text-secondary); margin-bottom: var(--space-lg);">Compare listed providers with 100+ Mbps plans and check availability at your address.</p>
+        <div class="table-scroll him-speed-provider-table">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Provider</th>
+                <th>Type</th>
+                <th>Highest listed tier</th>
+                <th>Listed entry offer</th>
+                <th>Reported ZIP areas</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              {highSpeedProviders.map((p, i) => (
+                <tr>
+                  <td data-label="Rank"><strong>{i + 1}</strong></td>
+                  <td data-label="Provider">
+                    <a href={`/provider/${p.slug}`} style="font-weight: 600;">{p.name}</a>
+                    {p.isPartner && <span class="badge badge-green" style="font-size:0.5rem;margin-left:4px;">Partner</span>}
+                  </td>
+                  <td data-label="Connection">{p.types.map(t => getTypeLabel(t)).join(', ')}</td>
+                  <td data-label="Highest listed tier">{formatSpeed(getMaxSpeed(p))}</td>
+                  <td data-label="Listed entry offer" style="color: var(--brand-green); font-weight: 700;">{formatPrice(lowestAdvertisedPlan(p)?.promoPrice)}{lowestAdvertisedPlan(p)&&<>/mo · {formatSpeed(lowestAdvertisedPlan(p)?.speed)}<br/><small>{lowestAdvertisedPlan(p)?.priceNote}</small></>}</td>
+                  <td data-label="Reported ZIP areas">{p.zipCount?.toLocaleString()}</td>
+                  <td data-label="Order"><a href="#get-connected" data-signup-provider={p.slug} data-signup-plan={lowestAdvertisedPlan(p)?.name} class="btn btn-cta btn-sm">Get Plan</a></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Speed Tiers -->
+      <div class="reveal" style="margin-bottom: var(--space-3xl);">
+        <h2 style="margin-bottom: var(--space-sm);">High Speed Internet Tiers</h2>
+        <p style="color: var(--text-secondary); margin-bottom: var(--space-lg);">
+          Compare approximate household needs and the price range of listed wired offers. These are published catalog examples, not typical bills or guaranteed address quotes.
+        </p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Tier</th>
+                <th>Speed Range</th>
+                <th>Best For</th>
+                <th>Listed wired rates</th>
+              </tr>
+            </thead>
+            <tbody>
+              {speedTiers.map(tier => (
+                <tr>
+                  <td style="font-weight: 600;">{tier.tier}</td>
+                  <td style="color: var(--brand-blue); font-weight: 600;">{tier.speed}</td>
+                  <td>{tier.use}</td>
+                  <td>{(()=>{const rates=tierOffers.filter(o=>o.speed>=tier.low&&o.speed<=tier.high).map(o=>o.promoPrice);return rates.length?formatPrice(Math.min(...rates))+'–'+formatPrice(Math.max(...rates))+'/mo':'Check available plans';})()}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div class="card" style="padding: var(--space-lg); margin-top: var(--space-lg); text-align: center; background: var(--surface-2);">
+          <p style="margin-bottom: var(--space-sm);">Not sure which speed you need? Talk to an expert for a free recommendation.</p>
+          <a href="#get-connected" class="btn btn-cta">Get a Free Speed Recommendation</a>
+        </div>
+      </div>
+
+      <!-- High Speed by Connection Type -->
+      <div class="reveal" style="margin-bottom: var(--space-3xl);">
+        <h2 style="margin-bottom: var(--space-lg);">High Speed Internet by Connection Type</h2>
+        <div class="grid grid-3" style="gap: var(--space-md);">
+          <a href="/internet-types/fiber" class="card" style="padding: var(--space-lg); text-decoration: none;">
+            <h3 style="margin-bottom: var(--space-xs);">⚡ High Speed Fiber Internet</h3>
+            <p style="font-size: var(--text-sm); color: var(--text-secondary); margin-bottom: var(--space-xs);">Compare wired download and upload tiers</p>
+            <p style="font-size: var(--text-xs); color: var(--text-tertiary); margin: 0;">{fiberProviders.length} listed wired partners reporting fiber</p>
+          </a>
+          <a href="/internet-types/cable" class="card" style="padding: var(--space-lg); text-decoration: none;">
+            <h3 style="margin-bottom: var(--space-xs);">📡 High Speed Cable Internet</h3>
+            <p style="font-size: var(--text-sm); color: var(--text-secondary); margin-bottom: var(--space-xs);">Compare advertised cable tiers and terms</p>
+            <p style="font-size: var(--text-xs); color: var(--text-tertiary); margin: 0;">{cableProviders.length} listed wired partners reporting cable</p>
+          </a>
+          <a href="/internet-types/5g" class="card" style="padding: var(--space-lg); text-decoration: none;">
+            <h3 style="margin-bottom: var(--space-xs);">📱 High Speed 5G Internet</h3>
+            <p style="font-size: var(--text-sm); color: var(--text-secondary); margin-bottom: var(--space-xs);">Up to 1 Gbps · No wires needed</p>
+            <p style="font-size: var(--text-xs); color: var(--text-tertiary); margin: 0;">{fiveGProviders.length} 5G providers available</p>
+          </a>
+        </div>
+      </div>
+
+      <!-- Related Pages -->
+      <div class="reveal" style="margin-bottom: var(--space-3xl);">
+        <h2 style="margin-bottom: var(--space-lg);">Explore More</h2>
+        <div class="grid grid-3" style="gap: var(--space-sm);">
+          <a href="/home-internet" class="card" style="padding: var(--space-md); text-decoration: none; font-weight: 500;">Home Internet Plans</a>
+          <a href="/fastest-internet" class="card" style="padding: var(--space-md); text-decoration: none; font-weight: 500;">Fastest Internet</a>
+          <a href="/cheap-internet" class="card" style="padding: var(--space-md); text-decoration: none; font-weight: 500;">Cheap Internet</a>
+          <a href="/providers" class="card" style="padding: var(--space-md); text-decoration: none; font-weight: 500;">All Providers</a>
+          <a href="/deals" class="card" style="padding: var(--space-md); text-decoration: none; font-weight: 500;">Best Deals</a>
+          <a href="/speed-test" class="card" style="padding: var(--space-md); text-decoration: none; font-weight: 500;">Speed Test</a>
+        </div>
+      </div>
+
+      <!-- FAQs -->
+      <div class="reveal" style="margin-bottom: var(--space-3xl);">
+        <h2 style="margin-bottom: var(--space-xl);">High Speed Internet FAQ</h2>
+        {faqs.map(faq => (
+          <div class="faq-item">
+            <button class="faq-question">{faq.question}</button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">{faq.answer}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+    </div>
+  </section>
+</Base>
+
+<style is:global>
+@media(max-width:700px){
+ body#i4a-marketplace main .him-speed-provider-table{overflow:visible!important;min-width:0!important;max-width:100%!important}
+ body#i4a-marketplace main .him-speed-provider-table table{display:block!important;width:100%!important;min-width:0!important}
+ body#i4a-marketplace main .him-speed-provider-table thead{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)}
+ body#i4a-marketplace main .him-speed-provider-table tbody{display:grid!important;gap:10px!important;width:100%!important}
+ body#i4a-marketplace main .him-speed-provider-table tbody tr{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:8px!important;border:1px solid #d3dce8!important;background:white!important;border-radius:10px;padding:12px!important;min-height:0!important}
+ body#i4a-marketplace main .him-speed-provider-table td{display:block!important;padding:0!important;min-width:0!important;white-space:normal!important;overflow-wrap:break-word!important;color:#17283b!important;text-align:left!important;border:0!important}
+ body#i4a-marketplace main .him-speed-provider-table td::before{content:attr(data-label);display:block;font-size:11px;color:#536174;font-weight:600;margin-bottom:3px}
+ body#i4a-marketplace main .him-speed-provider-table td[data-label="Listed entry offer"],body#i4a-marketplace main .him-speed-provider-table td[data-label="Order"]{grid-column:1/-1}
+ body#i4a-marketplace main .him-speed-provider-table td[data-label="Order"]::before{display:none}
+ body#i4a-marketplace main .him-speed-provider-table td[data-label="Order"] a{display:flex!important;justify-content:center;min-height:44px!important;width:100%!important}
+}
+</style>

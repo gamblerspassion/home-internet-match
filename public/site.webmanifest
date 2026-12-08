@@ -1,0 +1,17 @@
+{
+  "name": "Home Internet Match",
+  "short_name": "Home Internet Match",
+  "description": "Compare home internet options reported near your ZIP, then check service at your address.",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "theme_color": "#0052ff",
+  "background_color": "#ffffff",
+  "display": "standalone",
+  "start_url": "/"
+}

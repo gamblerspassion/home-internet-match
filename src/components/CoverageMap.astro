@@ -1,0 +1,18 @@
+---
+import {getCommercialProviders} from '../lib/commercial-market.mjs';
+import {stateNames} from '../lib/providers';
+interface Props {preselect?:string;height?:string;showSidebar?:boolean;region?:string;initialVisible?:boolean;}
+const {preselect='',region=''}=Astro.props;
+const name=getCommercialProviders().find(p=>p.slug===preselect)?.name;
+const state=stateNames[region];
+---
+<div class="coverage-guide-link" data-coverage-summary>
+  <p>Explore {name?name+' and other ':''}reported wired service areas{state?' in '+state:''} using our coverage map. ZIP-area reports do not confirm service at a specific address.</p>
+  <div class="coverage-guide-actions"><a href="/coverage-map/" class="btn btn-secondary">Explore coverage maps →</a><a href="/check-availability/" class="btn btn-primary">Check Your Address</a></div>
+</div>
+<style>
+.coverage-guide-link{background:#f3f6f9;color:#17304e;border:1px solid #d5e0eb;border-radius:10px;padding:16px}
+.coverage-guide-link p{color:#43536b;margin:0 0 12px}
+.coverage-guide-actions{display:flex;flex-wrap:wrap;gap:10px}
+.coverage-guide-actions a{min-height:44px;white-space:normal}
+</style>
