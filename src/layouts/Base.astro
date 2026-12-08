@@ -10,6 +10,7 @@ import '@styles/premium-commerce.css';
 import '@styles/marketplace-redesign.css';
 import '@styles/final-conversion.css';
 import '@styles/him-approved-identity.css';
+import '@styles/him-compact-results.css';
 import Header from '@components/Header.astro';
 import Footer from '@components/Footer.astro';
 import SignUpForm from '@components/SignUpForm.astro';
@@ -99,7 +100,7 @@ const schemas = schema
     <script type="application/ld+json" set:html={JSON.stringify(s).replace(/<\//g, '<\/')} />
   ))}
 </head>
-<body id="i4a-marketplace" data-him-home={designPath==='/' ? 'true' : undefined} data-specialized-design={specializedDesign} data-conversion-rebuild={["/compare","/deals","/coverage-map","/bill-analyzer","/quiz","/blog","/cheap-internet","/home-internet"].includes(designPath) ? designPath.slice(1) : undefined}>
+<body id="i4a-marketplace" data-him-home={designPath==='/' ? 'true' : undefined} data-him-local-results={/^\/internet-providers\/.+/.test(designPath) ? "true" : undefined} data-specialized-design={specializedDesign} data-conversion-rebuild={["/compare","/deals","/coverage-map","/bill-analyzer","/quiz","/blog","/cheap-internet","/home-internet"].includes(designPath) ? designPath.slice(1) : undefined}>
   <a href="#main-content" class="skip-link">Skip to content</a>
   <!-- Page transition loader -->
   <div id="page-loader" class="pl-overlay" aria-hidden="true">

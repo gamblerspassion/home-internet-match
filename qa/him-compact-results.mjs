@@ -1,0 +1,18 @@
+import {chromium} from 'playwright';import assert from 'node:assert/strict';import fs from 'node:fs';
+const browser=await chromium.launch(),origin='http://127.0.0.1:4173',results=[];
+try{for(const width of [320,390,768,1440]){
+ const page=await browser.newPage({viewport:{width,height:900}});await page.route('**/*',r=>r.request().url().startsWith(origin+'/')&&r.request().method()==='GET'?r.continue():r.abort());
+ for(const zip of ['45202','01002']){
+  await page.goto(origin+'/zip-results/?zip='+zip);await page.locator('.him-compact-provider').first().waitFor();
+  const cards=page.locator('.him-compact-provider');const initial=await cards.evaluateAll(es=>es.map(e=>({slug:e.dataset.providerSlug,background:getComputedStyle(e).backgroundColor,rate:!!e.querySelector('.ps-rate'),speed:!!e.querySelector('.ps-speed'),plans:e.querySelectorAll('.ps-plan-row').length,open:!!e.querySelector('.him-plan-dialog[open]')})));
+  assert(initial.length>0);assert.equal(new Set(initial.map(x=>x.slug)).size,initial.length);assert(initial.every(x=>!x.open&&x.background==='rgb(255, 255, 255)'&&x.rate&&x.speed));assert.equal(await page.locator('.ps-plan-row:visible').count(),0);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+  await page.screenshot({path:'evidence/zip-'+zip+'-'+width+'.png'});await page.screenshot({path:'evidence/zip-'+zip+'-'+width+'-full.png',fullPage:true});
+  const first=cards.filter({has:page.locator('.ps-view-plans')}).first();await first.locator('.ps-view-plans').click();const dialog=first.locator('.him-plan-dialog[open]');await dialog.waitFor();assert(await dialog.locator('.ps-plan-row:visible').count()>0);await page.screenshot({path:'evidence/zip-'+zip+'-'+width+'-details.png'});await dialog.locator('.him-plan-dialog-close').click();assert.equal(await page.locator('.him-plan-dialog[open]').count(),0);
+  const action=cards.locator('.ps-direct-order[data-signup-provider]').first();if(await action.count()){const slug=await action.getAttribute('data-signup-provider');await action.click();await page.locator('#signup-modal.open').waitFor();assert.equal(await page.locator('#su-provider').inputValue(),slug);assert.equal(await page.locator('#su-zip').inputValue(),zip);await page.locator('#su-close').click();}
+  results.push({width,zip,cards:initial});
+ }
+ for(const path of ['/internet-providers/zip/01002/','/internet-providers/cincinnati-oh/','/internet-providers/oh/cincinnati-avondale/','/internet-providers/ohio/']){
+  assert.equal((await page.goto(origin+path)).status(),200);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);assert.equal(await page.locator('#static-providers .plan-card:visible').count(),0);await page.screenshot({path:'evidence/local-'+path.replace(/[^a-z0-9]+/g,'-')+width+'.png',fullPage:true});
+ }
+ await page.goto(origin+'/');await page.locator('.home-conversion-hero .search-bar input').fill('01002');await page.locator('.home-conversion-hero .search-bar button').click();await page.waitForURL(u=>u.searchParams.get('zip')==='01002');await page.locator('.him-compact-provider').first().waitFor();assert.equal(await page.locator('.ps-plan-row:visible').count(),0);await page.screenshot({path:'evidence/home-search-'+width+'.png'});await page.close();
+}}finally{await browser.close();fs.writeFileSync('evidence/compact-results.json',JSON.stringify(results,null,2));}
