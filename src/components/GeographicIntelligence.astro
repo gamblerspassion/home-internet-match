@@ -20,7 +20,7 @@ const f=(v:number)=>v.toLocaleString('en-US');
  <GeographicZipEvidence scope={scope}/>
  <ProviderLocalReports scope={scope}/>
  <FinGeographicMatchup scope={scope} projection={data}/>
- <details class="geo-research-details" open data-mobile-collapse><summary>More local network research and source comparisons</summary>
+ <details class="geo-research-details him-research-disclosure"><summary>More local network research and source comparisons</summary>
  <FinLocalContext scope={scope} projection={data}/>
  <FinEditorialResearch zips={scope.zips} path={scope.path} provider={scope.provider} statewide={statewide} excludeKinds={excludeKinds} excludeTopics={excludeTopics} projection={data}/>
  {!scope.provider&&<FinLocalResearch zips={scope.zips} statewide={statewide} projection={data.networkPresentation}/>}

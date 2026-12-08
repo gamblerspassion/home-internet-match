@@ -253,7 +253,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
       <p style="color:var(--text-secondary);font-size:var(--text-sm);margin-bottom:var(--space-lg);">
         {zipCoverageSummary.length} of {cityData.zipCodes.length} ZIP codes in {cityData.name} have associated ZIP records. Click any ZIP for detailed plans and pricing.
       </p>
-      <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+      <details class="him-research-disclosure" open={zipCoverageSummary.length<=8}><summary>View reported partner coverage by ZIP code</summary><div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
         <table class="compare-table i4a-mobile-data" style="min-width:500px;">
           <thead>
             <tr>
@@ -280,7 +280,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
             })}
           </tbody>
         </table>
-      </div>
+      </div></details>
     </div>
   )}
 

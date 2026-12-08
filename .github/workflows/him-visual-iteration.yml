@@ -1,0 +1,41 @@
+name: HIM visual iteration (local browser only)
+on:
+  push:
+    branches: [him-full-page-visual-2026-12-08]
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      HIM_RELEASE_AUTHORIZED: 'false'
+      I4A_RELEASE_AUTHORIZED: 'false'
+      HIM_ORDER_SUBMISSION_ENABLED: 'false'
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - run: node --check qa/him-full-page-capture.mjs && node qa/him-shopping-surface-inventory.mjs
+      - run: node scripts/him-preview-guard.mjs && node scripts/compile-static-lookup.mjs
+      - run: npm install --no-save --package-lock=false --no-audit --no-fund playwright && npx playwright install --with-deps chromium
+      - name: Start local Astro and capture actual customer journey
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          ./node_modules/.bin/astro dev --host 127.0.0.1 --port 4173 > evidence/server.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 90); do if curl --fail --silent http://127.0.0.1:4173/ -o /dev/null; then break; fi; sleep 2; done
+          curl --fail --silent http://127.0.0.1:4173/ -o /dev/null
+          node qa/him-full-page-capture.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: him-full-page-visual
+          path: evidence/
