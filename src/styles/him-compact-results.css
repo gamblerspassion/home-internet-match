@@ -88,7 +88,7 @@ body#i4a-marketplace main .him-unified-static-grid>.reveal>.provider-card{flex:1
  body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid:has(>:nth-child(5)):not(:has(>:nth-child(7))),
  body#i4a-marketplace #static-providers[data-him-unified-grid]>.him-unified-static-grid:has(>:nth-child(5)):not(:has(>:nth-child(7))){--him-cols:3}
 }
-@container (min-width:1320px){
+@container (min-width:1240px){
  body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid:has(>:nth-child(5)):not(:has(>:nth-child(6))),
  body#i4a-marketplace #static-providers[data-him-unified-grid]>.him-unified-static-grid:has(>:nth-child(5)):not(:has(>:nth-child(6))){--him-cols:5}
 }
@@ -136,3 +136,40 @@ body#i4a-marketplace .local-landing .broadband-snapshot dl>div{border:1px solid 
 body#i4a-marketplace .local-landing .city-market-stats .stats-bar{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr))!important;gap:12px!important}
 body#i4a-marketplace .local-landing .city-market-stats .stat-item{padding:10px!important;border-radius:10px!important;background:#f3f7fc!important;border:1px solid #e0e9f3!important}
 @media(max-width:560px){body#i4a-marketplace .local-landing .bordering-areas .area-links>.card{max-width:none!important;flex-basis:100%!important}}
+
+/* Browser review 48175328495: 1272px actual shopping width; 5 equal cards fit.
+   Keep a single navy shopping stage, then light, separate research sections. */
+body#i4a-marketplace #ps-root #ps-results.ps-marketplace:not(:empty){background:transparent!important;padding:0!important;border:0!important;box-shadow:none!important;margin-inline:0!important;color:#172e4b!important}
+body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-shopping-stage{background:#0b2d6b!important;border-radius:16px!important;padding:clamp(12px,1.7vw,24px)!important;color:#fff!important;margin-bottom:20px!important;min-width:0!important}
+body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-shopping-stage .ps-result-count{color:#e0ebfa!important}
+body#i4a-marketplace #ps-root #ps-results.ps-marketplace .ps-location-heading :is(h2,p){color:#0b2d6b!important;-webkit-text-fill-color:#0b2d6b!important}
+body#i4a-marketplace #ps-root #ps-results.ps-marketplace>:is(.zip-network-reports,.zip-detailed-research,.additional-provider-section){margin:16px 0!important;border:1px solid #dbe5ef!important;border-radius:14px!important;padding:clamp(12px,1.7vw,24px)!important;background:#fff!important;box-shadow:none!important;color:#172e4b!important}
+body#i4a-marketplace #ps-root #ps-results.ps-marketplace>:is(.zip-network-reports,.zip-detailed-research,.additional-provider-section) :is(h2,h3,summary){color:#0b2d6b!important;-webkit-text-fill-color:#0b2d6b!important}
+body#i4a-marketplace #ps-root #ps-results.ps-marketplace>:is(.zip-network-reports,.zip-detailed-research,.additional-provider-section) p{color:#43536b!important}
+body#i4a-marketplace #ps-root #ps-results.ps-marketplace .zip-geographic-visible ul{display:flex!important;flex-wrap:wrap!important;gap:8px!important;list-style:none!important;padding:0!important;margin:8px 0 14px!important}
+body#i4a-marketplace #ps-root #ps-results.ps-marketplace .zip-geographic-visible li{margin:0!important;padding:0!important}
+body#i4a-marketplace #ps-root #ps-results.ps-marketplace .zip-geographic-visible li a{display:block!important;border:1px solid #d5e0eb!important;border-radius:8px!important;background:#f3f7fc!important;padding:9px 12px!important;color:#075fce!important;text-decoration:none!important;font-size:13px!important;font-weight:650!important}
+body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid .him-compact-provider{height:auto!important;grid-template-rows:auto auto auto auto auto!important;align-content:start!important}
+body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid .him-compact-provider .pc-col-info{min-height:0!important;height:auto!important}
+body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid .him-compact-provider .pc-col-metrics{min-height:0!important;height:auto!important}
+body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid .him-compact-provider .pc-offer-terms summary{display:list-item!important;list-style:disclosure-closed!important;text-align:left!important;text-decoration:none!important;min-height:24px!important;padding:4px 0!important;font-weight:600!important}
+body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid .him-compact-provider .pc-offer-terms[open] summary{list-style:disclosure-open!important}
+body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid .him-compact-provider .pc-metric-value{min-width:0!important}
+body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid .him-compact-provider .pc-metric-value strong.him-rate-amount{letter-spacing:-.035em!important}
+@container (min-width:1240px){
+ body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid .him-compact-provider{padding:12px!important;gap:7px!important}
+ body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid .him-compact-provider .pc-col-metrics{padding:8px!important}
+ body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid .him-compact-provider .pc-metric-value strong.him-rate-amount{font-size:23px!important}
+ body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid .him-compact-provider .ps-speed-value strong{font-size:18px!important}
+ body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid .him-compact-provider .pc-col-actions :is(a,button){font-size:12px!important}
+}
+@media(max-width:760px){
+ body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-shopping-stage{border-radius:12px!important;padding:12px!important}
+ body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid .him-compact-provider{padding:12px!important;gap:6px!important;grid-template-rows:auto auto auto auto auto!important}
+ body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid .him-compact-provider .pc-logo-link{height:40px!important}
+ body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid .him-compact-provider .pc-col-metrics{padding:8px!important}
+ body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid .him-compact-provider .pc-col-actions{padding:0!important}
+ body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid .him-compact-provider .pc-offer-terms{padding:0!important;margin:0!important}
+ body#i4a-marketplace .local-landing .broadband-snapshot dl{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ body#i4a-marketplace .local-landing .broadband-snapshot dl>div{padding:9px!important}
+}

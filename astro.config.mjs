@@ -18,6 +18,7 @@ export default defineConfig({
   trailingSlash: 'always',
   build: { format: 'directory' },
   prefetch: false,
+  devToolbar: { enabled: false },
   integrations: [],
   vite: {
     resolve: {
