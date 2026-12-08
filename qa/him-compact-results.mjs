@@ -18,7 +18,7 @@ try{for(const width of [320,390,768,1440]){
  await page.goto(origin+'/internet-providers/cincinnati-oh/?zip=45238');
  await page.waitForFunction(()=>document.querySelector('#ps-root')?.dataset.selectedZip==='45238');
  assert.equal(await page.locator('[data-area-offers]').isVisible(),false);
- const exact=page.locator('#ps-results .him-compact-provider');assert.equal(await exact.count(),5);
+ const exact=page.locator('#ps-results .him-compact-provider');assert.equal(await exact.count(),5);assert.equal(await page.locator('#ps-results .him-compact-provider-grid').count(),1);assert.deepEqual((await exact.evaluateAll(es=>es.map(e=>e.dataset.providerSlug))).sort(),['att-air','brightspeed','spectrum','starlink','tmobile-5g']);assert.equal(await page.locator('.sticky-cta.visible').count(),0);
  assert.equal(await page.locator('#ps-results .ps-plan-row:visible').count(),0);
  const spectrum=exact.filter({has:page.locator('.ps-provider-link',{hasText:'Spectrum'})});
  assert.equal(await spectrum.count(),1);
@@ -36,7 +36,7 @@ try{for(const width of [320,390,768,1440]){
  await sd.locator('.him-plan-dialog-close').click();
  assert.equal(await page.locator('#ps-results .ps-plan-row:visible').count(),0);
  await spectrum.locator('.ps-direct-order').click();await page.locator('#signup-modal.open').waitFor();assert.equal(await page.locator('#su-provider').inputValue(),'spectrum');assert.equal(await page.locator('#su-zip').inputValue(),'45238');await page.locator('#su-close').click();
- await page.goto(origin+'/check-availability/?zip=45238');await page.waitForFunction(()=>document.querySelector('#ps-root')?.dataset.selectedZip==='45238');assert.equal(await page.locator('#ps-results .him-compact-provider').count(),5);assert.equal(await page.locator('#ps-results .ps-plan-row:visible').count(),0);await page.screenshot({path:'evidence/availability-45238-'+width+'.png',fullPage:true});
+ await page.goto(origin+'/check-availability/?zip=45238');await page.waitForFunction(()=>document.querySelector('#ps-root')?.dataset.selectedZip==='45238');assert.equal(await page.locator('#ps-results .him-compact-provider').count(),5);assert.equal(await page.locator('#ps-results .him-compact-provider-grid').count(),1);assert.equal(await page.locator('#ps-results .ps-plan-row:visible').count(),0);await page.screenshot({path:'evidence/availability-45238-'+width+'.png',fullPage:true});
  results.push({width,route:'/internet-providers/cincinnati-oh/?zip=45238',providers:5,spectrumPlans:3,defaultExpanded:0,grid:exactGrid});
  await page.goto(origin+'/');await page.locator('.home-conversion-hero .search-bar input').fill('45238');await page.locator('.home-conversion-hero .search-bar button').click();
  await page.waitForURL(u=>u.pathname==='/internet-providers/cincinnati-oh/'&&u.searchParams.get('zip')==='45238');

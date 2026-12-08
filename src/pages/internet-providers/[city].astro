@@ -97,12 +97,12 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
   <LocalShoppingHero path={path} providers={market.providers} location={cityData.name+", "+stateName} count={market.providers.length+supplemental.length} scope={"Compare fiber, cable and additional home internet options. Service, speed and price vary by address."}/>
 
   <GeographicZipOffers zips={market.zipCodes} name={cityData.name} state={market.state} stateName={stateName}>
-  <div id="static-providers" class="reveal" style="margin-bottom:var(--space-2xl);">
-    <div class="local-offers-heading"><h2>Compare internet plans</h2><span>{providers.length} wired partner options</span></div>
+  <div id="static-providers" data-him-unified-grid class="reveal" style="margin-bottom:var(--space-2xl);">
+    <div class="local-offers-heading"><h2>Compare internet plans</h2><span>{market.providers.length+supplemental.length} provider options</span></div>
     <p class="local-offers-note">Reported local service areas. Offers vary by address.</p>
-    {!providers.length&&<p class="text-secondary">No wired partner plan is listed for the associated ZIP areas. Compare the wireless and satellite choices below and check your address.</p>}
-    <div class="flex flex-col gap-md">
-      {market.providers.map((p, i) => (
+    {!market.providers.length&&!supplemental.length&&<p class="text-secondary">No matching provider plans appear for the associated ZIP areas. Check your address for other options.</p>}
+    <div class="flex flex-col gap-md him-unified-static-grid">
+      {[...market.providers,...supplemental].map((p, i) => (
         <div class="reveal" style={`transition-delay: ${i * 50}ms;`}>
           <ProviderCard anchorId={`local-provider-${p.slug}`} marketProvider={p} showPlans={false} />
         </div>
@@ -110,7 +110,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
     </div>
   </div>
 
-  <SupplementalShopping options={supplemental}/>
+  <SupplementalShopping options={supplemental} linksOnly/>
   <AdditionalProviderCards zips={market.zipCodes} location={cityData.name+", "+stateName} active={[...market.providers,...supplemental].map(p=>p.slug)}/>
   </GeographicZipOffers>
   <LocalBroadbandSnapshot path={path} providers={market.providers}/>

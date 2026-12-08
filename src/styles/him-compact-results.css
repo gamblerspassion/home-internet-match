@@ -54,3 +54,23 @@ body#i4a-marketplace #ps-results.ps-marketplace .additional-provider-section>h3{
 body#i4a-marketplace #ps-results.ps-marketplace .additional-provider-section>p{color:#43536b!important;-webkit-text-fill-color:#43536b!important}
 body#i4a-marketplace #ps-root #ps-results.ps-marketplace .ps-location-heading{grid-column:1/-1}
 body#i4a-marketplace #ps-root #ps-results.ps-marketplace .ps-location-heading :is(h2,p){color:#fff!important;-webkit-text-fill-color:#fff!important}
+
+/* One continuous provider grid. Keep original geographic card proportions, cap sparse grids. */
+body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))!important;gap:15px!important}
+body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid:has(>.him-compact-provider:only-child){grid-template-columns:minmax(0,min(100%,420px))!important}
+body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid:has(>.him-compact-provider:nth-child(2)):not(:has(>.him-compact-provider:nth-child(3))){grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:880px!important}
+body#i4a-marketplace #static-providers[data-him-unified-grid]{max-width:none!important}
+body#i4a-marketplace #static-providers[data-him-unified-grid]>.him-unified-static-grid,
+body#i4a-marketplace main .him-unified-static-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr))!important;gap:15px!important;align-items:stretch!important}
+body#i4a-marketplace main .him-unified-static-grid>.reveal{min-width:0!important;display:flex!important;flex-direction:column!important}
+body#i4a-marketplace main .him-unified-static-grid>.reveal>.provider-card{flex:1!important}
+body#i4a-marketplace #static-providers[data-him-unified-grid]>.him-unified-static-grid:has(>.reveal:only-child){grid-template-columns:minmax(0,min(100%,420px))!important}
+body#i4a-marketplace #static-providers[data-him-unified-grid]>.him-unified-static-grid:has(>.reveal:nth-child(2)):not(:has(>.reveal:nth-child(3))){grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:880px!important}
+@media(min-width:1101px){body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid{grid-template-columns:repeat(min(4,var(--him-visible-providers,1)),minmax(0,1fr))!important}}
+@media(max-width:760px){
+body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid,
+body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid:has(>.him-compact-provider:nth-child(2)),
+body#i4a-marketplace #static-providers[data-him-unified-grid]>.him-unified-static-grid,
+body#i4a-marketplace #static-providers[data-him-unified-grid]>.him-unified-static-grid:has(>.reveal:nth-child(2)),
+body#i4a-marketplace main .him-unified-static-grid{grid-template-columns:minmax(0,1fr)!important;max-width:none!important;gap:11px!important}
+}
