@@ -55,24 +55,69 @@ body#i4a-marketplace #ps-results.ps-marketplace .additional-provider-section>p{c
 body#i4a-marketplace #ps-root #ps-results.ps-marketplace .ps-location-heading{grid-column:1/-1}
 body#i4a-marketplace #ps-root #ps-results.ps-marketplace .ps-location-heading :is(h2,p){color:#fff!important;-webkit-text-fill-color:#fff!important}
 
-/* One continuous provider grid. Keep original geographic card proportions, cap sparse grids. */
-body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))!important;gap:15px!important}
-body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid:has(>.him-compact-provider:only-child){grid-template-columns:minmax(0,min(100%,420px))!important}
-body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid:has(>.him-compact-provider:nth-child(2)):not(:has(>.him-compact-provider:nth-child(3))){grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:880px!important}
-body#i4a-marketplace #static-providers[data-him-unified-grid]{max-width:none!important}
-body#i4a-marketplace #static-providers[data-him-unified-grid]>.him-unified-static-grid,
-body#i4a-marketplace main .him-unified-static-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr))!important;gap:15px!important;align-items:stretch!important}
-body#i4a-marketplace main .him-unified-static-grid>.reveal{min-width:0!important;display:flex!important;flex-direction:column!important}
-body#i4a-marketplace main .him-unified-static-grid>.reveal>.provider-card{flex:1!important}
-body#i4a-marketplace #static-providers[data-him-unified-grid]>.him-unified-static-grid:has(>.reveal:only-child){grid-template-columns:minmax(0,min(100%,420px))!important}
-body#i4a-marketplace #static-providers[data-him-unified-grid]>.him-unified-static-grid:has(>.reveal:nth-child(2)):not(:has(>.reveal:nth-child(3))){grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:880px!important}
-/* At wide widths fit as many readable cards as the container allows; no empty tracks. */
-@media(max-width:760px){
-body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid,
-body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid:has(>.him-compact-provider:nth-child(2)),
-body#i4a-marketplace #static-providers[data-him-unified-grid]>.him-unified-static-grid,
-body#i4a-marketplace #static-providers[data-him-unified-grid]>.him-unified-static-grid:has(>.reveal:nth-child(2)),
-body#i4a-marketplace main .him-unified-static-grid{grid-template-columns:minmax(0,1fr)!important;max-width:none!important;gap:11px!important}
-}
 
+/* HIM shopping rows: identical card widths, centered last row, no empty tracks.
+   Container width, rather than viewport width alone, controls card density. */
+body#i4a-marketplace #ps-root #ps-results.ps-marketplace .ps-offer-list,
+body#i4a-marketplace #static-providers[data-him-unified-grid]{container-type:inline-size}
+body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid,
+body#i4a-marketplace #static-providers[data-him-unified-grid]>.him-unified-static-grid,
+body#i4a-marketplace main .him-unified-static-grid{
+ --him-cols:1;display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;justify-content:center!important;align-items:stretch!important;gap:15px!important;width:100%!important;max-width:none!important
+}
+body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid>.him-compact-provider,
+body#i4a-marketplace #static-providers[data-him-unified-grid]>.him-unified-static-grid>.reveal,
+body#i4a-marketplace main .him-unified-static-grid>.reveal{
+ flex:0 0 calc((100% - (var(--him-cols) - 1)*15px)/var(--him-cols))!important;width:calc((100% - (var(--him-cols) - 1)*15px)/var(--him-cols))!important;max-width:420px!important;min-width:0!important;margin:0!important;box-sizing:border-box!important
+}
+body#i4a-marketplace #static-providers[data-him-unified-grid]{max-width:none!important}
+body#i4a-marketplace main .him-unified-static-grid>.reveal{display:flex!important;flex-direction:column!important}
+body#i4a-marketplace main .him-unified-static-grid>.reveal>.provider-card{flex:1!important;width:100%!important}
+@container (min-width:510px){
+ body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid,
+ body#i4a-marketplace #static-providers[data-him-unified-grid]>.him-unified-static-grid{--him-cols:2}
+}
+@container (min-width:765px){
+ body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid,
+ body#i4a-marketplace #static-providers[data-him-unified-grid]>.him-unified-static-grid{--him-cols:3}
+}
+@container (min-width:1030px){
+ body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid,
+ body#i4a-marketplace #static-providers[data-him-unified-grid]>.him-unified-static-grid{--him-cols:4}
+ /* Five or six at this width are more balanced as three + two/three. */
+ body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid:has(>:nth-child(5)):not(:has(>:nth-child(7))),
+ body#i4a-marketplace #static-providers[data-him-unified-grid]>.him-unified-static-grid:has(>:nth-child(5)):not(:has(>:nth-child(7))){--him-cols:3}
+}
+@container (min-width:1320px){
+ body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid:has(>:nth-child(5)):not(:has(>:nth-child(6))),
+ body#i4a-marketplace #static-providers[data-him-unified-grid]>.him-unified-static-grid:has(>:nth-child(5)):not(:has(>:nth-child(6))){--him-cols:5}
+}
+body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid:has(>:only-child),
+body#i4a-marketplace #static-providers[data-him-unified-grid]>.him-unified-static-grid:has(>:only-child){--him-cols:1}
+body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid:has(>:nth-child(2)):not(:has(>:nth-child(3))),
+body#i4a-marketplace #static-providers[data-him-unified-grid]>.him-unified-static-grid:has(>:nth-child(2)):not(:has(>:nth-child(3))){--him-cols:2}
+@media(max-width:560px){
+ body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid,
+ body#i4a-marketplace #static-providers[data-him-unified-grid]>.him-unified-static-grid{--him-cols:1!important}
+}
 body#i4a-marketplace #ps-root #ps-results.ps-marketplace .him-compact-provider-grid .him-compact-provider .pc-metric-value strong.him-rate-amount{font-size:clamp(20px,1.75vw,28px)!important;max-width:100%!important}
+/* Below-fold refinements scoped to existing geographic content; no content removed. */
+body#i4a-marketplace .local-landing :is(.broadband-snapshot,.city-market-stats,.geo-snapshot,.geo-intelligence,.bordering-areas){border:1px solid #dbe5ef!important;border-radius:16px!important;background:#fff!important;color:#162c49!important;box-shadow:none!important}
+body#i4a-marketplace .local-landing :is(.broadband-snapshot,.city-market-stats,.geo-snapshot,.bordering-areas){padding:clamp(14px,2.3vw,28px)!important;margin-block:20px!important}
+body#i4a-marketplace .local-landing .city-market-stats :is(.stat-value,.stat-label){color:#0b2d6b!important}
+body#i4a-marketplace .local-landing .city-market-stats .stat-value{font-size:clamp(20px,2.2vw,30px)!important}
+body#i4a-marketplace .local-landing .geo-intelligence{padding:clamp(12px,1.8vw,24px)!important}
+body#i4a-marketplace .local-landing :is(#compare,#plans,#about,#best-for,.geo-intelligence,.bordering-areas) h2{color:#0b2d6b!important;letter-spacing:-.025em!important}
+body#i4a-marketplace .local-landing :is(.compare-table,.geo-intelligence table){border-collapse:separate!important;border-spacing:0!important;border:1px solid #dce6f0!important;border-radius:12px!important;overflow:hidden!important;background:white!important}
+body#i4a-marketplace .local-landing :is(.compare-table,.geo-intelligence table) th{background:#e8eff8!important;color:#18365a!important;font-size:12px!important;text-transform:none!important;letter-spacing:0!important}
+body#i4a-marketplace .local-landing :is(.compare-table,.geo-intelligence table) td{background:#fff!important;color:#253a53!important;border-bottom:1px solid #e5edf4!important;font-size:13px!important}
+body#i4a-marketplace .local-landing :is(.compare-table,.geo-intelligence table) tbody tr:nth-child(even) td{background:#f6f9fc!important}
+body#i4a-marketplace .local-landing .geo-research-details{border:1px solid #dbe5ef!important;border-radius:12px!important;background:white!important}
+body#i4a-marketplace .local-landing .him-zip-directory{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,94px),1fr))!important;gap:8px!important;background:transparent!important;padding:0!important}
+body#i4a-marketplace .local-landing .him-zip-directory .card.hover-lift{padding:10px!important;border:1px solid #d5e0eb!important;border-radius:9px!important;background:#f3f7fc!important;color:#0b2d6b!important;box-shadow:none!important}
+body#i4a-marketplace .local-landing .him-zip-directory .card.hover-lift:hover{background:#e2efff!important;border-color:#93b7e3!important}
+body#i4a-marketplace .local-landing .city-editorial>.card{border:1px solid #dce6f0!important;border-radius:12px!important;background:#f6f9fc!important;padding:clamp(14px,2vw,24px)!important}
+body#i4a-marketplace .local-landing .city-editorial :is(p,li){line-height:1.6!important}
+body#i4a-marketplace #ps-root #ps-results.ps-marketplace :is(.zip-detailed-research,.additional-provider-section){background:#fff!important;color:#172e4b!important;border:1px solid #dbe5ef!important;border-radius:12px!important}
+body#i4a-marketplace #ps-root #ps-results.ps-marketplace .zip-research-table th{background:#e8eff8!important;color:#18365a!important}
+body#i4a-marketplace #ps-root #ps-results.ps-marketplace .zip-research-table td{background:#fff!important;color:#253a53!important;border-bottom:1px solid #e5edf4!important}

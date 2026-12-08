@@ -25,8 +25,8 @@ try{for(const width of [320,390,768,1440]){
  assert.match(await spectrum.locator('.ps-price-value').innerText(),/\$30(?:\.00)?/);
  assert.match(await spectrum.locator('.ps-speed-value').innerText(),/100\s*Mbps/i);
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
- const exactGrid=await page.locator('#ps-results .him-compact-provider-grid').first().evaluate(e=>({columns:getComputedStyle(e).gridTemplateColumns,display:getComputedStyle(e).display}));
- assert.equal(exactGrid.display,'grid');if(width>=1101)assert(exactGrid.columns.split(' ').filter(x=>parseFloat(x)>0).length>=3);const rects=await exact.evaluateAll(es=>es.map(e=>{const r=e.getBoundingClientRect();return {slug:e.dataset.providerSlug,x:r.x,y:r.y,w:r.width,h:r.height}}));const firstRow=rects.filter(r=>Math.abs(r.y-rects[0].y)<3);if(width>=1440)assert(firstRow.length>=4,JSON.stringify(rects));for(const r of rects)assert(r.x>=0&&r.x+r.w<=width+1);assert.equal(await page.locator('#ps-results .ps-offer-group').count(),1);
+ const exactGrid=await page.locator('#ps-results .him-compact-provider-grid').first().evaluate(e=>({columns:getComputedStyle(e).getPropertyValue('--him-cols').trim(),display:getComputedStyle(e).display}));
+ assert.equal(exactGrid.display,'flex');if(width>=1101)assert(Number(exactGrid.columns)>=3);const rects=await exact.evaluateAll(es=>es.map(e=>{const r=e.getBoundingClientRect();return {slug:e.dataset.providerSlug,x:r.x,y:r.y,w:r.width,h:r.height}}));const firstRow=rects.filter(r=>Math.abs(r.y-rects[0].y)<3);if(width>=1440)assert([3,5].includes(firstRow.length),JSON.stringify(rects));for(const r of rects)assert(r.x>=0&&r.x+r.w<=width+1);assert.equal(await page.locator('#ps-results .ps-offer-group').count(),1);
  await page.screenshot({path:'evidence/cincinnati-45238-'+width+'.png'});
  await page.locator('#ps-results').scrollIntoViewIfNeeded();await page.screenshot({path:'evidence/cincinnati-45238-'+width+'-shopping.png'});
  await page.screenshot({path:'evidence/cincinnati-45238-'+width+'-full.png',fullPage:true});

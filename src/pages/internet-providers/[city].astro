@@ -395,7 +395,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
     <p style="color:var(--text-secondary);font-size:var(--text-sm);margin-bottom:var(--space-lg);">
       Check your service ZIP for a narrower comparison, then confirm your address.
     </p>
-    <div class="grid grid-6 gap-sm">
+    <div class="grid grid-6 gap-sm him-zip-directory">
       {cityData.zipCodes.slice(0, 18).map(zip => (
         <a href={zipLink(zip)} style="text-decoration:none;">
           <div class="card hover-lift" style="padding:var(--space-md);text-align:center;">
