@@ -113,7 +113,9 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
   </div>
 
   <SupplementalShopping options={supplemental} linksOnly/>
+  <HimGuideSection id="him-other-networks" title="More reported internet networks" description="Explore additional providers and published plan examples for the wider area." number="+">
   <AdditionalProviderCards zips={market.zipCodes} location={cityData.name+", "+stateName} active={[...market.providers,...supplemental].map(p=>p.slug)}/>
+  </HimGuideSection>
   </GeographicZipOffers>
   <HimLocalOverview location={cityData.name} path={path} providers={market.providers} region={market.state}/>
   <h2 class="him-explore-heading">Explore internet in {cityData.name}</h2><p class="him-explore-intro">Choose what you want to know. Compare detailed plans, explore coverage data or find a nearby guide.</p>

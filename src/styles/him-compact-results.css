@@ -277,3 +277,20 @@ body#i4a-marketplace main .local-landing #faq{margin-top:28px!important}
 body#i4a-marketplace main .local-landing #faq .faq-item{border:1px solid #dbe5ef!important;border-radius:10px!important;margin:8px 0!important;background:white!important}
 body#i4a-marketplace main .local-landing #faq .faq-question{padding:14px!important;color:#0b2d6b!important;font-size:15px!important}
 @media(max-width:760px){body#i4a-marketplace main .him-overview-grid{grid-template-columns:1fr!important}body#i4a-marketplace main .him-overview-heading{gap:10px!important;margin-bottom:12px!important}body#i4a-marketplace main .him-guide-section>.him-guide-summary{padding:12px!important;gap:9px!important}body#i4a-marketplace main .him-guide-number{flex-basis:30px;height:30px}body#i4a-marketplace main .him-guide-copy small{font-size:12px!important}body#i4a-marketplace main .him-map-entry .coverage-guide-actions{display:grid!important;grid-template-columns:1fr 1fr!important}body#i4a-marketplace main .him-map-entry .coverage-guide-actions a{font-size:12px!important;padding:7px!important}}
+
+/* Full-page review: compact secondary network reports and consistent availability shopping stage. */
+body#i4a-marketplace main .availability-provider-stage{background:#0b2d6b!important;border-radius:16px!important;border:0!important;padding:clamp(12px,2vw,24px)!important}
+body#i4a-marketplace main .availability-provider-stage :is(h2,h3){color:#fff!important}
+body#i4a-marketplace main .availability-provider-stage .provider-card :is(h2,h3){color:#0b2d6b!important}
+body#i4a-marketplace main .local-landing .him-guide-content>.additional-provider-section{margin:0!important}
+body#i4a-marketplace main .local-landing .him-guide-content .additional-provider-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))!important;gap:12px!important}
+body#i4a-marketplace main .local-landing .him-guide-content .additional-provider-card{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:space-between!important;gap:8px!important;padding:12px!important;border:1px solid #dbe5ef!important;border-radius:11px!important;background:#fff!important;min-width:0!important}
+body#i4a-marketplace main .local-landing .him-guide-content .additional-provider-link{margin-top:auto!important}
+body#i4a-marketplace main .local-landing .him-overview-heading>.btn{display:none!important}
+body#i4a-marketplace main .local-landing .him-map-entry .coverage-guide-actions{display:flex!important;flex-wrap:wrap!important}
+body#i4a-marketplace main .local-landing .him-map-entry .coverage-guide-actions>a{flex:1 1 120px!important}
+body#i4a-marketplace main .local-landing .him-overview-grid>.broadband-snapshot{padding:12px!important}
+body#i4a-marketplace main .local-landing .him-overview-grid .broadband-snapshot dl{gap:8px!important}
+body#i4a-marketplace main .local-landing .him-overview-grid .broadband-snapshot dl>div{padding:8px!important}
+body#i4a-marketplace main .local-landing .him-map-entry{padding:12px!important}
+@media(max-width:760px){body#i4a-marketplace main .local-landing .him-guide-content .additional-provider-grid{grid-template-columns:1fr!important}body#i4a-marketplace main .local-landing .him-overview-grid{gap:8px!important}}

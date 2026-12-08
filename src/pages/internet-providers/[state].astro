@@ -51,7 +51,9 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
 
   <div id="static-providers" data-him-unified-grid class="reveal" style="margin-bottom:var(--space-2xl)"><div class="local-offers-heading"><h2>Compare internet plans</h2><span>{market.providers.length+supplemental.length} provider options</span></div><p class="local-offers-note">{context.scope} Offers vary by address.</p><div class="flex flex-col gap-md him-unified-static-grid">{[...market.providers,...supplemental].map((p:any)=><div class="reveal"><ProviderCard anchorId={`local-provider-${p.slug}`} marketProvider={p} /></div>)}</div>{market.providers.length===0&&supplemental.length===0&&<div class="card"><p>No matching partner options appear in these records. Other providers may serve this address.</p><a href="#get-connected" class="btn btn-cta">Request help</a></div>}</div>
   <SupplementalShopping options={supplemental} linksOnly/>
+  <HimGuideSection id="him-other-networks" title="More reported internet networks" description="Explore additional providers and published plan examples for the wider area." number="+">
   <AdditionalProviderCards zips={market.zipCodes} location={stateName} active={[...market.providers,...supplemental].map(p=>p.slug)}/>
+  </HimGuideSection>
   <HimLocalOverview location={name} path={path} providers={market.providers} region={market.state}/>
   <h2 class="him-explore-heading">Explore internet in {name}</h2><p class="him-explore-intro">Choose a topic for detailed plan comparisons, coverage research and nearby internet guides.</p>
 
