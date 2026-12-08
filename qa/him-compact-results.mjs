@@ -26,7 +26,7 @@ try{for(const width of [320,390,768,1440]){
  assert.match(await spectrum.locator('.ps-speed-value').innerText(),/100\s*Mbps/i);
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
  const exactGrid=await page.locator('#ps-results .him-compact-provider-grid').first().evaluate(e=>({columns:getComputedStyle(e).gridTemplateColumns,display:getComputedStyle(e).display}));
- assert.equal(exactGrid.display,'grid');if(width>=1101)assert(exactGrid.columns.split(' ').filter(x=>parseFloat(x)>0).length>=2);
+ assert.equal(exactGrid.display,'grid');if(width>=1101)assert(exactGrid.columns.split(' ').filter(x=>parseFloat(x)>0).length>=3);const rects=await exact.evaluateAll(es=>es.map(e=>{const r=e.getBoundingClientRect();return {slug:e.dataset.providerSlug,x:r.x,y:r.y,w:r.width,h:r.height}}));const firstRow=rects.filter(r=>Math.abs(r.y-rects[0].y)<3);if(width>=1440)assert(firstRow.length>=4,JSON.stringify(rects));for(const r of rects)assert(r.x>=0&&r.x+r.w<=width+1);assert.equal(await page.locator('#ps-results .ps-offer-group').count(),1);
  await page.screenshot({path:'evidence/cincinnati-45238-'+width+'.png'});
  await page.locator('#ps-results').scrollIntoViewIfNeeded();await page.screenshot({path:'evidence/cincinnati-45238-'+width+'-shopping.png'});
  await page.screenshot({path:'evidence/cincinnati-45238-'+width+'-full.png',fullPage:true});
@@ -41,6 +41,6 @@ try{for(const width of [320,390,768,1440]){
  await page.goto(origin+'/');await page.locator('.home-conversion-hero .search-bar input').fill('45238');await page.locator('.home-conversion-hero .search-bar button').click();
  await page.waitForURL(u=>u.pathname==='/internet-providers/cincinnati-oh/'&&u.searchParams.get('zip')==='45238');
  await page.waitForFunction(()=>document.querySelector('#ps-root')?.dataset.selectedZip==='45238');assert.equal(await page.locator('#ps-results .him-compact-provider').count(),5);assert.equal(await page.locator('#ps-results .ps-plan-row:visible').count(),0);
- await page.screenshot({path:'evidence/home-to-cincinnati-45238-'+width+'.png'});
+ await page.screenshot({path:'evidence/home-to-cincinnati-45238-'+width+'.png'});await page.locator('#ps-results .him-compact-provider-grid').screenshot({path:'evidence/cincinnati-45238-unified-grid-'+width+'.png'});assert.equal(await page.locator('.sticky-cta.visible').count(),0);
  await page.goto(origin+'/');await page.locator('.home-conversion-hero .search-bar input').fill('01002');await page.locator('.home-conversion-hero .search-bar button').click();await page.waitForURL(u=>u.searchParams.get('zip')==='01002');await page.locator('.him-compact-provider').first().waitFor();assert.equal(await page.locator('.ps-plan-row:visible').count(),0);await page.screenshot({path:'evidence/home-search-'+width+'.png'});await page.close();
 }}finally{await browser.close();fs.writeFileSync('evidence/compact-results.json',JSON.stringify(results,null,2));}
