@@ -12,7 +12,7 @@ export async function loadResearch(zip,fetcher=fetch){
 }
 const finite=v=>typeof v==='number'&&Number.isFinite(v);
 const number=v=>finite(v)?v.toLocaleString():'Not reported';
-function section(body,title,rows,format){if(!rows.length)return;body.append(node('h4',title));const list=node('ul');for(const row of rows)list.append(node('li',format(row)));body.append(list);}
+function section(body,title,rows,format){if(!rows.length)return;const list=node('ul');for(const row of rows)list.append(node('li',format(row)));if(rows.length>3){const disclosure=node('details');disclosure.className='him-research-disclosure';disclosure.append(node('summary',title+' ('+rows.length+' reports)'),list);body.append(disclosure);}else body.append(node('h4',title),list);}
 function researchTable(body,title,headers,rows,format){
  if(!rows.length)return;
  const section=node('section');section.className='zip-research-section';section.append(node('h3',title));

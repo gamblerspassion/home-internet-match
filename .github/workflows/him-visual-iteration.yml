@@ -7,7 +7,7 @@ permissions:
 jobs:
   visual:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     env:
       HIM_RELEASE_AUTHORIZED: 'false'
       I4A_RELEASE_AUTHORIZED: 'false'
@@ -34,7 +34,10 @@ jobs:
           trap 'kill "$pid" 2>/dev/null || true' EXIT
           for i in $(seq 1 90); do if curl --fail --silent http://127.0.0.1:4173/ -o /dev/null; then break; fi; sleep 2; done
           curl --fail --silent http://127.0.0.1:4173/ -o /dev/null
-          node qa/him-full-page-capture.mjs
+          status=0
+          node qa/him-full-page-capture.mjs || status=1
+          node qa/him-family-audit.mjs || status=1
+          exit "$status"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

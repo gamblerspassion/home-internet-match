@@ -344,7 +344,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
   {otherCities.length > 0 && (
     <div class="reveal" style="margin-bottom:var(--space-2xl);">
       <h2 style="margin-bottom:var(--space-sm);">Browse more cities in {stateName}</h2><p class="text-secondary">For nearby markets, use the bordering ZIP guides above. The state directory includes all published city guides.</p>
-      <div class="grid grid-4 gap-sm" style="margin-bottom:var(--space-md);">
+      <div class="grid grid-4 gap-sm him-city-directory" style="margin-bottom:var(--space-md);">
         {otherCities.map(city => (
           <a href={city.path} style="display:block;padding:var(--space-xs) 0;font-size:var(--text-sm);color:var(--text-secondary);">{city.name}</a>
         ))}
@@ -583,7 +583,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
 
   });
 </script>
-{cityProviders.length>0&&<section class="section"><div class="container"><h2>Provider guides for {market.name}</h2><div class="grid grid-3">{cityProviders.map(c=><a class="card" href={c.path}>{market.providers.find(p=>p.slug===getRouteRecord(c.path).provider)?.name||c.name} in {market.name}</a>)}</div></div></section>}
+{cityProviders.length>0&&<section class="section him-provider-guide-directory"><div class="container"><h2>Provider guides for {market.name}</h2><div class="grid grid-3">{cityProviders.map(c=><a class="card" href={c.path}>{market.providers.find(p=>p.slug===getRouteRecord(c.path).provider)?.name||c.name} in {market.name}</a>)}</div></div></section>}
 </Base>
 
 <style>
