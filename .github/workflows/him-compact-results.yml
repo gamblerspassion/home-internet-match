@@ -22,6 +22,7 @@ jobs:
           node-version: '22'
       - run: npm ci --no-audit --no-fund
       - run: node --test qa/him-original-checkout-contract.test.mjs qa/him-fin-bridge.test.mjs qa/him-publication-mode.test.mjs
+      - run: node qa/him-shopping-surface-inventory.mjs
       - run: npm run build
       - run: npm install --no-save --package-lock=false --no-audit --no-fund playwright && npx playwright install --with-deps chromium
       - name: Confirm compact cards, details on request and unchanged checkout

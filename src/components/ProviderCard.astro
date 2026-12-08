@@ -37,7 +37,7 @@ const badgeLabels: Record<string, string> = {
 };
 ---
 
-<div id={anchorId} class={`provider-card i4a-offer-row${provider.isPartner ? ' provider-card--partner' : ''}`} data-rank={rank}>
+<div id={anchorId} class={`provider-card i4a-offer-row${showPlans ? "" : " him-standard-provider-card"}${provider.isPartner ? ' provider-card--partner' : ''}`} data-rank={rank}>
 
   {badge && !marketProvider && (
     <div class={`pc-badge pc-badge-${badge}`}>

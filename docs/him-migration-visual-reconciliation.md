@@ -12,3 +12,6 @@
 
 ## Owner's exact deployed reproduction
 `/internet-providers/cincinnati-oh/?zip=45238` uses GeographicZipOffers → ProviderSearch → static-market, hiding static area cards and auto-expanding the first dynamic provider in main. Added explicit four-viewport tests for the exact URL and homepage navigation to it, five provider cards, Spectrum $30/100 Mbps, three plans available on demand, preserved selected ZIP and provider at checkout, no auto-expanded plans. Existing main remains unchanged pending rendered proof.
+
+## Site-wide owner directive
+The original homepage provider-card design is the comparison standard, not merely a ZIP-specific theme. The shared static ProviderCard uses homepage-derived rules for every comparison instance (dedicated provider pages with explicit showPlans keep their plan content), and every dynamic search mode uses compact provider cards with collapsed plan details. Added source inventory and rendered checks for provider directory, state/city/neighborhood/ZIP, address availability and exact owner-reported route. Existing editorial and geographic research content is retained. No live deployment until rendered acceptance.
