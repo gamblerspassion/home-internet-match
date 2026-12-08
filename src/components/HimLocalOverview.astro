@@ -1,0 +1,10 @@
+---
+import LocalBroadbandSnapshot from './LocalBroadbandSnapshot.astro';
+import CoverageMap from './CoverageMap.astro';
+interface Props {location:string;path:string;providers:any[];region:string;}
+const {location,path,providers,region}=Astro.props;
+---
+<section class="him-local-overview" id="local-coverage-map" aria-label="Local internet overview">
+ <div class="him-overview-heading"><div><span class="him-overview-eyebrow">YOUR LOCAL INTERNET GUIDE</span><h2>Internet coverage in {location}</h2><p>Compare reported options and check service at your exact address.</p></div><a href="/check-availability/" class="btn btn-primary">Check my address</a></div>
+ <div class="him-overview-grid"><LocalBroadbandSnapshot path={path} providers={providers}/><div class="him-map-entry"><span class="him-map-symbol" aria-hidden="true"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8l10-4 10 4 10-4v24l-10 4-10-4-10 4zM13 4v24M23 8v24"/><circle cx="23" cy="16" r="3" fill="currentColor"/></svg></span><h3>Explore the broadband map</h3><CoverageMap height="420px" preselect={providers[0]?.slug} region={region}/></div></div>
+</section>

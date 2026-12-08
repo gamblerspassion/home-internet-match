@@ -1,0 +1,10 @@
+---
+interface Props {id:string;title:string;description:string;number:string;enabled?:boolean;}
+const {id,title,description,number,enabled=true}=Astro.props;
+---
+{enabled?<details id={id} class="him-guide-section" data-him-section><summary class="him-guide-summary"><span class="him-guide-number" aria-hidden="true">{number}</span><span class="him-guide-copy"><strong>{title}</strong><small>{description}</small></span><span class="him-guide-indicator" aria-hidden="true">+</span></summary><div class="him-guide-content"><slot/></div></details>:<slot/>}
+<script>
+function revealTarget(){if(!location.hash)return;let target:HTMLElement|null=null;try{target=document.getElementById(decodeURIComponent(location.hash.slice(1)));}catch{return;}if(!target)return;let p:HTMLElement|null=target;while(p){if(p instanceof HTMLDetailsElement)p.open=true;p=p.parentElement;}requestAnimationFrame(()=>target?.scrollIntoView({block:'start'}));}
+document.addEventListener('click',e=>{const t=e.target instanceof Element?e.target.closest('a[href^="#"]'):null;if(!t)return;const id=t.getAttribute('href')?.slice(1);if(!id)return;const target=document.getElementById(id);if(!target)return;let p:HTMLElement|null=target;while(p){if(p instanceof HTMLDetailsElement)p.open=true;p=p.parentElement;}});
+window.addEventListener('hashchange',revealTarget);revealTarget();
+</script>

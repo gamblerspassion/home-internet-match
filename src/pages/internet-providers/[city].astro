@@ -1,5 +1,7 @@
 ---
 import Base from '@layouts/Base.astro';
+import HimGuideSection from '@components/HimGuideSection.astro';
+import HimLocalOverview from '@components/HimLocalOverview.astro';
 import GeographicZipOffers from '@components/GeographicZipOffers.astro';
 import LocalShoppingHero from '@components/LocalShoppingHero.astro';
 import LocalBroadbandSnapshot from '@components/LocalBroadbandSnapshot.astro';
@@ -113,9 +115,11 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
   <SupplementalShopping options={supplemental} linksOnly/>
   <AdditionalProviderCards zips={market.zipCodes} location={cityData.name+", "+stateName} active={[...market.providers,...supplemental].map(p=>p.slug)}/>
   </GeographicZipOffers>
-  <LocalBroadbandSnapshot path={path} providers={market.providers}/>
-  <nav class="local-guide-nav" aria-label="On this page"><a href="#best-for">Buying guide</a><a href="#compare">Compare</a><a href="#plans">Plans</a><a href="#about">About</a><a href="#faq">FAQ</a></nav>
+  <HimLocalOverview location={cityData.name} path={path} providers={market.providers} region={market.state}/>
+  <h2 class="him-explore-heading">Explore internet in {cityData.name}</h2><p class="him-explore-intro">Choose what you want to know. Compare detailed plans, explore coverage data or find a nearby guide.</p>
 
+
+<HimGuideSection id="him-compare" title="Compare plans & local options" description="Plan tiers, exact prices, coverage comparisons and household needs." number="01">
   <!-- STATS BAR -->
   <div class="card reveal city-market-stats" style="margin-bottom:var(--space-2xl);padding:var(--space-xl);">
     <div class="stats-bar">
@@ -148,7 +152,10 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
 
   <GeographicMarketComparison context={comparisonContext}/>
 
-  <!-- ═══════════════════════════════════════════
+  
+</HimGuideSection>
+<HimGuideSection id="him-research" title="Coverage research & buying guide" description="Local network evidence, technology, availability and practical advice." number="02">
+<!-- ═══════════════════════════════════════════
        STEP 12: EXPANDED EDITORIAL (1,500+ words)
        ═══════════════════════════════════════════ -->
   <div id="about" class="reveal" style="margin-bottom:var(--space-2xl);">
@@ -182,12 +189,14 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
       <p><strong>Fiber:</strong> Uses optical connections and can support high download and upload rates. Compare actual equipment, availability and upload tiers. {fiberProviders.length?'Reported fiber partners: '+fiberProviders.map(p=>p.name).join(', ')+'.':''}</p>
       <p><strong>Cable:</strong> Uses coaxial infrastructure and can provide fast downloads for streaming and home offices. Ask about upload speeds and network congestion. {cableProviders.length?'Reported cable partners: '+cableProviders.map(p=>p.name).join(', ')+'.':''}</p>
       <p><strong>Other technologies:</strong> Explore the wireless and satellite plans listed above, or <a href="/wireless-internet/">compare equipment and service types</a> if you want an alternative to fiber or cable.</p>
-      <h3 style="margin-top:var(--space-lg);">Explore reported coverage</h3>
-      <CoverageMap height="420px" preselect={market.providers[0]?.slug} region={market.state}/>
+
     </div>
   </div>
 
-  <!-- ═══════════════════════════════════════════
+  
+</HimGuideSection>
+<HimGuideSection id="him-affordability" title="Save on home internet" description="Affordable options, assistance programs and help choosing a plan." number="03">
+<!-- ═══════════════════════════════════════════
        STEP 14: FREE WIFI / LOW-INCOME SECTION
        ═══════════════════════════════════════════ -->
   <div class="reveal" style="margin-bottom:var(--space-2xl);">
@@ -244,7 +253,10 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
     </div>
   </div>
 
-  <!-- ═══════════════════════════════════════════
+  
+</HimGuideSection>
+<HimGuideSection id="him-areas" title="Find your ZIP & nearby areas" description="ZIP coverage, neighborhoods, regional guides and broadband glossary." number="04">
+<!-- ═══════════════════════════════════════════
        ZIP COVERAGE TABLE — confirmed providers per ZIP
        ═══════════════════════════════════════════ -->
   {hasZipCoverage && (
@@ -376,6 +388,11 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
     </details>
   </div>
 
+
+</HimGuideSection>
+  <HimGuideSection id="him-provider-guides" title="Local provider guides" description="Explore individual provider plans and service areas." number="05">
+{cityProviders.length>0&&<section class="section him-provider-guide-directory"><div class="container"><h2>Provider guides for {market.name}</h2><div class="grid grid-3">{cityProviders.map(c=><a class="card" href={c.path}>{market.providers.find(p=>p.slug===getRouteRecord(c.path).provider)?.name||c.name} in {market.name}</a>)}</div></div></section>}
+</HimGuideSection>
   <!-- FAQ -->
   <div id="faq" class="reveal" style="margin-bottom:var(--space-2xl);">
     <h2 style="margin-bottom:var(--space-xl);">Frequently Asked Questions — {cityData.name}, {stateName} Internet</h2>
@@ -387,7 +404,8 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
     ))}
   </div>
 
-  <!-- ═══════════════════════════════════════════
+  <HimGuideSection id="him-more-zips" title="More ZIP guides" description="Browse related service ZIPs and local shopping pages." number="05">
+<!-- ═══════════════════════════════════════════
        RELATED AREAS
        ═══════════════════════════════════════════ -->
   <div class="reveal" style="margin-bottom:var(--space-2xl);">
@@ -411,7 +429,9 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
     )}
   </div>
 
-  <!-- ═══════════════════════════════════════════
+  
+</HimGuideSection>
+<!-- ═══════════════════════════════════════════
        STEP 15: EDITORIAL DISCLAIMER + METHODOLOGY
        ═══════════════════════════════════════════ -->
   <div class="reveal" style="margin-bottom:var(--space-2xl);">
@@ -583,7 +603,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
 
   });
 </script>
-{cityProviders.length>0&&<section class="section him-provider-guide-directory"><div class="container"><h2>Provider guides for {market.name}</h2><div class="grid grid-3">{cityProviders.map(c=><a class="card" href={c.path}>{market.providers.find(p=>p.slug===getRouteRecord(c.path).provider)?.name||c.name} in {market.name}</a>)}</div></div></section>}
+
 </Base>
 
 <style>

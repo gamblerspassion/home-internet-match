@@ -1,5 +1,7 @@
 ---
 import Base from '@layouts/Base.astro';
+import HimGuideSection from '@components/HimGuideSection.astro';
+import HimLocalOverview from '@components/HimLocalOverview.astro';
 import AreaBroadbandReport from '@components/AreaBroadbandReport.astro';
 import LocalShoppingHero from '@components/LocalShoppingHero.astro';
 import LocalBroadbandSnapshot from '@components/LocalBroadbandSnapshot.astro';
@@ -50,13 +52,21 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
   <div id="static-providers" data-him-unified-grid class="reveal" style="margin-bottom:var(--space-2xl)"><div class="local-offers-heading"><h2>Compare internet plans</h2><span>{market.providers.length+supplemental.length} provider options</span></div><p class="local-offers-note">{context.scope} Offers vary by address.</p><div class="flex flex-col gap-md him-unified-static-grid">{[...market.providers,...supplemental].map((p:any)=><div class="reveal"><ProviderCard anchorId={`local-provider-${p.slug}`} marketProvider={p} /></div>)}</div>{market.providers.length===0&&supplemental.length===0&&<div class="card"><p>No matching partner options appear in these records. Other providers may serve this address.</p><a href="#get-connected" class="btn btn-cta">Request help</a></div>}</div>
   <SupplementalShopping options={supplemental} linksOnly/>
   <AdditionalProviderCards zips={market.zipCodes} location={stateName} active={[...market.providers,...supplemental].map(p=>p.slug)}/>
-  <LocalBroadbandSnapshot path={path} providers={market.providers}/>
-  <nav class="local-guide-nav" aria-label="On this page"><a href="#static-providers">Providers</a><a href="#compare">Compare</a><a href="#plans">Plans</a><a href="#about">About</a><a href="#faq">FAQ</a></nav>
+  <HimLocalOverview location={name} path={path} providers={market.providers} region={market.state}/>
+  <h2 class="him-explore-heading">Explore internet in {name}</h2><p class="him-explore-intro">Choose a topic for detailed plan comparisons, coverage research and nearby internet guides.</p>
+
+<HimGuideSection id="him-compare" title="Compare plans & local options" description="Detailed tiers, pricing, provider comparisons and coverage summaries." number="01">
   <div class="card reveal" style="margin-bottom:var(--space-2xl);padding:var(--space-xl)"><div class="stats-bar"><div class="stat-item"><div class="stat-value">{market.providers.length}</div><div class="stat-label">Wired partner options</div></div><div class="stat-item"><div class="stat-value">{speed(summary.highest)}</div><div class="stat-label">Highest listed tier</div></div><div class="stat-item"><div class="stat-value">{price(summary.lowest)}</div><div class="stat-label">Lowest listed rate</div></div><div class="stat-item"><div class="stat-value">{context.fiber.length}</div><div class="stat-label">Fiber options</div></div></div></div>
   <GeographicMarketComparison context={context}/>
 
+
+</HimGuideSection>
+<HimGuideSection id="him-buying" title="Local broadband & household guide" description="Understand local network coverage, household speed needs and budget." number="02">
   <AreaBroadbandReport path={path} statePath={statePath} stateName={stateName}/>
-  <GeographicMarketGuide context={context}/>
+
+</HimGuideSection>
+  <GeographicMarketGuide context={context} compact={true}/>
+<HimGuideSection id="him-local-directory" title="More local guides & glossary" description="Explore more local areas and broadband terminology." number="05">
   <StateNeighborhoodDirectory path={path} location={stateName}/>
   <!-- Broadband Glossary -->
   <div class="reveal" style="margin-bottom:var(--space-2xl);">
@@ -82,6 +92,8 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
   </div>
 
   {additionalCities.length>0&&<section style="margin-bottom:var(--space-2xl)"><h2>More local internet guides in {stateName}</h2><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:8px">{additionalCities.map(v=><a class="card" style="padding:12px" href={v.path+'/'}>{v.name}</a>)}</div></section>}
+
+</HimGuideSection>
   <div id="faq" class="reveal" style="margin-bottom:var(--space-2xl)"><h2>Frequently asked questions — internet in {label}</h2>{faqs.map((faq:any)=><details class="faq-item"><summary class="faq-question">{faq.question}</summary><div class="faq-answer"><div class="faq-answer-inner">{faq.answer}</div></div></details>)}</div>
   <div class="reveal" style="margin-bottom:var(--space-2xl)"><div class="card" style="padding:var(--space-xl)"><h2>Ready to get connected in {name}?</h2><p>Request help confirming service at your address, plan conditions and installation timing.</p><a href="#get-connected" class="btn btn-cta btn-lg">Get connected</a> <a href="/check-availability" class="btn btn-secondary">Check another ZIP</a></div></div>
   <div class="reveal" style="margin-bottom:var(--space-2xl)"><p class="text-sm"><strong>About these listings:</strong> We show wired internet partners with reported ZIP-area service and additional wireless or satellite options for address checks. We may receive compensation when customers order through us. Other providers may serve your home. Prices and service vary by address. <a href="/methodology">Learn how we compare options</a>.</p></div>
