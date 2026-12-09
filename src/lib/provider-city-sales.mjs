@@ -15,6 +15,7 @@ const themes=Object.freeze({
  'brightspeed':['#26231d','#fff7c0','Fiber internet','A brighter way to connect with fiber','#ffdf00','#ffe75c','#202018','#222222','#ffffff','#f58a24'],
  'kinetic':['#17533e','#eff8ed','Fiber internet','Connect your home with fiber speed','#133f36','#102b28','#ffffff','#17533e','#ffffff','#e6ff32'],
  'verizon-fios':['#b00020','#fff1ef','Fiber internet','Fiber speed for your connected home','#c90024','#96001b','#ffffff','#b00020','#ffffff','#ffd65b'],
+ 'viasat':['#004d99','#e0effa','Satellite internet','Satellite internet for homes beyond wired networks','#0066CC','#004d99','#ffffff','#004d99','#ffffff','#e0effa'],
  'starlink':['#24282d','#f2f3f5','Satellite internet','Stay connected beyond wired networks','#15171a','#30353b','#ffffff','#22262b','#ffffff','#c1c9d1']
 });
 export const providerCityBrand=(slug)=>{const b=themes[slug];if(!b)throw Error('Unconfigured provider-city brand: '+slug);const [accent,tint,technology,benefit,hero,heroEnd,heroInk,action,actionInk,highlight]=b;return {accent,tint,technology,benefit,hero,heroEnd,heroInk,action,actionInk,highlight};};
@@ -24,6 +25,6 @@ export function providerCitySales(provider){
  const plans=provider.offers.map(o=>({offer:o,download:offerDownloadLabel(o),upload:offerUploadLabel(o),href:handoff||'#get-connected',signupProvider:handoff?undefined:provider.slug,signupPlan:handoff?undefined:o.name,handoff:handoff?provider.slug:undefined}));
  const priced=plans.filter(x=>typeof x.offer.monthlyPrice==='number'&&Number.isFinite(x.offer.monthlyPrice)&&x.offer.monthlyPrice>0);
  const lowest=priced.reduce((a,b)=>!a||b.offer.monthlyPrice<a.offer.monthlyPrice?b:a,null);
- const benefits=provider.technologies.includes('fiber')?['Fiber tiers where eligible','Compare download and upload speeds','Choose the speed for your home']:provider.slug==='starlink'?['Satellite connection','Compare residential tiers','Order directly with Starlink']:provider.technologies.includes('5g')?['Wireless home connection','Compare typical speed ranges','Confirm address eligibility']:['Home internet plans','Compare speed and price','Confirm service at your address'];
+ const benefits=provider.technologies.includes('fiber')?['Fiber tiers where eligible','Compare download and upload speeds','Choose the speed for your home']:provider.slug==='viasat'?['Professional standard installation','Compare high-speed data and priority','Confirm address eligibility']:provider.slug==='starlink'?['Satellite connection','Compare residential tiers','Order directly with Starlink']:provider.technologies.includes('5g')?['Wireless home connection','Compare typical speed ranges','Confirm address eligibility']:['Home internet plans','Compare speed and price','Confirm service at your address'];
  return {...brand,plans,lowest,benefits,href:handoff||'#get-connected',signupProvider:handoff?undefined:provider.slug,handoff:handoff?provider.slug:undefined};
 }
