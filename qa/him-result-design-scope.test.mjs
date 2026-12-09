@@ -8,3 +8,6 @@ for(const p of ['/','/internet-providers/','/blog/','/deals/','/compare/','/priv
 for(const flags of [{HIM_RELEASE_AUTHORIZED:'true'},{HIM_ORDER_SUBMISSION_ENABLED:'true'},{CONTEXT:'production'}])assert(!resultDesignEnabled('/zip-results/',{...e,...flags}));
 assert(!resultDesignEnabled('/zip-results/',{}));
 });
+
+import {matchColumns} from '../src/lib/result-match-layout.mjs';
+test('balanced matching grid',()=>{assert.equal(matchColumns(0),1);assert.equal(matchColumns(1),1);assert.equal(matchColumns(4),4);assert.equal(matchColumns(5),3);assert.equal(matchColumns(6),3);assert.equal(matchColumns(8),4);assert.equal(matchColumns(9),3);});

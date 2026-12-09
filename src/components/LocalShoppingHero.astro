@@ -1,4 +1,5 @@
 ---
+import {resultDesignEnabled} from '@lib/him-result-design.mjs';
 import SearchBar from '@components/SearchBar.astro';
 import {routeScope} from '@lib/geographic-scope.mjs';
 interface Props { location:string; count:number; scope?:string; path?:string; providers?:any[]; }
@@ -10,7 +11,7 @@ const exactZip=zip&&/^\d{5}$/.test(zip)?zip:null;
 const scopeText=family==='state'?'Compare plans across the state. Search your ZIP for local options.':family==='neighborhood'?'Compare options in nearby ZIP areas. Confirm your street address.':family==='zip'?'Compare plans reported in this ZIP. Confirm your street address.':family==='city'?'Compare local plans and prices. Confirm your street address.':scope||'Compare plans and prices. Check availability at your address.';
 ---
 <section class:list={['local-shop-hero','local-shop-'+family]} aria-label="Local internet plans">
-  <div class="local-shop-copy"><h1>Internet providers in <span>{location}</span></h1><p>{scopeText}</p></div>
+  <div class="local-shop-copy">{resultDesignEnabled(Astro.url.pathname)&&<p class="him-result-kicker">{family==='state'?'State internet guide':family==='neighborhood'?'Neighborhood internet guide':family==='zip'?'ZIP internet guide':'City internet guide'}</p>}<h1>Internet providers in <span>{location}</span></h1><p>{scopeText}</p></div>
   <div class="local-shop-search">{exactZip?<a class="local-exact-shop" href={path+'/?zip='+exactZip}>Compare plans in {exactZip} <span aria-hidden="true">→</span></a>:<SearchBar placeholder="Enter ZIP code" actionLabel="Find plans" exactShopping/>}</div>
 </section>
 <style>

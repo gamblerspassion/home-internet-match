@@ -1,6 +1,7 @@
 import {offerDownloadLabel,offerDownloadBasis,offerUploadLabel} from '../offer-speed.mjs';
 import {supplementalLookupOptions} from '../supplemental-catalog.mjs';
 import {detailedResearchPanel} from './fin-research-panel.mjs';
+import {matchColumns} from '../result-match-layout.mjs';
 import {providerHandoffUrl} from '../provider-handoff.mjs';
 export function setMarketOrderAction(a,slug,zip,plan){const url=providerHandoffUrl(slug);if(url){a.href=url;a.target='_blank';a.rel='sponsored noopener noreferrer';a.dataset.providerHandoff=slug;a.dataset.event='provider_checkout_handoff';a.dataset.eventCategory='conversion';a.dataset.eventLabel=slug;}else{a.href='#get-connected';a.dataset.signupProvider=slug;a.dataset.marketZip=zip;if(plan)a.dataset.signupPlan=plan;}return a;}
 const cache=new Map();
@@ -66,10 +67,11 @@ export function renderMarket(container,result,{showLocationHeading=true,simpleMa
  const external=all.filter(p=>providerHandoffUrl(p.slug));
  stage.append(make('h2','Your internet matches'),make('p','Options reported in this ZIP. Confirm plans and service at your address.','him-match-note'));
  if(matches.length){
-  const list=make('div',null,'him-match-list ps-offer-group');
+  const list=make('div',null,'him-match-list ps-offer-group');list.style.setProperty('--him-card-cols',String(matchColumns(matches.length)));
   for(const p of matches)list.append(offerRow(p,result.zip,{planFirst:true,initialOpen:false}));
   stage.append(list);
  }else stage.append(make('p','No direct-order partner match is listed for this ZIP. Other options and address assistance are available below.','him-match-note'));
+ stage.append(make('p','Advertised rates and service depend on your address and eligibility. We may earn compensation on qualifying orders. Each displayed rate is paired with its advertised download tier.','him-stage-disclosure'));
  container.append(stage);
  if(external.length){
   const other=make('section',null,'him-external-options');
