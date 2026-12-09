@@ -34,7 +34,8 @@ jobs:
         run: |
           node qa/him-viasat-integration.mjs
           npm run validate:commercial
-          node --test qa/him-supplemental-geographic.test.mjs
+          npm run validate:geographic
+          node --test qa/him-supplemental-geographic.test.mjs qa/him-approved-design-release.test.mjs
           node qa/him-redesign-candidate.mjs
       - run: npm install --no-save --package-lock=false --no-audit --no-fund playwright
       - run: npx playwright install --with-deps chromium
