@@ -100,10 +100,10 @@ const facts=provider?[
  </section>}
  {!provider&&presence&&presence.rows.length>0&&<section id="connection-types" class="ev2-band ev2-facts">
   <span class="ev2-kicker">CONNECTION CHOICES</span><h2>{zip?'Internet technologies reported in '+label:'Internet connection types in '+label}</h2>
-  {zip?<div class="ev2-chips">{presence.rows.map(t=><span>{t.name}</span>)}</div>:<div class="ev2-bars">{presence.rows.map(t=><div><span>{t.name}</span><strong>{fmt(t.count)} / {fmt(presence.measured)} ZIPs</strong><i><b style={'width:'+100*t.count/presence.measured+'%'}></b></i></div>)}</div>}
+  {c.zips.length===1?<div class="ev2-chips">{presence.rows.map(t=><span>{t.name}</span>)}</div>:<div class="ev2-bars">{presence.rows.map(t=><div><span>{t.name}</span><strong>{fmt(t.count)} / {fmt(presence.measured)} ZIPs</strong><i><b style={'width:'+100*t.count/presence.measured+'%'}></b></i></div>)}</div>}
   <p class="ev2-note">December 2025 FCC reports. Any positive reported footprint is counted. ZIP counts overlap and do not measure the share of households covered.</p>
   {contrast&&contrastRows.length===2&&<div class="ev2-contrast"><h3>Why your ZIP matters in {label}</h3><p>The largest reported {technologyLabel(contrast.type).toLowerCase()} network footprints differ by {fmt(contrast.gap)} percentage points between these two associated ZIP areas.</p><div class="ev2-bars">{contrastRows.map(r=>{const n=r.network[contrast.type];return <div><span><a href={r.href}>ZIP {r.zip}</a> · {n.name}</span><strong>{fmt(n.percent)}%</strong><i><b style={'width:'+n.percent+'%'}></b></i><small>{fmt(n.locations)} of {fmt(n.denominator)} source locations</small></div>})}</div><p class="ev2-note">These examples describe individual network footprints within the ZIP areas, not measured household availability or necessarily adjacent areas.</p></div>}
-  {groups.length>0&&<><h3>{zip?'Reported networks by technology':'A local example: ZIP '+network.zip}</h3><p>{zip?'These are reported network footprints, not available retail offers.':'This example describes one associated ZIP, not the entire '+(neighborhood?'neighborhood.':'city.')}</p><div class="ev2-bars ev2-network">{groups.map(({leader:n,names,type})=><div><span><b>{technologyLabel(type)}</b> · {n[0]}</span><strong>{fmt(n[4])}%</strong><i><b style={'width:'+n[4]+'%'}></b></i><small>{fmt(n[5])} of {fmt(n[6])} source locations{names.length>1?' · Also reported: '+names.filter(x=>x!==n[0]).join(', '):''}</small></div>)}</div><a class="ev2-link" href={postalShoppingUrl(network.zip)}>Explore ZIP {network.zip} →</a></>}
+  {groups.length>0&&<><h3>{zip?'Reported networks by technology':'A local example: ZIP '+network.zip}</h3><p>{zip?'These are reported network footprints, not available retail offers.':neighborhood?'This report describes the associated ZIP, not the neighborhood boundary.':'This example describes one associated ZIP, not the entire city.'}</p><div class="ev2-bars ev2-network">{groups.map(({leader:n,names,type})=><div><span><b>{technologyLabel(type)}</b> · {n[0]}</span><strong>{fmt(n[4])}%</strong><i><b style={'width:'+n[4]+'%'}></b></i><small>{fmt(n[5])} of {fmt(n[6])} source locations{names.length>1?' · Also reported: '+names.filter(x=>x!==n[0]).join(', '):''}</small></div>)}</div><a class="ev2-link" href={postalShoppingUrl(network.zip)}>Explore ZIP {network.zip} →</a></>}
  </section>}
  {provider&&pd&&<section id="compare" class="ev2-band ev2-white">
   <span class="ev2-kicker">CHOOSE THE RIGHT TIER</span><h2>{provider.name} plan value and local differences</h2>
@@ -150,4 +150,15 @@ const facts=provider?[
  .ev2-metrics>div{overflow-wrap:anywhere}
  .ev2-metrics dd{font-size:clamp(21px,6vw,26px)}
 }
+
+/* Actual mobile screenshots exposed legacy table display rules leaving unused width. */
+.him-editorial-v2 .ev2-table-wrap{width:100%;min-width:0}
+.him-editorial-v2 .ev2-table{display:table!important;width:100%!important;min-width:0!important;max-width:100%!important;table-layout:fixed!important;border-spacing:0!important}
+.him-editorial-v2 .ev2-table thead{display:table-header-group!important;position:static!important;width:auto!important;height:auto!important;clip-path:none!important}
+.him-editorial-v2 .ev2-table tbody{display:table-row-group!important}
+.him-editorial-v2 .ev2-table tr{display:table-row!important}
+.him-editorial-v2 .ev2-table :is(th,td){display:table-cell!important;min-width:0!important;vertical-align:top!important;white-space:normal!important;overflow-wrap:anywhere!important}
+.him-editorial-v2 .ev2-table :is(th,td)::before{content:none!important}
+.him-editorial-v2 .ev2-table th{font-weight:750}
+@media(max-width:600px){.him-editorial-v2 .ev2-table :is(th,td){font-size:12px!important;line-height:1.35!important;padding:8px 5px!important}.him-editorial-v2 .ev2-table small{font-size:11px!important;line-height:1.35!important}}
 </style>
