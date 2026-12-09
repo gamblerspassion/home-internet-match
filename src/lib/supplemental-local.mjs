@@ -39,7 +39,7 @@ export function listViasatExpansionPaths(){
  return [...viasatPaths.keys()].sort();
 }
 export function listSupplementalExpansionPaths(){return [...new Set([...Object.keys(paths),...listViasatExpansionPaths()])];}
-export function getSupplementalExpansionFamily(path){const p=normalize(path);if(paths[p])return paths[p];if(!p.startsWith('/provider/viasat'))return null;listViasatExpansionPaths();return viasatPaths.get(p)??null;}
+export function getSupplementalExpansionFamily(path){const p=normalize(path);if(paths[p])return paths[p];if(!p.startsWith('/provider/viasat'))return null;if(!viasatPaths)listViasatExpansionPaths();return viasatPaths.get(p)??null;}
 export function listSupplementalNewCityRecords(){return Object.entries(cities).filter(([,v])=>v[5]).map(([path,v])=>({path,name:v[0],state:v[1],population:v[2],zips:v[3]}));}
 export function expansionStateDirectory(){return Object.entries(states).map(([state,[name,slug]])=>({state,name,path:'/internet-providers/'+slug})).sort((a,b)=>a.name.localeCompare(b.name));}
 export function expansionCityLinks(state,provider=null){const bit=provider?bits[SUPPLEMENTAL_SLUGS.indexOf(provider)]:null;return (byState.get(state)||[]).filter(([,r])=>!provider||(provider==='viasat'?r[3].some(z=>viasatZipEvidence(z)):Boolean(r[4]&bit))).map(([p,r])=>({name:r[0],state:r[1],population:r[2],path:provider?'/provider/'+provider+'/'+p.split('/').at(-1):p,family:provider?'provider-city':'city'})).filter(x=>!provider||getSupplementalExpansionFamily(x.path));}
