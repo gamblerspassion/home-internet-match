@@ -33,7 +33,7 @@ const staticPages={
  '/home-internet':['Home Internet Plans | Shop Fiber, Cable & More','Find internet for your household, whether you are moving, switching providers or upgrading. Compare monthly rates and request service.'],
  '/broadband-internet':['Broadband Internet Plans & Connection Types','Learn how broadband reaches your home and compare fiber, cable and other connection types. Explore speed tiers and monthly plan prices.'],
  '/internet-types':['Internet Types Compared | Fiber, Cable, 5G & More','Learn the differences between home internet connections, including speed, equipment and installation. Compare the right technology for your home.'],
- '/wireless-internet':['Wireless Home Internet | Compare 5G & Satellite','Explore T-Mobile Home Internet, AT&T Internet Air and Starlink. Compare monthly plans and equipment for a home without a wired connection.'],
+ '/wireless-internet':['Wireless Home Internet | Compare 5G & Satellite','Compare Viasat, AT&T Internet Air, T-Mobile Home Internet and Starlink. Explore wireless and satellite plans, equipment and service terms.'],
  '/internet-for':['Home Internet for Your Household | Find a Plan','Compare internet options for renters, families, students, seniors and people working from home. Choose speeds and costs for your needs.'],
  '/low-income-internet':['Low-Income Internet | Assistance & Affordable Plans','Learn about internet assistance eligibility and affordable home internet options. Compare lower-cost plans and check application requirements.'],
  '/no-contract-internet':['No-Contract Internet Plans | Flexible Home Service','Compare home internet plans without annual commitments. Review monthly prices, cancellation terms and equipment requirements before switching.'],
