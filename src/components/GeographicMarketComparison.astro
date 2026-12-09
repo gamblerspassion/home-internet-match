@@ -12,20 +12,20 @@ import {guideOfferFact} from '@lib/client/geographic-selection.mjs';
 const highlights=localBuyingHighlights(m.providers);
 const rows=comparisonRows(m.providers);
 const highlightRows=[
- {label:'Lowest listed rate',value:highlights.entry},
- {label:'Lowest listed 1 Gig tier',value:highlights.gigabit},
- {label:'Lowest listed fiber-specific tier',value:highlights.fiberEntry}
+ {label:design?'Lowest monthly price':'Lowest listed rate',value:highlights.entry},
+ {label:design?'Lowest-priced 1 Gig plan':'Lowest listed 1 Gig tier',value:highlights.gigabit},
+ {label:design?'Lowest-priced fiber plan':'Lowest listed fiber-specific tier',value:highlights.fiberEntry}
 ].filter(x=>x.value);
 const uniqueHighlights=highlightRows.filter((x,i)=>highlightRows.findIndex(y=>y.value.slug===x.value.slug&&y.value.offer===x.value.offer)===i);
 const highlightLabels=(row:any)=>highlightRows.filter(x=>x.value.slug===row.value.slug&&x.value.offer===row.value.offer).map(x=>x.label).join(' · ');
 ---
 {part!=='support'&&<div id="best-for" class:list={["reveal",design&&"him-consumer-highlights"]} style="margin-bottom:var(--space-lg)">
- {design&&<span class="him-editorial-eyebrow">A little help choosing</span>}<h2>{design?"Our shortcuts to choosing a plan":`Compare listed internet plans in ${c.name}`}</h2>
+ {design&&<span class="him-editorial-eyebrow">A little help choosing</span>}<h2>{design?"Find the right plan for your budget":`Compare listed internet plans in ${c.name}`}</h2>
  <p class="text-secondary">{design?(uniqueHighlights.length?"Looking for a lower bill, gigabit speed, or fiber? Here are the lowest listed wired partner prices for those priorities. Your address determines which plans and prices are available.":"No priced wired partner plan is listed for this area. Check the other matches above or request help confirming your address."):`${c.scope} The comparison below covers the wired partner offers in this entire guide, not a verified street-address quote. Use your exact ZIP shopping results to narrow the options.`}</p>
  {uniqueHighlights.length>0&&<dl class="local-buying-summary">
   {uniqueHighlights.map(row=><div><dt>{highlightLabels(row)}</dt><dd>{design?<><strong class="him-consumer-offer-rate">{price(row.value.offer.monthlyPrice)}</strong><span class="him-consumer-offer-tier">{row.value.provider} · {row.value.offer.name} · {offerSpeed(row.value.offer)}</span></>:<><strong>{row.value.provider} · {row.value.offer.name}</strong> — {price(row.value.offer.monthlyPrice)} · {offerSpeed(row.value.offer)}</>}<small>{offerScope(row.value.offer)}. {row.value.offer.priceNote}</small><a href="#get-connected" data-signup-provider={row.value.slug} data-signup-plan={row.value.offer.name} data-guide-offer={guideOfferFact(row.value.offer)}>Order this plan →</a></dd></div>)}
  </dl>}
- {highlights.under50.plans>0&&<p>{highlights.under50.plans} distinct listed wired {highlights.under50.plans===1?'plan':'plans'} from {highlights.under50.providers} {highlights.under50.providers===1?'provider':'providers'} priced below $50/month, subject to the displayed terms.</p>}
+ {highlights.under50.plans>0&&<p>{design?`${highlights.under50.plans} listed ${highlights.under50.plans===1?'plan':'plans'} under $50/month from ${highlights.under50.providers} ${highlights.under50.providers===1?'provider':'providers'}. Check the offer terms above.`:`${highlights.under50.plans} distinct listed wired ${highlights.under50.plans===1?'plan':'plans'} from ${highlights.under50.providers} ${highlights.under50.providers===1?'provider':'providers'} priced below $50/month, subject to the displayed terms.`}</p>}
 </div>}
 {part!=='highlights'&&<>
 <div class="reveal" style="margin-bottom:var(--space-2xl)">

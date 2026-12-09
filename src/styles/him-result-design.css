@@ -387,3 +387,14 @@ body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .h
 body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-consumer-highlights .local-buying-summary dd{margin:8px 0 0!important}
 body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-consumer-highlights .local-buying-summary dd small{font-size:12px!important;line-height:1.5}
 @media(max-width:760px){body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-consumer-highlights{padding:16px 10px!important;margin:16px 0!important}body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-consumer-highlights .local-buying-summary{grid-template-columns:minmax(0,1fr)!important;gap:8px!important}body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-consumer-highlights .local-buying-summary>div{padding:14px!important}}
+
+/* Consumer review: a single action rather than repeated generic steps. */
+body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-consumer-next{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 18px;border-left:4px solid #1556cb;background:#fff;border-radius:0 8px 8px 0;margin:18px 0 24px;min-width:0}
+body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-consumer-next strong{font-size:16px;color:#10213b}
+body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-consumer-next p{margin:4px 0 0!important;font-size:14px!important;line-height:1.5!important}
+body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-consumer-next a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border-radius:7px;background:#1556cb;color:#fff!important;text-decoration:none;font-weight:700;flex-shrink:0}
+body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-editorial-feature-copy .him-editorial-number small{display:block;line-height:1.3;margin-top:4px;font-size:clamp(19px,2vw,28px)!important}
+body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-consumer-highlights .local-buying-summary>div{display:flex;flex-direction:column}
+body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-consumer-highlights .local-buying-summary dd{display:flex;flex-direction:column;flex:1}
+body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-consumer-highlights .local-buying-summary dd>a{margin-top:auto;color:#1556cb!important;padding-top:8px}
+@media(max-width:760px){body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-consumer-next{display:grid;gap:8px;padding:12px;margin:12px 0 18px}body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-consumer-next a{width:100%}}
