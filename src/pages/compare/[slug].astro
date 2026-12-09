@@ -61,7 +61,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
 
       <!-- VS Cards -->
       {resultDesignEnabled(Astro.url.pathname)&&<h2 class="him-pair-stage-title">Choose your internet provider</h2>}
-      <div class="grid grid-2 reveal pair-offers finish-pair-offers him-fight-ring" style="margin-bottom: var(--space-2xl); gap: var(--space-lg);">
+      <div class:list={["reveal","pair-offers","finish-pair-offers","him-fight-ring",!resultDesignEnabled(Astro.url.pathname)&&"grid grid-2"]} style={resultDesignEnabled(Astro.url.pathname)?"display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-flow:row!important;align-items:stretch!important;gap:12px!important;margin-bottom:var(--space-2xl)":"margin-bottom:var(--space-2xl);gap:var(--space-lg);"}>
         <div class="card" style="padding: var(--space-xl); text-align: center; position: relative;">
           
           <div style="width:64px;height:64px;border-radius:var(--radius-lg);background:var(--gray-50);border:1px solid var(--border);display:inline-flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:var(--space-md);">
