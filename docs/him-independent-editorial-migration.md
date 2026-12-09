@@ -46,6 +46,32 @@ All source and destination slugs below are relative to /blog/. Every article rec
 | wifi-troubleshooting | diagnose-slow-home-wifi | Slow Wi-Fi or Slow Internet? How to Tell the Difference | Troubleshooting decision tree, wired vs. wireless measurement and support escalation. |
 | wireless-home-internet | test-fixed-wireless-at-home | Can Fixed Wireless Replace Your Cable Internet? | Test signal, congestion, upload and indoor gateway placement; AT&T Air and T-Mobile; distinguish satellite. |
 
+## Conversion-first acceptance (required for every proposed page)
+
+The 35 successors are an inventory ceiling, not a publication quota. Prioritize pages with direct residential purchasing, switching, availability or installation intent. Consolidate or retain as a supporting resource when a distinct acquisition intent cannot be justified; do not publish generic filler just to complete the inventory.
+
+Each page must:
+- Answer a specific purchase question immediately, with relevant verified offer examples when useful.
+- Put an intent-matched shopping CTA near the top and a next-step CTA after the decision. Use existing shopping cards, CTA, ZIP lookup and request flow, with no new design system.
+- Link directly to the relevant partner provider page, local eligibility lookup or commercial comparison; avoid making a ready buyer navigate through unrelated guides.
+- Pair speed and price from the same plan, distinguish eligibility and material conditions, disclose compensation influence, and avoid unsupported performance or urgency claims.
+- Remove redundant sections that do not resolve a purchasing objection. Keep diagnostic or educational tools when they support a buying decision or prevent an unsuitable order.
+- Measure the funnel after release, subject to existing privacy controls: article entry, shopping CTA click, ZIP lookup completion, plan selection, successful service-request acknowledgment, qualified leads and installed sales. No fabricated conversion estimates; establish actual baseline and measure by landing page. Never collect DOB, SSN or personal lead details in analytics.
+
+Initial conversion destinations:
+| Successor | Primary destination | Purchase decision |
+|---|---|---|
+| compare-satellite-home-internet | /provider/viasat/ | Select a satellite plan and request service |
+| rural-internet-address-options | /check-availability/ | Identify service options at the address |
+| test-fixed-wireless-at-home | /wireless-internet/ | Compare wireless plans and request service |
+| tmobile-home-internet-plan-selection | /provider/tmobile-5g/ | Select a wireless plan |
+| internet-plans-under-50 | /check-availability/ | Find affordable eligible offers |
+| calculate-first-year-internet-cost | /check-availability/ | Compare full cost and choose a plan |
+| compare-internet-promotions | /deals/ | Choose an eligible promotion |
+| internet-cancellation-terms | /no-contract-internet/ | Switch to a flexible plan |
+
+Next priority: provider plan-selection and switching articles, moving/installation, affordability, and speed-test-to-local-shopping paths. General technology glossaries, TV-only content and overlapping guides are lower priority; require a clear purchasing purpose before creating a successor.
+
 ## Implementation and acceptance
 
 1. Compare the old HIM articles directly against the I4A articles, their titles and URLs; document substantive originality and check new URL collisions. Verify existing HIM traffic/links before route migration. No changes to I4A.
