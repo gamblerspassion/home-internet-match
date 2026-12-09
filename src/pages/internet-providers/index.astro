@@ -1,5 +1,6 @@
 ---
 import Base from '@layouts/Base.astro';
+import {resultDesignEnabled} from '@lib/him-result-design.mjs';
 import Breadcrumb from '@components/Breadcrumb.astro';
 import SearchBar from '@components/SearchBar.astro';
 import ShoppingGeography from '@components/ShoppingGeography.astro';
@@ -19,6 +20,17 @@ const regions: Record<string, string[]> = {
   'West': ['AK','AZ','CA','CO','HI','ID','MT','NV','NM','OR','TX','UT','WA','WY'],
 };
 
+const nationalPreview=process.env.HIM_NATIONAL_DIRECTORY_PREVIEW==='true'&&resultDesignEnabled('/providers');
+const censusRegions:Record<string,string[]>={
+ Northeast:['CT','ME','MA','NH','RI','VT','NJ','NY','PA'],
+ Midwest:['IN','IL','MI','OH','WI','IA','KS','MN','MO','NE','ND','SD'],
+ South:['DE','DC','FL','GA','MD','NC','SC','VA','WV','AL','KY','MS','TN','AR','LA','OK','TX'],
+ West:['AZ','CO','ID','MT','NV','NM','UT','WY','AK','CA','HI','OR','WA']
+};
+if(nationalPreview){
+ const regionStates=Object.values(censusRegions).flat();
+ if(regionStates.length!==51||new Set(regionStates).size!==51||statePages.some(s=>!regionStates.includes(s.abbr)))throw Error('Incomplete state directory regions');
+}
 const schema = generateBreadcrumbSchema([
   { name: 'Home', url: 'https://homeinternetmatch.com' },
   { name: 'Internet Providers by State', url: 'https://homeinternetmatch.com/internet-providers' },
@@ -46,6 +58,11 @@ const schema = generateBreadcrumbSchema([
         </div>
       </div><ShoppingGeography /></div>
 
+      {nationalPreview?<div class="him-state-directory">
+        <section class="hd-summary"><span class="hd-kicker">SHOP BY LOCATION</span><h2>Find internet providers in your state</h2><p>Choose a state, then a city or service ZIP. The number of wired partners describes the guide inventory, not availability at every address.</p><dl><div><dt>States and DC</dt><dd>{statePages.length}</dd></div><div><dt>City guides</dt><dd>{statePages.reduce((n,s)=>n+s.cities.length,0).toLocaleString()}</dd></div></dl><nav aria-label="Jump to region">{Object.keys(censusRegions).map(region=><a href={'#region-'+region.toLowerCase()}>{region} →</a>)}</nav></section>
+        {Object.entries(censusRegions).map(([region,abbrs])=><section class="hd-region" id={'region-'+region.toLowerCase()}><header><h2>{region}</h2><span>{abbrs.length} {region==='South'?'states and DC':'states'}</span></header><div class="hd-links">{statePages.filter(sp=>abbrs.includes(sp.abbr)).map(sp=><a href={sp.path} data-state-directory={sp.abbr}><span class="hd-abbr">{sp.abbr}</span><div><strong>{sp.name}</strong><small>{sp.cities.length.toLocaleString()} city guides{sp.providers.length>0?' · '+sp.providers.length+' wired partners':''}</small></div><span aria-hidden="true">→</span></a>)}</div></section>)}
+        <section class="hd-summary"><h2>Already know your ZIP code?</h2><p>Compare reported internet options for your service ZIP, then check your street address before ordering.</p><SearchBar size="large" placeholder="Enter service ZIP" exactShopping/><div class="hd-next"><a href="/providers/">Compare provider plans →</a><a href="/check-availability/">Check your address →</a></div></section>
+      </div>:<>
       <!-- Regions -->
       {Object.entries(regions).map(([region, abbrs]) => (
         <div class="reveal" style="margin-bottom: var(--space-2xl);">
@@ -80,6 +97,8 @@ const schema = generateBreadcrumbSchema([
         </div>
       </div>
 
+      </>}
+
     </div>
   </section>
 
@@ -96,4 +115,6 @@ const schema = generateBreadcrumbSchema([
     color: var(--brand-blue);
     background: rgba(0, 82, 255, 0.04);
   }
+ .him-state-directory{display:grid;gap:14px;margin-bottom:28px;color:#192e48;min-width:0}.hd-summary,.hd-region{display:grid;gap:12px;padding:clamp(14px,2.4vw,24px);border:1px solid #d8e3ee;border-radius:14px;background:#fff;min-width:0;scroll-margin-top:100px}.hd-summary{background:#eff5fb}.hd-summary h2,.hd-region h2,.hd-summary p{margin:0}.hd-summary h2,.hd-region h2{font-size:clamp(21px,2.5vw,30px);color:#192e48}.hd-kicker{font-size:11px;font-weight:800;letter-spacing:.1em;color:#255482}.hd-summary p{font-size:14px;color:#43566c}.hd-summary dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}.hd-summary dl>div{display:flex;flex-direction:column-reverse;gap:5px;padding:12px;border:1px solid #d8e3ee;border-radius:8px;background:white}.hd-summary dt{font-size:12px}.hd-summary dd{margin:0;font-size:27px;font-weight:850;color:#174b84}.hd-summary nav,.hd-next{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.hd-summary nav a,.hd-next a{min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;padding:7px;border:1px solid #bdcfe1;border-radius:7px;background:white;font-size:13px;font-weight:750;color:#124b88}.hd-region header{display:flex;justify-content:space-between;align-items:center;gap:8px}.hd-region header span{font-size:12px;color:#43566c}.hd-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:7px}.hd-links a{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:8px;padding:10px;border:1px solid #d8e3ee;border-radius:8px;color:#124b88;text-decoration:none;min-width:0;min-height:64px}.hd-links a:hover{border-color:#145ba0;background:#eff5fb}.hd-abbr{display:grid;place-items:center;border-radius:7px;background:#e3edf7;height:36px;font-size:12px;font-weight:850}.hd-links strong{display:block;font-size:14px;line-height:1.25;color:#192e48}.hd-links small{display:block;color:#43566c;font-size:11px;line-height:1.3;margin-top:4px}.hd-links a>span:last-child{font-weight:800}
+@media(max-width:600px){.hd-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.hd-links a{grid-template-columns:minmax(0,1fr) auto;padding:8px;gap:4px;min-height:70px}.hd-abbr{display:none}.hd-links strong{font-size:13px}.hd-links small{font-size:10px}.hd-region{padding:10px}.hd-region header h2{font-size:21px}}
 </style>
