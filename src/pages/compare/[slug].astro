@@ -1,4 +1,5 @@
 ---
+import {providerBrandStyle} from '@lib/him-provider-brand.mjs';
 import {resultDesignEnabled} from '@lib/him-result-design.mjs';
 import Base from '@layouts/Base.astro';
 import Breadcrumb from '@components/Breadcrumb.astro';
@@ -41,7 +42,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
   description={`${providerA.name} vs ${providerB.name}: compare plans, speeds, advertised rates, contract terms and overlapping service areas.`}
   schema={schemas} marketProviders={c.providers}
 >
-  <section class="section" style="padding-top: var(--space-xl);">
+  <section class="section him-matchup-page" style={`padding-top:var(--space-xl);${providerBrandStyle(providerA.slug).replaceAll("--him-provider-","--him-a-")};${providerBrandStyle(providerB.slug).replaceAll("--him-provider-","--him-b-")}`}>
     <div class="container">
       <Breadcrumb items={[
         { name: 'Compare', url: '/compare' },
@@ -60,7 +61,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
 
       <!-- VS Cards -->
       {resultDesignEnabled(Astro.url.pathname)&&<h2 class="him-pair-stage-title">Choose your internet provider</h2>}
-      <div class="grid grid-2 reveal pair-offers finish-pair-offers" style="margin-bottom: var(--space-2xl); gap: var(--space-lg);">
+      <div class="grid grid-2 reveal pair-offers finish-pair-offers him-fight-ring" style="margin-bottom: var(--space-2xl); gap: var(--space-lg);">
         <div class="card" style="padding: var(--space-xl); text-align: center; position: relative;">
           
           <div style="width:64px;height:64px;border-radius:var(--radius-lg);background:var(--gray-50);border:1px solid var(--border);display:inline-flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:var(--space-md);">
@@ -193,7 +194,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
 
       <section class="reveal" style="margin-bottom:var(--space-3xl)"><h2>Compare plans at the same advertised download speed</h2><p>These are published fixed tiers, not measured performance. Rates may have different regional eligibility and billing terms. ZIP overlap below is not proof that both plans serve the same home.</p>{sharedTiers.length?<div style="overflow-x:auto"><table class="compare-table"><thead><tr><th scope="col">Download</th><th scope="col">{providerA.name}</th><th scope="col">{providerB.name}</th></tr></thead><tbody>{sharedTiers.map(row=><tr><th scope="row">{listedSpeed(row.speed)}</th>{[{p:providerA,plans:row.a},{p:providerB,plans:row.b}].map(({p,plans})=><td>{plans.map(plan=><div style="margin-bottom:12px"><strong>{plan.name} · {listedPrice(plan.promoPrice)}</strong>{plan.uploadSpeed!=null&&<p>{listedSpeed(plan.uploadSpeed)} upload</p>}<p class="text-sm">{priceScopeLabel(plan.priceScope)}. {plan.priceNote}</p><a href="#get-connected" data-signup-provider={p.slug} data-signup-plan={plan.name} class="btn btn-cta btn-sm">Request this plan</a></div>)}</td>)}</tr>)}</tbody></table></div>:<p>No identical fixed download tier is listed in both catalogs. Compare their complete plan lists below.</p>}</section>
       <!-- Provider differences -->
-      <div class="grid grid-2 reveal" style="margin-bottom: var(--space-3xl); gap: var(--space-lg);">
+      <div class="grid grid-2 reveal him-pair-characteristics" style="margin-bottom: var(--space-3xl); gap: var(--space-lg);">
         <div class="card" style="padding: var(--space-xl);">
           <h3 style="margin-bottom: var(--space-lg);">{providerA.name}: listed plan characteristics</h3>
           <ul style="list-style:none;padding:0;margin:0;">
@@ -231,7 +232,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
       <!-- Plans Side by Side -->
       <div class="reveal" style="margin-bottom: var(--space-3xl);">
         <h2 style="margin-bottom: var(--space-xl);">Plans Comparison</h2>
-        <div class="grid grid-2" style="gap: var(--space-xl);">
+        <div class="grid grid-2 him-pair-plan-columns" style="gap: var(--space-xl);">
           <div>
             <h3 style="margin-bottom: var(--space-md);">{providerA.name} Plans</h3>
             {providerA.plans.map(plan => (
@@ -291,7 +292,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
       <!-- Other Comparisons -->
       <div class="reveal" style="margin-bottom: var(--space-3xl);">
         <h2 style="margin-bottom: var(--space-xl);">More Provider Comparisons</h2>
-        <div class="grid grid-3 gap-md">
+        <div class="grid grid-3 gap-md him-matchup-directory">
           {related.map(p=><a href={p.path} class="card" style="padding:var(--space-md);text-decoration:none;"><strong>{p.name}</strong><p>Compare plans & offers →</p></a>)}
         </div>
       </div>
