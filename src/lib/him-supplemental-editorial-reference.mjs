@@ -1,3 +1,4 @@
+import {approvedDesignReleaseEnabled} from './him-approved-design-release.mjs';
 /** Supplemental geography is modeled ZIP evidence, not address-level eligibility. */
 import {listSupplementalExpansionPaths,getSupplementalExpansionFamily,supplementalGeography} from './supplemental-local.mjs';
 import {resultDesignEnabled} from './him-result-design.mjs';
@@ -19,6 +20,6 @@ const paths=new Set(supplementalEditorialReferences);
 export const supplementalEditorialInventory=Object.freeze(inventory.filter(p=>families.includes(getSupplementalExpansionFamily(p))).sort());
 const eligible=new Set(supplementalEditorialInventory);
 export function supplementalEditorialEnabled(path,env=process.env){
- return env.HIM_EDITORIAL_REFERENCE_PREVIEW==='true'&&resultDesignEnabled(path,env)&&(env.HIM_EDITORIAL_NATIONWIDE_PREVIEW==='true'?eligible:paths).has(path.replace(/\/+$/,''));
+ return (approvedDesignReleaseEnabled(env)||env.HIM_EDITORIAL_REFERENCE_PREVIEW==='true')&&resultDesignEnabled(path,env)&&(approvedDesignReleaseEnabled(env)||env.HIM_EDITORIAL_NATIONWIDE_PREVIEW==='true'?eligible:paths).has(path.replace(/\/+$/,''));
 }
 export const supplementalEditorialSelection=()=>supplementalEditorialReferences.map(path=>({path,...supplementalGeography(path)}));
