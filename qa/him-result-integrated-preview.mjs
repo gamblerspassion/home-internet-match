@@ -10,7 +10,7 @@ try{
 for(const [name,path] of routes)for(const width of [320,390,1440]){
  const page=await browser.newPage({viewport:{width,height:900}});
  const errors=[];page.on('pageerror',e=>errors.push(String(e)));
- await page.goto('http://127.0.0.1:4173'+path,{waitUntil:'load',timeout:90000});
+ const response=await page.goto('http://127.0.0.1:4173'+path,{waitUntil:'load',timeout:90000});assert.equal(response.status(),200,path);
  if(name==='zip-results'||name==='availability')await page.waitForFunction(()=>document.querySelector('#ps-root')?.dataset.selectedZip==='45238',{},{timeout:45000});
  await page.evaluate(()=>document.fonts.ready);
  await page.waitForTimeout(200);
@@ -18,6 +18,8 @@ for(const [name,path] of routes)for(const width of [320,390,1440]){
  const first=page.locator('.him-match-stage .ps-view-plans').first();let expanded=null;let closed=null;if(await first.count()){const id=await first.getAttribute('aria-controls');const details=page.locator('#'+id);assert.equal(await details.evaluate(e=>e.open),false);await first.click();await page.waitForFunction(id=>document.getElementById(id)?.open===true,id);await page.waitForFunction(id=>document.querySelector('[aria-controls="'+id+'"]')?.getAttribute('aria-expanded')==='true',id);expanded=await first.getAttribute('aria-expanded');await first.click();await page.waitForFunction(id=>document.getElementById(id)?.open===false,id);await page.waitForFunction(id=>document.querySelector('[aria-controls="'+id+'"]')?.getAttribute('aria-expanded')==='false',id);closed=await first.getAttribute('aria-expanded');}
  await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));await page.waitForFunction(()=>window.scrollY===0);await page.waitForTimeout(150);
  if(['state','city','neighborhood','zip'].includes(name)){
+  const research=page.locator('.him-editorial-research').first();await research.waitFor();assert.equal(await research.locator('.him-editorial-heading h2').count(),1);
+  await research.screenshot({path:out+'/'+name+'-'+width+'-research.png',animations:'disabled',timeout:120000});
   const evidence=page.locator('details.him-research-disclosure').first();assert.equal(await evidence.count(),1);
   assert.equal(await evidence.evaluate(e=>e.open),false);
   const tableCount=await evidence.locator('tr').count();

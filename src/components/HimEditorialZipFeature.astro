@@ -1,0 +1,23 @@
+---
+import {geographicZipEvidence} from '@lib/geographic-zip-evidence.mjs';
+import {technologyName} from '@lib/fin-research.mjs';
+const {scope}=Astro.props;
+const model=geographicZipEvidence(scope);
+const example=model?.primary;
+const ranked=example?[...example.network].sort((a,b)=>b[4]-a[4]):[];
+const leading=ranked.slice(0,5);
+const speeds=example?['fiber','cable','fixed_wireless'].map(t=>example.speed.find(s=>s[2]===t)).filter(Boolean):[];
+const f=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
+const zipHref=model?.rows.find(r=>r.zip===example?.zip)?.url;
+---
+{example&&leading.length>0&&<section class="him-editorial-zip" aria-label={`Network evidence in ZIP ${example.zip}`}>
+ <span class="him-editorial-eyebrow">Selected ZIP evidence</span>
+ <h3>What the networks report in {example.zip}</h3>
+ <p>{model.rows.length>1?'One associated ZIP example, not the whole market.':'Reported footprints within this ZIP area.'} These records describe individual networks, not confirmed service addresses.</p>
+ <div class="him-editorial-zip-grid"><div class="him-editorial-panel">
+ <h4>Reported network footprints</h4>
+ {leading.map((n,i)=><div class="him-editorial-bar-row"><div><span>{n[0]} <small>{technologyName(n[3])}</small></span><strong>{f(n[4])}%</strong></div><span class="him-editorial-track" aria-hidden="true"><i class:list={[i%2===1&&'teal']} style={`width:${n[4]}%`}></i></span><small>{f(n[5])} of {f(n[6])} source locations</small></div>)}
+ <p class="him-editorial-source">Networks may overlap. The bars cannot be added to estimate combined coverage.</p></div>
+ <aside class="him-editorial-note"><span class="him-editorial-eyebrow">Read the local evidence</span><h4>Coverage is not order eligibility</h4><p>Check your own service ZIP and street address. Reported footprint, plan price and available speed are different measures.</p><strong class="him-editorial-number">{f(example.network.length)}</strong><p>Network/technology records in this ZIP report</p><a href="#local-zip-evidence">Read all network and speed records →</a>{zipHref&&<a href={zipHref}>Compare plans for ZIP {example.zip} →</a>}</aside></div>
+ {speeds.length>0&&<div class="him-editorial-speed"><span class="him-editorial-eyebrow">Beyond advertised speed</span><h4>Highest reported download ceilings by technology</h4><div class="him-editorial-speed-grid">{speeds.map(s=><article><span>{technologyName(s[2])}</span><strong>{s[3]>=1000?f(s[3]/1000)+' Gbps':f(s[3])+' Mbps'}</strong><p>{s[0]}{Number.isFinite(s[4])?' · reported upload '+f(s[4])+' Mbps':''}</p></article>)}</div><p class="him-editorial-source">Separate December 2025 speed records, not speed tests or guaranteed retail tiers.</p></div>}
+</section>}

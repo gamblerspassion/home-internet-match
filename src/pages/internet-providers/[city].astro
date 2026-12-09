@@ -169,7 +169,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
         <p class="text-sm text-secondary">Source: <a href="https://broadbandmap.fcc.gov/">FCC Broadband Data Collection</a>, December 31, 2025. These ZIP-area reports are historical network observations, not current address availability, current shopping prices or a complete list of providers. Confirm the exact technology and tier at your address.</p>
       </div>}
       {!resultDesignEnabled(Astro.url.pathname)&&<GeographicIntelligence path={path} excludeKinds={localResearch.map(f=>f.kind).filter(Boolean)} excludeTopics={localResearch.map(f=>f.topic).filter(Boolean)}/>}
-      <h3 style="margin-top:var(--space-lg);">How to Choose the Best Internet Provider in {cityData.name}, {stateName}</h3>
+      <details open={!resultDesignEnabled(Astro.url.pathname)} class="him-editorial-table" data-him-research-disclosure={resultDesignEnabled(Astro.url.pathname)?true:undefined}><summary>Household buying guidance and switching considerations</summary><h3 style="margin-top:var(--space-lg);">How to Choose the Best Internet Provider in {cityData.name}, {stateName}</h3>
       <p><strong>Speed requirements:</strong> A household with a few devices, email, browsing and HD streaming may find 100–300 Mbps suitable. Households running several 4K streams, large downloads and video calls at once may benefit from a faster tier. {fastest&&<>The highest advertised tier in our displayed catalog is {formatSpeed(maxSpd)} from {fastest.name}; check which tier your address qualifies for.</>}</p>
       <p><strong>Budget:</strong> {cheapest?cheapest.name+' has a listed promotional rate of '+priceLabel(minPrc)+' where eligible.':'Request a quote to compare costs.'} Compare equipment, installation, taxes and the post-promotion rate. A plan with a lower starting price may cost more over time.</p>
       <p><strong>Connection type:</strong> {fiberProviders.length?fiberProviders.map(p=>p.name).join(', ')+' report fiber in associated ZIP areas.':'No partner fiber report appears in the associated ZIP evidence.'} {cableProviders.length?cableProviders.map(p=>p.name).join(', ')+' report cable service in those areas.':''} Fiber often has stronger upload capacity, but compare actual plan specifications rather than assuming symmetric speeds.</p>
@@ -187,7 +187,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
       <p><strong>Fiber:</strong> Uses optical connections and can support high download and upload rates. Compare actual equipment, availability and upload tiers. {fiberProviders.length?'Reported fiber partners: '+fiberProviders.map(p=>p.name).join(', ')+'.':''}</p>
       <p><strong>Cable:</strong> Uses coaxial infrastructure and can provide fast downloads for streaming and home offices. Ask about upload speeds and network congestion. {cableProviders.length?'Reported cable partners: '+cableProviders.map(p=>p.name).join(', ')+'.':''}</p>
       <p><strong>Other technologies:</strong> Explore the wireless and satellite plans listed above, or <a href="/wireless-internet/">compare equipment and service types</a> if you want an alternative to fiber or cable.</p>
-      <h3 style="margin-top:var(--space-lg);">Explore reported coverage</h3>
+      </details><h3 style="margin-top:var(--space-lg);">Explore reported coverage</h3>
       <CoverageMap height="420px" preselect={market.providers[0]?.slug} region={market.state}/>
     </div>
   </div>
@@ -258,7 +258,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
       <p style="color:var(--text-secondary);font-size:var(--text-sm);margin-bottom:var(--space-lg);">
         {zipCoverageSummary.length} of {cityData.zipCodes.length} ZIP codes in {cityData.name} have associated ZIP records. Click any ZIP for detailed plans and pricing.
       </p>
-      <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+      <details open={!resultDesignEnabled(Astro.url.pathname)} class="him-editorial-table" data-him-research-disclosure={resultDesignEnabled(Astro.url.pathname)?true:undefined}><summary>View all listed partner coverage rows</summary><div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
         <table class="compare-table i4a-mobile-data" style="min-width:500px;">
           <thead>
             <tr>
@@ -285,7 +285,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
             })}
           </tbody>
         </table>
-      </div>
+      </div></details>
     </div>
   )}
 
