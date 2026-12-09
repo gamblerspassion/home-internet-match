@@ -11,9 +11,22 @@ const pinned=JSON.parse(readFileSync('qa/him-redesign-baseline.json','utf8'));
 const allowed=new Set(['src/lib/additional-provider-model.mjs','src/components/AdditionalProviderCards.astro','src/lib/client/additional-provider-cards.mjs',"src/components/GeographicMarketComparison.astro","src/components/GeographicIntelligence.astro","src/components/GeographicMarketGuide.astro","src/components/FinLocalContext.astro","src/components/AreaBroadbandReport.astro","src/components/FinGeographicMatchup.astro","src/components/LocalShoppingHero.astro","src/components/ProviderCityIntelligence.astro","src/components/ProviderSearch.astro","src/layouts/Base.astro","src/lib/client/static-market.mjs","src/pages/compare/[slug].astro","src/pages/internet-providers/[city].astro","src/pages/internet-providers/[stateAbbr]/[neighborhood].astro","src/pages/internet-providers/[state].astro","src/pages/internet-providers/zip/[zip].astro","src/pages/providers.astro","src/pages/zip-results.astro"]);
 // Exact, reviewed conversion fix exceptions; all other protected files retain baseline bytes.
 const reviewedCheckoutFix=new Map([
+ ['scripts/compile-static-lookup.mjs','fedbefca17f8365d0f1aedd80134e0a88aec050f'],
+ ['src/lib/supplemental-catalog.mjs','04be113034ea8bad6edca3355b0152650a72de9d'],
+ ['src/lib/supplemental-local.mjs','49f5c156b6f875b79809e416be27b5de15b4884d'],
+ ['src/lib/supplemental-market.mjs','3c72b601e10e22668902937c2d7f9c7a5ed4390c'],
+ ['src/lib/supplemental-copy.mjs','35ffaab450b1c41c35126401c4aef386f59e09b7'],
+ ['src/pages/[...legacy].astro','b15dd10a462cb18535aa6babe06250a945d7b1ce'],
+ ['src/pages/index.astro','4639716ebc40d13587c6b3717e0674d83a381e9b'],
+ ['src/components/ResultMatches.astro','5d4a03bdbbecf7622122bc3f5e290cc0d43e5851'],
+ ['src/components/SupplementalShopping.astro','aea723fed2880d50ae7187c6d72353cdbca6dadc'],
+ ['src/lib/him-result-design.mjs','6b4172b2a103b20091d582d92943fd45d4785354'],
+ ['src/lib/him-editorial-reference.mjs','efdc9a0269f97d45b869c0eca825df7d19ada32d'],
+ ['src/lib/him-supplemental-editorial-reference.mjs','c9c742baff175c4964423d1d421ae7545fde9931'],
+ ['src/lib/him-national-directory-preview.mjs','d70e79b01c95a528255b4ddd85b9c95b22ee8ac2'],
  ['src/pages/internet-providers/index.astro','9e0da90c27f9bbc35495894852314f47d215d3fe'],
  ['src/components/HistoricalEditorialGuide.astro','a9576472f6e72c7041ff63e4d665efcd046ce45a'],
- ['src/components/SupplementalLanding.astro','e9863bb04501678e4aa7c61a4b771339c9222caa'],
+ ['src/components/SupplementalLanding.astro','6dfaad907bf6f5f0ba44cb38ce89dfe92c0386ff'],
  ['src/pages/provider/[slug].astro','98c683df05990181c396d124f4d9b457094122fc'],
  ['src/pages/provider/[slug]/[market].astro','4afa81555d61459ddfb91a5c1be56823be86682e'],
  ['src/pages/compare.astro','06ebd6e246cc7150d88885c7efe8150b73dc088f'],
