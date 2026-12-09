@@ -17,7 +17,7 @@ await ctx.route('**/*',r=>/^http:\/\/127\.0\.0\.1:417[34]\//.test(r.request().ur
 const page=await ctx.newPage();const report=[],failures=[];
 for(const path of paths){
  const isState=path==='/internet-providers',isDirectory=path==='/providers',profile=!isState&&!isDirectory;
- const selector=isState?'.him-state-directory-editorial':isDirectory?'.directory-compact-band':'.him-national-provider-editorial';
+ const selector=isState?'.him-state-directory':isDirectory?'.directory-compact-band':'.him-national-provider-editorial';
  const old=await fetch('http://127.0.0.1:4174'+path+'/');assert.equal(old.status,200);const before=await old.text();
  for(const width of [320,390,1440]){
   const row={path,width};const errors=[];const listener=e=>errors.push(e.message);page.on('pageerror',listener);
@@ -32,7 +32,7 @@ for(const path of paths){
    row.metrics=await page.evaluate(({selector})=>({pageWidth:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight,overflow:[...document.querySelectorAll(selector)].filter(x=>x.scrollWidth>x.clientWidth+2).map(x=>x.className),badAnchors:[...document.querySelectorAll(selector+' nav a[href^="#"],.provider-page-nav a[href^="#"]')].filter(a=>!document.getElementById(a.hash.slice(1))).map(a=>a.hash)}),{selector});
    assert.equal(row.metrics.pageWidth,width,'Page overflow');assert.deepEqual(row.metrics.overflow,[]);assert.deepEqual(row.metrics.badAnchors,[]);assert.deepEqual(errors,[]);
    assert((await page.locator('meta[name=robots]').getAttribute('content')).includes('noindex'));
-   if(isState){const states=await page.locator('.sd-region .sd-state').evaluateAll(xs=>xs.map(x=>({href:x.getAttribute('href').replace(/\/$/,'')})));assert.equal(states.length,51);assert.deepEqual(states.map(x=>x.href).sort(),expansionStateDirectory().map(x=>x.path).sort());}
+   if(isState){const states=await page.locator('.hd-region [data-state-directory]').evaluateAll(xs=>xs.map(x=>({href:x.getAttribute('href').replace(/\/$/,'')})));assert.equal(states.length,51);assert.deepEqual(states.map(x=>x.href).sort(),expansionStateDirectory().map(x=>x.path).sort());}
    if(profile){const m=nationalProvider(path.split('/').at(-1));assert.equal(await page.locator('#provider-plans .brand-plan-card').count(),m.offers.length);}
    if(width===390){
     const d=await page.evaluate(({before,path})=>{
