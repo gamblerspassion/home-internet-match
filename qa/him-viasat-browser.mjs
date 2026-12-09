@@ -16,7 +16,11 @@ try{
    await page.evaluate(()=>document.fonts.ready);
    const id=path.replace(/^\//,'').replaceAll('/','-').replaceAll('?','-').replaceAll('=','-')||'home';
    const card=trigger.locator('xpath=ancestor::*[contains(concat(" ",normalize-space(@class)," ")," provider-card ") or contains(concat(" ",normalize-space(@class)," ")," ps-row ")][1]');
-   if(await card.count()&&await card.isVisible())await card.screenshot({path:out+'/'+id+'-'+width+'-card.png',animations:'disabled'});
+   if(await card.count()&&await card.isVisible()){
+      const headline=await card.locator('.pc-col-metrics,.ps-price').first().textContent().catch(()=>null);
+      if(headline){assert(!/Up to 80 Mbps/i.test(headline),'Baseline leaked into shopping headline');assert(/150\\s*Mbps/i.test(headline),'Missing advertised maximum speed: '+headline);}
+    }
+    if(await card.count()&&await card.isVisible())await card.screenshot({path:out+'/'+id+'-'+width+'-card.png',animations:'disabled'});
    await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));await page.screenshot({path:out+'/'+id+'-'+width+'-top.png',animations:'disabled'});
    row.order=await page.evaluate(()=>{const actions=[...document.querySelectorAll('a[data-signup-provider],a[data-provider-handoff]')].filter(a=>a.getClientRects().length).map(a=>a.dataset.signupProvider||a.dataset.providerHandoff);return [...new Set(actions.filter(s=>['viasat','att-air','tmobile-5g','starlink'].includes(s)))];});
    if(!path.startsWith('/provider/viasat/'))assert.equal(row.order[0],'viasat','Viasat not first supplemental option '+JSON.stringify(row.order));
@@ -32,6 +36,11 @@ try{
     }
     const planGrid=page.locator('.pcs-plans').first();
     if(await planGrid.count())await planGrid.screenshot({path:out+'/'+id+'-'+width+'-plans.png',animations:'disabled',style:'.site-header,.sticky-cta{visibility:hidden!important}'});
+    const visiblePlanSpeeds=await page.locator('.pcs-speed,.shop-plan-speed,.pc-modal-plan-speed,.plan-speed').allTextContents();
+    row.planSpeeds=visiblePlanSpeeds;
+    if(await page.locator('.pcs-speed').count()){
+      assert.deepEqual(await page.locator('.pcs-speed').allTextContents(),['Up to 150 Mbps','Up to 180 Mbps','Up to 200 Mbps']);
+    }
     const exactActions=await page.locator('a[data-signup-provider="viasat"][data-signup-plan]').evaluateAll(xs=>[...new Set(xs.map(a=>a.dataset.signupPlan))]);
     assert.deepEqual(exactActions.sort(),['Essentials','Unleashed','Unleashed Max'].sort());
     await trigger.click();const provider=page.locator('#su-provider');await provider.waitFor({state:'visible',timeout:15000});assert.equal(await provider.inputValue(),'viasat');
