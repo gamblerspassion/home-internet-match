@@ -623,3 +623,8 @@ body#i4a-marketplace#i4a-marketplace#i4a-marketplace[data-him-result-design="can
  body#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) :is(#static-providers.him-static-matches,.him-match-stage,.him-external-options)>.him-match-grid>:is(.provider-card.i4a-offer-row,.ps-row.ps-plan-first-row){row-gap:3px!important}
  body#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) :is(#static-providers.him-static-matches,.him-match-stage,.him-external-options)>.him-match-grid>:is(.provider-card.i4a-offer-row,.ps-row.ps-plan-first-row) :is(.pc-metric:nth-child(2),.ps-speed){margin-top:-3px!important}
 }
+
+/* Compact dynamic results: retain 44px actions and content; reduce only outer vertical whitespace. */
+@media (min-width:351px) and (max-width:600px){
+ body#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) :is(.him-match-stage,.him-external-options)>.him-match-grid>.ps-row.ps-plan-first-row:not(:has(.ps-plans[open])){padding-block:7px!important}
+}
