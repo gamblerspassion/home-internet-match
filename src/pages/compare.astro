@@ -1,5 +1,5 @@
 ---
-import {providerBrandStyle} from '@lib/him-provider-brand.mjs';
+import {providerBrandStyle,matchupBrandStyle} from '@lib/him-provider-brand.mjs';
 import {resultDesignEnabled} from '@lib/him-result-design.mjs';
 import CommerceGraphic from "@components/CommerceGraphic.astro";
 import SearchBar from "@components/SearchBar.astro";
@@ -195,7 +195,7 @@ const faqs = [
       <div class="reveal" style="margin-top: var(--space-3xl);">
         <h3 style="margin-bottom: var(--space-lg);">Popular Provider Comparisons</h3>
         <div class="him-matchup-directory" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-md);">
-          {comparisons.map(c=><a href={c.path} class="card" style="padding:var(--space-md);text-decoration:none;display:flex;justify-content:space-between;align-items:center;"><span class="him-matchup-name" style="font-weight:600;">{c.name}</span><span>Compare →</span></a>)}
+          {comparisons.map(c=><a href={c.path} class="card" style={`padding:var(--space-md);text-decoration:none;display:flex;justify-content:space-between;align-items:center;${matchupBrandStyle(c.path)}`}><span class="him-matchup-name" style="font-weight:600;">{c.name.split(" vs. ").length===2?<><span>{c.name.split(" vs. ")[0]}</span><b> vs. </b><span>{c.name.split(" vs. ")[1]}</span></>:c.name}</span><span>Compare →</span></a>)}
         </div>
       </div>
 
