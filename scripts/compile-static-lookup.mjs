@@ -7,6 +7,7 @@ import {mkdirSync,writeFileSync,rmSync,readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {gzipSync,gunzipSync} from 'node:zlib';
 import {getZipMarket,listZipCodes,getCommercialProviders,getCityMarket,listCityRoutes,getNeighborhoodMarket,listNeighborhoodResearchRoutes} from '../src/lib/commercial-market.mjs';
+import {viasatZipEvidence} from '../src/lib/viasat-zip-evidence.mjs';
 import {getSupplementalMask} from '../src/lib/supplemental-market.mjs';
 import {listSupplementalNewCityRecords} from '../src/lib/supplemental-local.mjs';
 const root=new URL('../public/data/markets/',import.meta.url),dir=root.pathname;
@@ -15,7 +16,7 @@ const ids=getCommercialProviders(), index=new Map(ids.map((p,i)=>[p.slug,i]));
 const shards=new Map(), names=new Map();
 const supplementalCoverageEvidence=JSON.parse(readFileSync(new URL('../src/data/research/provider-zip-research.json',import.meta.url),'utf8'));
 const supplementalCoverageKeys=[['att-air',1,'fixed_wireless'],['starlink',2,'satellite'],['tmobile-5g',8,'fixed_wireless']];
-function supplementalCoverage(zip,mask){const out={};for(const [slug,bit,tech] of supplementalCoverageKeys){if(!(mask&bit))continue;const n=supplementalCoverageEvidence[slug]?.[zip]?.[tech];if(n&&Number.isInteger(n[2])&&Number.isInteger(n[3])&&n[3]>0&&n[2]>=0&&n[2]<=n[3])out[slug]={[tech]:[n[2],n[3]]};}return out;}
+function supplementalCoverage(zip,mask){const v=mask&16?viasatZipEvidence(zip):null;const out=v?{viasat:{satellite:[v.locations,v.denominator]}}:{};for(const [slug,bit,tech] of supplementalCoverageKeys){if(!(mask&bit))continue;const n=supplementalCoverageEvidence[slug]?.[zip]?.[tech];if(n&&Number.isInteger(n[2])&&Number.isInteger(n[3])&&n[3]>0&&n[2]>=0&&n[2]<=n[3])out[slug]={[tech]:[n[2],n[3]]};}return out;}
 function addName(name,state,zips){const n=key(name);if(!n||!zips.length)return;const prefix=n.slice(0,2).padEnd(2,'_');const sh=names.get(prefix)||new Map();const k=n+'|'+state;const v=sh.get(k)||[name,state,new Set()];zips.forEach(z=>v[2].add(z));sh.set(k,v);names.set(prefix,sh);}
 const stateCounts=ids.map(()=>({})), stateZips=ids.map(()=>new Map());
 for(const zip of listZipCodes()){
