@@ -39,7 +39,7 @@ const inspect=async(path,width,kind,slug,shots)=>{
    if(width<=390)assert(row.layout.height<=250,'Alternate matchup too tall');
    if(shots)await ring.screenshot({path:out+'/'+path.split('/').filter(Boolean).at(-1)+'-'+width+'-ring.png',style:'.site-header,.sticky-cta{visibility:hidden!important}'});
   }else if(kind==='provider'){
-   const hero=page.locator('.him-branded-provider .provider-hero').first();
+   const hero=page.locator('.him-branded-provider :is(.provider-hero,.pcs-hero)').first();
    row.brand=await hero.evaluate(e=>({background:getComputedStyle(e).backgroundImage,accent:getComputedStyle(e).borderTopColor,expected:getComputedStyle(e).getPropertyValue('--him-provider-accent').trim(),dark:getComputedStyle(e).getPropertyValue('--him-provider-dark').trim()}));
    assert.equal(row.brand.expected.toLowerCase(),providerPalette(slug).primary.toLowerCase());
    assert(row.brand.background.includes('gradient'));
