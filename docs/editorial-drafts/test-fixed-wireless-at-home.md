@@ -10,6 +10,8 @@ featured: false
 
 If cable internet is expensive or unreliable at your house, fixed wireless may be an alternative. The key question is not whether wireless is faster in an advertisement; it is whether the connection works consistently in the rooms and at the times you actually need it.
 
+**Ready to compare?** [Shop wireless internet plans](/wireless-internet/) or [check providers near your address](/check-availability/) before canceling cable.
+
 ## Step one: check the offer at the house
 
 Fixed wireless home internet uses a radio connection to reach the premises. Cellular home internet is one example. Network capacity, the signal inside the building and equipment placement affect performance, so a nearby neighbor’s result does not guarantee your own.
