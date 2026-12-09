@@ -26,7 +26,8 @@ const state=family==='state'||family==='provider-state',zip=family==='zip',neigh
 const label=zip?'ZIP '+c.zips[0]:c.name;
 const wired=c.m.providers,supplemental=provider?[]:getSupplementalMarket(c.zips);
 const highlights=localBuyingHighlights(wired);
-const buying=[{title:'Lowest listed monthly rate',row:highlights.entry},{title:'Lowest listed 1 Gig rate',row:highlights.gigabit},{title:'Lowest listed fiber rate',row:highlights.fiberEntry}].filter(x=>x.row);
+const fastestOffer=wired.flatMap(p=>p.offers.filter(o=>!o.speedEvidence&&Number.isFinite(o.downloadMbps)&&o.downloadMbps>0).map(o=>({slug:p.slug,provider:p.name,offer:o}))).sort((a,b)=>b.offer.downloadMbps-a.offer.downloadMbps||(a.offer.monthlyPrice??Infinity)-(b.offer.monthlyPrice??Infinity))[0]??null;
+const buying=[{title:'Lowest listed monthly rate',row:highlights.entry},{title:'Lowest listed 1 Gig rate',row:highlights.gigabit},{title:'Lowest listed fiber rate',row:highlights.fiberEntry},{title:'Fastest listed fixed tier',row:fastestOffer&&Number.isFinite(fastestOffer.offer.monthlyPrice)&&fastestOffer.offer.monthlyPrice>0?fastestOffer:null}].filter(x=>x.row);
 const unique=buying.filter((x,i)=>buying.findIndex(y=>y.row.slug===x.row.slug&&y.row.offer===x.row.offer)===i);
 const labels=(row:any)=>buying.filter(x=>x.row.slug===row.slug&&x.row.offer===row.offer).map(x=>x.title).join(' · ');
 const presence=provider?null:technologyPresence(c.zips);
@@ -85,7 +86,7 @@ const facts=provider?[
  {provider&&pd&&<section id="compare" class="ev2-band ev2-white">
   <span class="ev2-kicker">CHOOSE THE RIGHT TIER</span><h2>{provider.name} plan value and local differences</h2>
   <div class="ev2-buying">{[{title:'Lowest listed rate',offer:pd.cheapest},{title:'Highest fixed download tier',offer:pd.fastest},{title:'Highest listed upload tier',offer:pd.upload}].filter(x=>x.offer).map(x=><article><small>{x.title}</small><strong>{x.title==='Highest listed upload tier'?offerUploadLabel(x.offer):x.title==='Highest fixed download tier'?offerSpeed(x.offer):price(x.offer.monthlyPrice)}</strong><b>{x.offer.name}</b><p>{offerScope(x.offer)}. {x.offer.priceNote}</p><a class="ev2-link" href="#local-plans">See plan options →</a></article>)}</div>
-  {pd.upgrade&&<p class="ev2-note">A move from {pd.entry.name} to {pd.upgrade.name} adds {price(pd.upgradeCost)}/mo at the listed comparable rate conditions. Compare the extra speed against household needs.</p>}
+  {pd.upgrade&&<p class="ev2-note">A move from {pd.entry.name} to {pd.upgrade.name} adds {price(pd.upgradeCost)} at the listed comparable rate conditions. Compare the extra speed against household needs.</p>}
   {pd.contrast.length>0&&<><h3>Coverage differs by ZIP</h3>{pd.contrast.slice(0,2).map(g=><p>{technologyLabel(g.technology)}: the same network ({g.high.network[0]}) reports {fmt(g.high.network[1])}% in <a href={postalShoppingUrl(g.high.zip)}>{g.high.zip}</a> and {fmt(g.low.network[1])}% in <a href={postalShoppingUrl(g.low.zip)}>{g.low.zip}</a>.</p>)}</>}
   <p>{pd.tech.text}</p>
  </section>}
