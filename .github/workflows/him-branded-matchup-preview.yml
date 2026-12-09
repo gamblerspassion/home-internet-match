@@ -2,7 +2,7 @@ name: HIM branded matchup visual acceptance
 on:
   push:
     branches: [him-result-design-2026-12-09]
-    paths: [.github/workflows/him-branded-matchup-preview.yml, qa/him-branded-matchup-preview.mjs]
+    paths: [.github/workflows/him-branded-matchup-preview.yml, qa/him-branded-matchup-preview.mjs, src/pages/compare/[slug].astro, src/styles/him-result-design.css]
 permissions:
   contents: read
 jobs:
