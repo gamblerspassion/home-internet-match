@@ -1,0 +1,53 @@
+name: HIM national design parity
+on:
+  push:
+    branches: [him-result-design-2026-12-09]
+    paths: [.github/workflows/him-redesign-national-parity.yml, qa/him-redesign-national-parity.py, qa/him-redesign-candidate.mjs]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  national-parity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      CI: 'true'
+      I4A_RELEASE_AUTHORIZED: 'false'
+      HIM_RELEASE_AUTHORIZED: 'false'
+      HIM_ORDER_SUBMISSION_ENABLED: 'false'
+      HIM_PRIVATE_PUBLICATION_REHEARSAL: 'false'
+      HIM_RESULT_DESIGN_PREVIEW: 'true'
+      NODE_OPTIONS: --max-old-space-size=4096
+      ASTRO_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: him-redesign-baseline-evidence
+          run-id: 48238320465
+          github-token: ${{ github.token }}
+          path: baseline-evidence
+      - run: npm ci --no-audit --no-fund
+      - name: Verify protected files and snapshot route and offer data
+        run: node qa/him-redesign-candidate.mjs
+      - name: Build candidate and validate commercial and geographic data
+        run: |
+          set -euo pipefail
+          npm run build 2>&1 | tee evidence/build.log
+          npm run validate:commercial | tee evidence/commercial.log
+          npm run validate:geographic | tee evidence/geographic.log
+      - name: Capture complete rendered candidate
+        run: python3 qa/him-redesign-rendered-baseline.py
+      - name: Compare every rendered page with deployed baseline
+        run: python3 qa/him-redesign-national-parity.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: him-national-design-parity
+          path: evidence/
+          retention-days: 90
