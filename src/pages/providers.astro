@@ -23,7 +23,8 @@ import { generateBreadcrumbSchema, generateItemListSchema, generateFAQSchema } f
 
 import {nationalProviders} from '@lib/national-market.mjs';
 const markets=nationalProviders();
-const compactDirectory=process.env.HIM_NATIONAL_DIRECTORY_PREVIEW==='true'&&resultDesignEnabled(Astro.url.pathname);
+import {nationalDirectoryEnabled} from '@lib/him-national-directory-preview.mjs';
+const compactDirectory=nationalDirectoryEnabled(Astro.url.pathname);
 const allProviders=getAllProviders();
 const breadcrumbs = [{ name: 'Providers', url: '/providers' }];
 
@@ -331,6 +332,7 @@ const faqs=[{question:'How do I find internet providers near me?',answer:'Enter 
       </label>
       <label class="reference-search">Reference connection type<select id="reference-type"><option value="all">All technologies</option>{[...new Set(references.flatMap(r=>r.types))].map(t=><option value={t}>{getTypeLabel(t.replaceAll('_','-'))}</option>)}</select></label>
       <p id="reference-count" role="status">{references.length} provider references</p>
+      <details class="reference-list-disclosure" open={!compactDirectory}><summary>Browse all {references.length} provider reference records</summary>
       <div class:list={["reference-grid",compactDirectory&&"compact-reference-grid"]}>
         {references.map(r => <article class="reference-card" data-types={r.types.join(',')}>
           <h3><a href={r.url}>{r.name}</a></h3>
@@ -348,6 +350,7 @@ const faqs=[{question:'How do I find internet providers near me?',answer:'Enter 
           </details>
         </article>)}
       </div>
+      </details>
     </div>
   </section>
   <!-- ===== ALL PROVIDERS QUICK REFERENCE ===== -->
@@ -483,6 +486,7 @@ const faqs=[{question:'How do I find internet providers near me?',answer:'Enter 
   @media (max-width: 640px) {
     .stats-grid { grid-template-columns: repeat(2, 1fr) !important; }
   }
+.reference-list-disclosure{padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--surface);min-width:0}.reference-list-disclosure>summary{cursor:pointer;min-height:44px;align-content:center;font-weight:750;color:var(--brand-blue)}.reference-list-disclosure[open]>summary{margin-bottom:10px}
 </style>
 
 <script>
@@ -511,7 +515,7 @@ const faqs=[{question:'How do I find internet providers near me?',answer:'Enter 
   const type=document.querySelector<HTMLSelectElement>('#reference-type');
   const count=document.getElementById('reference-count');
   const cards=Array.from(document.querySelectorAll<HTMLElement>('.reference-card'));
-  function updateReferences(){let matches=0;for(const card of cards){card.hidden=!referenceMatches({text:card.textContent,types:card.dataset.types},{query:query?.value,technology:type?.value||'all'});if(!card.hidden)matches++;}if(count)count.textContent=matches?matches+' provider references':'No matching providers. Try another name, market or connection type.';}
+  function updateReferences(){const disclosure=document.querySelector<HTMLDetailsElement>('.reference-list-disclosure');if(disclosure)disclosure.open=true;let matches=0;for(const card of cards){card.hidden=!referenceMatches({text:card.textContent,types:card.dataset.types},{query:query?.value,technology:type?.value||'all'});if(!card.hidden)matches++;}if(count)count.textContent=matches?matches+' provider references':'No matching providers. Try another name, market or connection type.';}
   query?.addEventListener('input',updateReferences);
   type?.addEventListener('change',updateReferences);
   const zip=bareZip(new URLSearchParams(location.search).get('zip'));
