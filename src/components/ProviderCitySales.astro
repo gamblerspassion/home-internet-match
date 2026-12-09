@@ -16,7 +16,7 @@ const priceScope=(s:string)=>s==='regional-example'?'Regional example':s==='sele
    {p.contract&&<p class="pcs-contract">{p.contract} where applicable.</p>}
   </div>
   <div class="pcs-hero-offer">
-   {v.lowest?<><span>{priceScope(v.lowest.offer.priceScope)} from</span><div class="pcs-price">{currency(v.lowest.offer.monthlyPrice)}<small>/mo</small></div><p>{v.lowest.offer.name} · where eligible</p></>:<><span>Find your internet plan</span><div class="pcs-quote">Request pricing</div></>}
+   {v.lowest?<><span>{priceScope(v.lowest.offer.priceScope)} from</span><div class="pcs-price">{currency(v.lowest.offer.monthlyPrice)}<small>/mo</small></div><p>{v.lowest.offer.name} · {p.slug==='viasat'?'first 12 months, then $69.99/mo; $15/mo equipment lease extra.':'where eligible'}</p></>:<><span>Find your internet plan</span><div class="pcs-quote">Request pricing</div></>}
    <a class="pcs-action" href="#local-plans">View plans</a>
    <a class="pcs-local-link" href="#local-provider-guide">Check local coverage</a>
   </div>
