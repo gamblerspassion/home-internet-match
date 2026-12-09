@@ -23,7 +23,7 @@ const first=displayed.slice(0,4),rest=displayed.slice(4);
 ---
 <div class="him-supplemental-editorial" data-supplemental-editorial={scope.family}>
  <nav aria-label="Local shopping guide" class="se-nav"><a href={p&&scope.family==='provider-city'?'#local-plans':'#plans'}>Plans</a><a href="#local-options">Coverage</a>{!state&&displayed.length>0&&<a href="#supplemental-zips">ZIPs</a>}<a href="#equipment">Equipment</a><a href="#faq">FAQs</a></nav>
- <section id="local-options" class="se-band se-facts">
+ <section id="local-options" class="se-band se-facts">{scope.family==='provider-city'&&<span id="local-provider-guide" aria-hidden="true" style="scroll-margin-top:90px"></span>}
   <span class="se-kicker">LOCAL INTERNET RESEARCH</span>
   <h2>{p?p.name+' availability in '+label:'Internet options in '+label}</h2>
   <p>Our modeled ZIP-area network evidence describes reported network presence, not guaranteed service at your address. Check the exact service location before choosing a plan.</p>
