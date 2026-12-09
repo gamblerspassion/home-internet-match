@@ -4,7 +4,7 @@ import {providerCityIntelligence} from '@lib/provider-city-intelligence.mjs';
 import {technologyName} from '@lib/fin-research.mjs';
 import {offerDownloadLabel,offerUploadLabel} from '@lib/offer-speed.mjs';
 import {postalShoppingUrl} from '@lib/geographic-scope.mjs';
-const {provider:p,path,zips,location}=Astro.props;
+const {provider:p,path,zips,location,sectionId='local-provider-guide'}=Astro.props;
 const data=providerCityIntelligence({path,provider:p,zips});
 const fmt=(n:number)=>n.toLocaleString('en-US',{maximumFractionDigits:2});
 const wiredEvidenceSuffix = data.noWiredEvidence ? ` and ${data.noWiredEvidence} have a research profile without a fiber or cable record` : '';
@@ -12,7 +12,7 @@ const missingProfileNote = data.profileCount < data.covered.length ? 'Some areas
 const wiredAdvice = data.wiredContextCount ? 'Compare wired upload capabilities and installation requirements if those networks reach your home.' : 'Consider the available wireless or satellite options if a wired connection does not reach your home.';
 const money=(n:number)=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n);
 ---
-<section class="pci" id="local-provider-guide" aria-label={`${p.name} local buying guide`}>
+<section class="pci" id={sectionId} aria-label={`${p.name} local buying guide`}>
  <h2>{p.name} availability and plan guidance in {location}</h2>
  <p>December 2025 FCC network reporting matches {p.name}'s reporting identities in <strong>{data.covered.length} of {data.scope.length} associated ZIP areas</strong>. These are postal-area observations, not citywide coverage percentages or confirmation of service to a specific home.</p>
  {data.strongest&&<div class="pci-finding him-provider-coverage-finding">{resultDesignEnabled(Astro.url.pathname)&&<div class="him-research-findings"><article><span class="him-research-kicker">Reported {technologyName(data.strongest.technology)} footprint · ZIP {data.strongest.zip}</span><strong>{fmt(data.strongest.percent)}%</strong><p>{fmt(data.strongest.locations)} of {fmt(data.strongest.denominator)} source locations</p></article></div>}<h3>Local coverage example: ZIP {data.strongest.zip}</h3><p>{data.strongest.name} reports {technologyName(data.strongest.technology)} coverage of {fmt(data.strongest.percent)}% ({fmt(data.strongest.locations)} of {fmt(data.strongest.denominator)} source locations) in this ZIP. Confirm the actual plan and technology available at your address.</p><a href={postalShoppingUrl(data.strongest.zip)}>Explore the ZIP-area guide</a></div>}
