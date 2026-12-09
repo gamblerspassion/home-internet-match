@@ -4,6 +4,7 @@ import {mkdirSync,writeFileSync} from 'node:fs';
 import {listTemplatePaths} from '../src/lib/template-market.mjs';
 import {getRouteRecord} from '../src/lib/geographic-routes.mjs';
 import {comparisonDirectory,nationalProviders} from '../src/lib/national-market.mjs';
+import {listHistoricalEditorialPaths} from '../src/lib/historical-editorial-guides.mjs';
 import {providerPalette} from '../src/lib/him-provider-brand.mjs';
 const out='evidence/branded-matchups';mkdirSync(out,{recursive:true});
 const origin='http://127.0.0.1:4173',pairs=comparisonDirectory(),providers=nationalProviders();
@@ -31,6 +32,12 @@ const inspect=async(path,width,kind,slug,shots)=>{
    const tables=await page.locator('.him-matchup-page table.compare-table').evaluateAll(ts=>ts.map(t=>({width:t.getBoundingClientRect().width,parent:t.parentElement.clientWidth,scroll:t.scrollWidth})));
    assert(tables.every(t=>t.width<=t.parent+2&&t.scroll<=t.width+2),'Comparison table overflows');
    if(shots)await page.locator('.him-fight-ring').screenshot({path:out+'/'+path.split('/').filter(Boolean).at(-1)+'-'+width+'-ring.png',style:'.site-header,.sticky-cta{visibility:hidden!important}'});
+  }else if(kind==='alternate'){
+   const ring=page.locator('.him-compact-duel');await ring.waitFor();
+   row.layout=await ring.evaluate(e=>({height:e.getBoundingClientRect().height,cards:[...e.children].map(c=>{const b=c.getBoundingClientRect();return {x:b.x,y:b.y,w:b.width,h:b.height,overflow:c.scrollWidth>c.clientWidth+1}})}));
+   const [a,b]=row.layout.cards;assert(a&&b&&Math.abs(a.h-b.h)<2&&Math.abs(a.w-b.w)<2&&a.x<b.x&&!a.overflow&&!b.overflow,'Alternate matchup uneven');
+   if(width<=390)assert(row.layout.height<=250,'Alternate matchup too tall');
+   if(shots)await ring.screenshot({path:out+'/'+path.split('/').filter(Boolean).at(-1)+'-'+width+'-ring.png',style:'.site-header,.sticky-cta{visibility:hidden!important}'});
   }else if(kind==='provider'){
    const hero=page.locator('.him-branded-provider .provider-hero').first();
    row.brand=await hero.evaluate(e=>({background:getComputedStyle(e).backgroundImage,accent:getComputedStyle(e).borderTopColor,expected:getComputedStyle(e).getPropertyValue('--him-provider-accent').trim(),dark:getComputedStyle(e).getPropertyValue('--him-provider-dark').trim()}));
@@ -53,6 +60,7 @@ try{
  for(const pair of pairs){await inspect(pair.path,390,'pair',null,/att|frontier|tmobile|verizon/.test(pair.path));}
  const selected=[...new Set(pairs.filter(p=>/att/.test(p.path)).map(p=>p.path).concat(pairs.slice(0,2).map(p=>p.path)))];
  for(const path of selected)for(const w of [320,1440])await inspect(path,w,'pair',null,true);
+ for(const path of [...listHistoricalEditorialPaths().filter(p=>p.family==='historical-comparison').map(p=>p.path),'/compare/att-air-vs-starlink','/compare/starlink-vs-tmobile-5g','/compare/att-air-vs-tmobile-5g']){await inspect(path,390,'alternate',null,true);if(/att.*fiber/.test(path))for(const w of [320,1440])await inspect(path,w,'alternate',null,true);}
  for(const p of providers){await inspect('/provider/'+p.slug,390,'provider',p.slug,true);const local=paths.find(x=>getRouteRecord(x)?.provider===p.slug);if(local)await inspect(local,390,'provider',p.slug,true);}
  for(const width of [320,390,768,1440])await inspect('/compare',width,'directory',null,true);
 }finally{await browser.close();writeFileSync(out+'/report.json',JSON.stringify({pairs,providers:providers.map(p=>p.slug),report,failures},null,2));}
