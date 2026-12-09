@@ -1,4 +1,5 @@
 ---
+import {resultDesignEnabled} from '@lib/him-result-design.mjs';
 import {providerCityIntelligence} from '@lib/provider-city-intelligence.mjs';
 import {technologyName} from '@lib/fin-research.mjs';
 import {offerDownloadLabel,offerUploadLabel} from '@lib/offer-speed.mjs';
@@ -14,7 +15,7 @@ const money=(n:number)=>new Intl.NumberFormat('en-US',{style:'currency',currency
 <section class="pci" id="local-provider-guide" aria-label={`${p.name} local buying guide`}>
  <h2>{p.name} availability and plan guidance in {location}</h2>
  <p>December 2025 FCC network reporting matches {p.name}'s reporting identities in <strong>{data.covered.length} of {data.scope.length} associated ZIP areas</strong>. These are postal-area observations, not citywide coverage percentages or confirmation of service to a specific home.</p>
- {data.strongest&&<div class="pci-finding"><h3>Local coverage example: ZIP {data.strongest.zip}</h3><p>{data.strongest.name} reports {technologyName(data.strongest.technology)} coverage of {fmt(data.strongest.percent)}% ({fmt(data.strongest.locations)} of {fmt(data.strongest.denominator)} source locations) in this ZIP. Confirm the actual plan and technology available at your address.</p><a href={postalShoppingUrl(data.strongest.zip)}>Explore the ZIP-area guide</a></div>}
+ {data.strongest&&<div class="pci-finding him-provider-coverage-finding">{resultDesignEnabled(Astro.url.pathname)&&<div class="him-research-findings"><article><span class="him-research-kicker">Reported {technologyName(data.strongest.technology)} footprint · ZIP {data.strongest.zip}</span><strong>{fmt(data.strongest.percent)}%</strong><p>{fmt(data.strongest.locations)} of {fmt(data.strongest.denominator)} source locations</p></article></div>}<h3>Local coverage example: ZIP {data.strongest.zip}</h3><p>{data.strongest.name} reports {technologyName(data.strongest.technology)} coverage of {fmt(data.strongest.percent)}% ({fmt(data.strongest.locations)} of {fmt(data.strongest.denominator)} source locations) in this ZIP. Confirm the actual plan and technology available at your address.</p><a href={postalShoppingUrl(data.strongest.zip)}>Explore the ZIP-area guide</a></div>}
  <div class="pci-grid">
   {data.cheapest&&<article><h3>Lowest listed monthly rate</h3><p><strong>{data.cheapest.name} · {money(data.cheapest.monthlyPrice)}/mo</strong></p><p>{data.cheapest.priceNote||'Confirm pricing and eligibility at your address.'}</p><a href="#local-plans">Review plan options</a></article>}
   {data.fastest&&<article><h3>Highest listed advertised download tier</h3><p><strong>{data.fastest.name} · {offerDownloadLabel(data.fastest)}</strong></p><p>Advertised plan tier, not a measured local speed or confirmation that this tier is available to every home.</p><a href="#local-plans">Compare speed tiers</a></article>}

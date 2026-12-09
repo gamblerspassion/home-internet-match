@@ -1,4 +1,5 @@
 ---
+import {resultDesignEnabled} from '@lib/him-result-design.mjs';
 import Base from '@layouts/Base.astro';
 import Breadcrumb from '@components/Breadcrumb.astro';
 import ProviderSearch from '@components/ProviderSearch.astro';
@@ -28,7 +29,7 @@ import StickyCallBar from '@components/StickyCallBar.astro';
  const refresh=async()=>{const current=++sequence,zip=root?.dataset.selectedZip;if(!guide)return;if(!zip){guide.replaceChildren();guide.hidden=true;return;}try{const result=await lookupZip(zip);if(sequence===current)renderZipShoppingGuide(guide,result);}catch{if(sequence===current)guide.hidden=true;}};
  document.getElementById('ps-form')?.addEventListener('submit',()=>{sequence++;if(guide){guide.replaceChildren();guide.hidden=true;}});
  const title=document.getElementById('zip-shop-title'),description=document.getElementById('zip-shop-description');
- const updateHeading=(result:any)=>{if(title)title.textContent=result?.zip&&result?.name?`Internet plans near ${result.name}, ${result.state}`:'Internet plans in your area';if(description)description.textContent=result?.zip&&result?.name?`ZIP ${result.zip} · Compare published plan prices and speeds.`:'Compare providers, speeds and monthly prices.';};
+ const updateHeading=(result:any)=>{if(title)title.textContent=result?.zip&&result?.name?(document.body.dataset.himResultDesign==='candidate'?`Internet plans for ZIP ${result.zip}`:`Internet plans near ${result.name}, ${result.state}`):'Internet plans in your area';if(description)description.textContent=result?.zip&&result?.name?`ZIP ${result.zip} · Compare published plan prices and speeds.`:'Compare providers, speeds and monthly prices.';};
  window.addEventListener('ps:results',e=>{updateHeading((e as CustomEvent).detail);void refresh();});
  document.getElementById('ps-form')?.addEventListener('submit',()=>updateHeading(null));
  if(root?.dataset.selectedZip){const zip=root.dataset.selectedZip;void lookupZip(zip).then(result=>{if(root?.dataset.selectedZip===zip)updateHeading(result);}).catch(()=>{});void refresh();}

@@ -1,0 +1,18 @@
+---
+import ProviderCard from '@components/ProviderCard.astro';
+import {providerHandoffUrl} from '@lib/provider-handoff.mjs';
+import {expansionLinksForMarket} from '@lib/supplemental-local.mjs';
+const {wired=[],supplemental=[],scope,exactZip=false}=Astro.props;
+const all=[...wired,...supplemental];
+const direct=all.filter(p=>!providerHandoffUrl(p.slug));
+const external=all.filter(p=>providerHandoffUrl(p.slug));
+const links=expansionLinksForMarket(Astro.url.pathname);
+if(new Set(all.map(p=>p.slug)).size!==all.length)throw Error('Duplicate result offer identity '+Astro.url.pathname);
+---
+<section id="static-providers" class="reveal him-static-matches" data-him-zip-provider-count={exactZip?wired.length:undefined} aria-labelledby="him-matches-title">
+ <div class="local-offers-heading"><h2 id="him-matches-title">Your internet matches</h2><span>{direct.length} direct-order {direct.length===1?'provider':'providers'}</span></div>
+ <p class="local-offers-note">{scope} Offers and service vary by address.</p>
+ {direct.length>0?<div class="flex flex-col gap-md">{direct.map(p=><ProviderCard anchorId={wired.some(w=>w.slug===p.slug)?'local-provider-'+p.slug:undefined} marketProvider={p}/>)}</div>:<div class="him-match-empty"><p>No direct-order partner match is listed in these records. Other networks may serve your home.</p><a href="#get-connected" class="btn btn-cta">Request address assistance</a></div>}
+</section>
+{external.length>0&&<section class="him-external-options" aria-label="Additional provider options"><h2>Additional provider options</h2><p>Orders with these providers are completed on their websites. Service varies by address. {external.some(p=>p.slug==='starlink')&&'We may earn a commission on qualifying Starlink purchases.'}</p><div class="him-external-grid">{external.map(p=><ProviderCard marketProvider={p}/>)}</div></section>}
+{links.length>0&&<nav class="him-more-provider-guides" aria-label="Additional local provider guides">{links.map(v=><a href={v.path+'/'}>{v.name} plans &amp; pricing</a>)}</nav>}

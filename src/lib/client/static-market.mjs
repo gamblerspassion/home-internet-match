@@ -59,8 +59,8 @@ export function renderMarket(container,result,{showLocationHeading=true,simpleMa
  if(showLocationHeading){const heading=make('div',null,'ps-location-heading');heading.append(make('h2',`Internet plans near ${result.name}, ${result.state} ${result.zip}`),make('p','Providers reporting service in this ZIP. Plans, prices and service vary by address.','text-secondary'));container.append(heading);}
  const supplemental=[...(result.wirelessOptions||[])].sort((a,b)=>Number(b.slug==='starlink')-Number(a.slug==='starlink'));
  const all=[...result.providers,...supplemental];
- if(!all.length)container.append(make('p','No matching partner plans appear in this ZIP. Request help checking your address.'));
- if(all.length&&simpleMatches){
+ if(!all.length&&!simpleMatches)container.append(make('p','No matching partner plans appear in this ZIP. Request help checking your address.'));
+ if(simpleMatches){
  const stage=make('section',null,'him-match-stage');
  const matches=[...sortMarketOffers(result.providers,'recommended','all'),...supplemental].filter(p=>!providerHandoffUrl(p.slug));
  const external=all.filter(p=>providerHandoffUrl(p.slug));

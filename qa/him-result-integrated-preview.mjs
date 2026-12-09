@@ -1,9 +1,11 @@
 import {chromium} from 'playwright';
 import {mkdirSync,writeFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
+import {listTemplatePaths} from '../src/lib/template-market.mjs';
 const out='evidence/implemented-preview';mkdirSync(out,{recursive:true});
 const browser=await chromium.launch();const report=[];
-const routes=[['state','/internet-providers/ohio/'],['city','/internet-providers/cincinnati-oh/'],['neighborhood','/internet-providers/oh/cincinnati-avondale/'],['zip','/internet-providers/zip/01002/'],['zip-results','/zip-results/?zip=45238'],['availability','/check-availability/?zip=45238'],['provider','/provider/spectrum/'],['provider-city','/provider/spectrum/cincinnati-oh/'],['directory','/providers/'],['home','/']];
+const routeFor=(family,preferred)=>{const paths=listTemplatePaths(family);return (paths.find(p=>p===preferred)||paths.find(p=>p.includes('spectrum'))||paths[0])+'/';};
+const routes=[['state','/internet-providers/ohio/'],['city','/internet-providers/cincinnati-oh/'],['neighborhood','/internet-providers/oh/cincinnati-avondale/'],['zip','/internet-providers/zip/01002/'],['zip-results','/zip-results/?zip=45238'],['availability','/check-availability/?zip=45238'],['provider','/provider/spectrum/'],['provider-city','/provider/spectrum/cincinnati-oh/'],['provider-state',routeFor('provider-state','/provider/spectrum/ohio')],['compare',routeFor('comparison','/compare/spectrum-vs-brightspeed')],['directory','/providers/'],['home','/']];
 try{
 for(const [name,path] of routes)for(const width of [320,390,1440]){
  const page=await browser.newPage({viewport:{width,height:900}});
@@ -11,7 +13,8 @@ for(const [name,path] of routes)for(const width of [320,390,1440]){
  await page.goto('http://127.0.0.1:4173'+path,{waitUntil:'load',timeout:90000});
  if(name==='zip-results'||name==='availability')await page.waitForFunction(()=>document.querySelector('#ps-root')?.dataset.selectedZip==='45238',{},{timeout:45000});
  await page.evaluate(()=>document.fonts.ready);
- const metrics=await page.evaluate(()=>({candidate:document.body.dataset.himResultDesign==='candidate',width:innerWidth,scrollWidth:document.documentElement.scrollWidth,filters:document.querySelectorAll('.ps-shop-toolbar,#filters-bar').length,matchRows:document.querySelectorAll('.him-match-stage [data-provider-slug]').length,externalRows:document.querySelectorAll('.him-external-options [data-provider-slug]').length,orderLinks:[...document.querySelectorAll('.him-match-stage a.ps-direct-order,.him-external-options a.ps-direct-order')].map(a=>({href:a.getAttribute('href'),provider:a.dataset.signupProvider,zip:a.dataset.marketZip,handoff:a.dataset.providerHandoff})),robots:document.querySelector('meta[name=robots]')?.content}));
+ await page.waitForTimeout(200);
+ const metrics=await page.evaluate(()=>({candidate:document.body.dataset.himResultDesign==='candidate',staticRows:document.querySelectorAll('.him-static-matches .provider-card').length,legacySupplemental:document.querySelectorAll('.supplemental-shopping').length,heroBackground:(()=>{const h=document.querySelector('.zip-shop-heading');return h?getComputedStyle(h).backgroundImage:null})(),width:innerWidth,scrollWidth:document.documentElement.scrollWidth,filters:document.querySelectorAll('.ps-shop-toolbar,#filters-bar').length,matchRows:document.querySelectorAll('.him-match-stage [data-provider-slug]').length,externalRows:document.querySelectorAll('.him-external-options [data-provider-slug]').length,orderLinks:[...document.querySelectorAll('.him-match-stage a.ps-direct-order,.him-external-options a.ps-direct-order')].map(a=>({href:a.getAttribute('href'),provider:a.dataset.signupProvider,zip:a.dataset.marketZip,handoff:a.dataset.providerHandoff})),robots:document.querySelector('meta[name=robots]')?.content}));
  const first=page.locator('.him-match-stage .ps-view-plans').first();let expanded=null;if(await first.count()){await first.click();expanded=await first.getAttribute('aria-expanded');await first.click();}
  await page.screenshot({path:out+'/'+name+'-'+width+'.png',fullPage:true,animations:'disabled',timeout:120000});
  report.push({name,path,width,errors,expanded,...metrics});await page.close();
@@ -21,3 +24,5 @@ assert.equal(report.length,routes.length*3);
 assert(report.every(x=>x.errors.length===0&&x.scrollWidth<=x.width&&x.robots?.includes('noindex')&&x.candidate===(x.name!=='home')));
 assert(report.filter(x=>['zip-results','availability'].includes(x.name)).every(x=>x.filters===0&&x.matchRows>0&&x.expanded==='true'&&x.orderLinks.filter(l=>l.provider).every(l=>l.zip==='45238')));
 assert(report.filter(x=>x.name==='directory').every(x=>x.filters===0));
+assert(report.filter(x=>['state','city','neighborhood','zip'].includes(x.name)).every(x=>x.staticRows>0&&x.legacySupplemental===0));
+assert(report.filter(x=>x.name==='zip-results').every(x=>x.heroBackground?.includes('gradient')));

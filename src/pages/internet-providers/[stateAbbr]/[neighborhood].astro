@@ -1,5 +1,6 @@
 ---
 import {resultDesignEnabled} from '@lib/him-result-design.mjs';
+import ResultMatches from '@components/ResultMatches.astro';
 import Base from '@layouts/Base.astro';
 import AreaBroadbandReport from '@components/AreaBroadbandReport.astro';
 import GeographicZipOffers from '@components/GeographicZipOffers.astro';
@@ -49,8 +50,10 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
   <LocalShoppingHero path={path} providers={market.providers} location={label} count={market.providers.length+supplemental.length} scope={"Explore providers in nearby ZIP areas. Confirm service at your street address."}/>
 
   <GeographicZipOffers zips={market.zipCodes} name={name} state={market.state} stateName={stateName}>
+  {resultDesignEnabled(Astro.url.pathname)?<ResultMatches wired={market.providers} supplemental={supplemental} scope={context.scope} exactZip={false}/>:<>
   <div id="static-providers" class="reveal" style="margin-bottom:var(--space-2xl)"><div class="local-offers-heading"><h2>{resultDesignEnabled(Astro.url.pathname)?'Your internet matches':'Compare internet plans'}</h2><span>{market.providers.length} wired partner options</span></div><p class="local-offers-note">{context.scope} Offers vary by address.</p><div class="flex flex-col gap-md">{market.providers.map((p:any)=><ProviderCard anchorId={`local-provider-${p.slug}`} marketProvider={p} />)}</div>{market.providers.length===0&&<div class="card"><p>No matching partner options appear in these records. Other providers may serve this address.</p><a href="#get-connected" class="btn btn-cta">Request help</a></div>}</div>
   <SupplementalShopping options={supplemental}/>
+  </>}
   <AdditionalProviderCards zips={market.zipCodes} location={label} active={[...market.providers,...supplemental].map(p=>p.slug)}/>
   </GeographicZipOffers>
   <LocalBroadbandSnapshot path={path} providers={market.providers}/>

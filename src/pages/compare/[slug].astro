@@ -1,4 +1,5 @@
 ---
+import {resultDesignEnabled} from '@lib/him-result-design.mjs';
 import Base from '@layouts/Base.astro';
 import Breadcrumb from '@components/Breadcrumb.astro';
 import StickyCallBar from '@components/StickyCallBar.astro';
@@ -58,6 +59,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
       </div></div>
 
       <!-- VS Cards -->
+      {resultDesignEnabled(Astro.url.pathname)&&<h2 class="him-pair-stage-title">Choose your internet provider</h2>}
       <div class="grid grid-2 reveal pair-offers finish-pair-offers" style="margin-bottom: var(--space-2xl); gap: var(--space-lg);">
         <div class="card" style="padding: var(--space-xl); text-align: center; position: relative;">
           
