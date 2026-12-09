@@ -25,16 +25,16 @@ try{
     const response=await page.goto(origin+path+'/',{waitUntil:'load',timeout:90000});assert.equal(response.status(),200);
     await page.evaluate(()=>document.fonts.ready);
     const root=page.locator('.him-editorial-v2');await root.waitFor({timeout:15000});
-    row.metrics=await root.evaluate(e=>({family:e.dataset.editorialReference,pageHeight:document.documentElement.scrollHeight,viewport:innerWidth,pageWidth:document.documentElement.scrollWidth,sections:[...e.querySelectorAll(':scope>section')].map(s=>{const r=s.getBoundingClientRect();return {id:s.id,heading:s.querySelector('h2')?.textContent,y:Math.round(r.top+scrollY),height:Math.round(r.height),visible:!!s.getClientRects().length}}),primaryHidden:[...e.querySelectorAll(':scope>section>h2')].filter(h=>h.closest('details:not([open])')).length,missingAnchors:[...e.querySelectorAll('.ev2-nav a[href^="#"]')].map(a=>a.getAttribute('href')).filter(h=>!document.getElementById(h.slice(1))),overflow:[...e.querySelectorAll('.ev2-band,.ev2-table,.ev2-buying article')].filter(x=>x.scrollWidth>x.clientWidth+2).map(x=>x.className)}));
+    row.metrics=await root.evaluate(e=>({family:e.dataset.editorialReference,pageHeight:document.documentElement.scrollHeight,viewport:innerWidth,pageWidth:document.documentElement.scrollWidth,sections:[...e.querySelectorAll(':scope>section')].map(s=>{const r=s.getBoundingClientRect();return {id:s.id,heading:s.querySelector('h2')?.textContent,y:Math.round(r.top+scrollY),height:Math.round(r.height),visible:!!s.getClientRects().length}}),primaryHidden:[...e.querySelectorAll(':scope>section>h2')].filter(h=>h.closest('details:not([open])')).length,missingAnchors:[...e.querySelectorAll('.ev2-nav a[href^="#"]')].map(a=>a.getAttribute('href')).filter(h=>!document.getElementById(h.slice(1))),overflow:[...e.querySelectorAll('.ev2-band,.ev2-table,.ev2-buying article')].filter(x=>x.scrollWidth>x.clientWidth+2).map(x=>({tag:x.tagName,classes:x.className,section:x.closest('section')?.querySelector('h2')?.textContent,client:x.clientWidth,scroll:x.scrollWidth,text:x.innerText.slice(0,160)}))}));
+    const id=path.slice(1).replaceAll('/','--');
+    await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));await page.screenshot({path:out+'/'+id+'-'+width+'-top.png',animations:'disabled'});
+    await root.screenshot({path:out+'/'+id+'-'+width+'-editorial.png',animations:'disabled',timeout:120000,style:'.site-header,.sticky-cta{visibility:hidden!important}'});
     assert.equal(row.metrics.pageWidth,width,'Page overflow');assert.equal(row.metrics.primaryHidden,0);assert.deepEqual(row.metrics.missingAnchors,[]);assert.deepEqual(row.metrics.overflow,[]);assert.deepEqual(errors,[]);
     assert(await page.locator('meta[name=robots]').getAttribute('content').then(x=>x.includes('noindex')));
     const expected=market.m.providers.map(p=>p.slug);
     row.offers=await page.locator('.ev2-buying a[data-signup-provider]').evaluateAll(xs=>xs.map(x=>({provider:x.dataset.signupProvider,plan:x.dataset.signupPlan})));
     assert(row.offers.every(o=>expected.includes(o.provider)&&market.m.providers.find(p=>p.slug===o.provider).offers.some(p=>p.name===o.plan)),'Editorial offer drift');
-    const id=path.slice(1).replaceAll('/','--');
-    await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));await page.screenshot({path:out+'/'+id+'-'+width+'-top.png'});
     if(width!==320){
-      await root.screenshot({path:out+'/'+id+'-'+width+'-editorial.png',animations:'disabled',timeout:120000,style:'.site-header,.sticky-cta{visibility:hidden!important}'});
       await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));await page.screenshot({path:out+'/'+id+'-'+width+'-full.png',fullPage:true,animations:'disabled',timeout:120000});
     }
    }catch(e){row.failure=String(e);failures.push(row);}
