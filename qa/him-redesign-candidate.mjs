@@ -23,7 +23,7 @@ const reviewedCheckoutFix=new Map([
  ['qa/him-supplemental-geographic.test.mjs','eb3eb009c705cd8fff09331d888aef94b7153389'],
  ['scripts/compile-static-lookup.mjs','fedbefca17f8365d0f1aedd80134e0a88aec050f'],
  ['src/lib/supplemental-catalog.mjs','1e931bcaf60a496099501aabec717213e5014903'],
- ['src/lib/supplemental-local.mjs','152d30f25b81446cbbcc0373614143a8a0412a50'],
+ ['src/lib/supplemental-local.mjs','589bb1060d10312f66933817ce32a46479645b5f'],
  ['src/lib/supplemental-market.mjs','3c72b601e10e22668902937c2d7f9c7a5ed4390c'],
  ['src/lib/supplemental-copy.mjs','35ffaab450b1c41c35126401c4aef386f59e09b7'],
  ['src/pages/[...legacy].astro','b15dd10a462cb18535aa6babe06250a945d7b1ce'],
