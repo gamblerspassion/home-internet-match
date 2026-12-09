@@ -1,4 +1,6 @@
 ---
+import HimNationalProviderEditorial from '@components/HimNationalProviderEditorial.astro';
+import {resultDesignEnabled} from '@lib/him-result-design.mjs';
 import {providerBrandStyle} from '@lib/him-provider-brand.mjs';
 import CommerceGraphic from "@components/CommerceGraphic.astro";
 import PartnerOfferNotice from '@components/PartnerOfferNotice.astro';
@@ -21,6 +23,7 @@ import {priceScopeLabel} from '@lib/comparison-shopping.mjs';
 export function getStaticPaths(){return listTemplatePaths('provider').map(path=>({params:{slug:path.split('/').at(-1)},props:{slug:path.split('/').at(-1)}}));}
 const market=nationalProvider(Astro.props.slug);if(!market)throw Error('Missing provider');
 const provider=editorialView(market);
+const nationalEditorial=process.env.HIM_NATIONAL_DIRECTORY_PREVIEW==='true'&&resultDesignEnabled(Astro.url.pathname);
 const minPrice = getMinPrice(provider);
 const entry=lowestAdvertisedPlan(provider);
 const rates=provider.plans.map(o=>o.promoPrice).filter(isAdvertisedPrice);
@@ -490,6 +493,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
       </nav>
 
 
+      {nationalEditorial?<HimNationalProviderEditorial provider={provider} market={market} entry={entry} listedRange={listedRange} maxSpeed={maxSpeed} maxUpload={maxUpload} topCityLinks={topCityLinks} relatedComparisons={relatedComparisons}>{hasMap&&<CoverageMap preselect={providerTileSlug!} height="440px"/>}</HimNationalProviderEditorial>:<>
       <!-- Description -->
       <div class="reveal provider-editorial-lead" style="margin-bottom: var(--space-2xl);">
         <p style="font-size: var(--text-lg); color: var(--text-secondary); max-width: 800px;">{provider.description}</p>
@@ -708,6 +712,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
         </div>
       )}
 
+      </>}
       <!-- FAQ -->
       <div id="provider-faq" class="reveal" style="margin-bottom: var(--space-3xl);">
         <h2 style="margin-bottom: var(--space-xl);">{provider.name} FAQ</h2>
