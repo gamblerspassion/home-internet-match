@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import {mkdirSync,writeFileSync} from 'node:fs';
 const out='evidence/viasat';mkdirSync(out,{recursive:true});
 const origin='http://127.0.0.1:4173';
-const routes=['/','/providers/','/provider/viasat/','/internet-providers/cincinnati-oh/','/internet-providers/ohio/','/internet-providers/hawaii/','/zip-results/?zip=45238','/check-availability/?zip=45238'];
+const routes=['/','/providers/','/provider/viasat/','/provider/viasat/ohio/','/provider/viasat/texas/','/provider/viasat/hawaii/','/provider/viasat/cincinnati-oh/','/provider/viasat/houston-tx/','/provider/viasat/anchorage-ak/','/internet-providers/cincinnati-oh/','/internet-providers/ohio/','/internet-providers/hawaii/','/zip-results/?zip=45238','/check-availability/?zip=45238'];
 const browser=await chromium.launch();const rows=[];
 try{
- for(const path of routes)for(const width of [390,1440]){
+ for(const path of routes)for(const width of [320,390,1440]){
   const ctx=await browser.newContext({viewport:{width,height:900}});
   await ctx.route('**/*',r=>r.request().url().startsWith(origin+'/')&&['GET','HEAD'].includes(r.request().method())?r.continue():r.abort());
   const page=await ctx.newPage();let row={path,width};const errors=[];page.on('pageerror',e=>errors.push(e.message));
@@ -19,11 +19,19 @@ try{
    if(await card.count()&&await card.isVisible())await card.screenshot({path:out+'/'+id+'-'+width+'-card.png',animations:'disabled'});
    await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));await page.screenshot({path:out+'/'+id+'-'+width+'-top.png',animations:'disabled'});
    row.order=await page.evaluate(()=>{const actions=[...document.querySelectorAll('a[data-signup-provider],a[data-provider-handoff]')].filter(a=>a.getClientRects().length).map(a=>a.dataset.signupProvider||a.dataset.providerHandoff);return [...new Set(actions.filter(s=>['viasat','att-air','tmobile-5g','starlink'].includes(s)))];});
-   if(path!=='/provider/viasat/')assert.equal(row.order[0],'viasat','Viasat not first supplemental option '+JSON.stringify(row.order));
+   if(!path.startsWith('/provider/viasat/'))assert.equal(row.order[0],'viasat','Viasat not first supplemental option '+JSON.stringify(row.order));
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
    assert.deepEqual(errors,[]);
    assert((await page.locator('meta[name=robots]').getAttribute('content')).includes('noindex'));
-   if(path==='/provider/viasat/'){
+   if(path.startsWith('/provider/viasat/')){
+    const editorial=page.locator('[data-supplemental-editorial]').first();
+    if(path!=='/provider/viasat/'){
+      await editorial.waitFor();assert(await editorial.locator('.him-dark-panel').count()>0);
+      const anchors=await editorial.locator('nav a[href^="#"]').evaluateAll(xs=>xs.filter(a=>!document.getElementById(a.hash.slice(1))).map(a=>a.hash));assert.deepEqual(anchors,[]);
+      await editorial.screenshot({path:out+'/'+id+'-'+width+'-editorial.png',animations:'disabled',timeout:120000,style:'.site-header,.sticky-cta{visibility:hidden!important}'});
+    }
+    const exactActions=await page.locator('a[data-signup-provider="viasat"][data-signup-plan]').evaluateAll(xs=>[...new Set(xs.map(a=>a.dataset.signupPlan))]);
+    assert.deepEqual(exactActions.sort(),['Essentials','Unleashed','Unleashed Max'].sort());
     await trigger.click();const provider=page.locator('#su-provider');await provider.waitFor({state:'visible',timeout:15000});assert.equal(await provider.inputValue(),'viasat');
     const plans=await page.locator('#su-plan option').allTextContents();row.plans=plans;
     for(const name of ['Essentials','Unleashed','Unleashed Max'])assert(plans.some(p=>p.includes(name)),name);
