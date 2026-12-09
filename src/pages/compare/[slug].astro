@@ -75,17 +75,17 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
           <div class="flex justify-center gap-xs flex-wrap mt-sm">
             {providerA.types.map(t => <span class={`tag tag-${t}`}>{getTypeLabel(t)}</span>)}
           </div>
-          <div class="stats-bar" style="margin-top: var(--space-lg);">
-            <div class="stat-item">
-              <div class="stat-value" style={speedWinner === providerA ? 'color:var(--brand-green)' : ''}>{formatSpeed(aMaxSpeed)}</div>
-              <div class="stat-label">Top listed download tier</div>
+          <div class={resultDesignEnabled(Astro.url.pathname)?"him-duel-stats":"stats-bar"} style="margin-top: var(--space-lg);">
+            <div class={resultDesignEnabled(Astro.url.pathname)?"him-duel-fact":"stat-item"}>
+              <div class={resultDesignEnabled(Astro.url.pathname)?"him-duel-value":"stat-value"} style={speedWinner === providerA ? 'color:var(--brand-green)' : ''}>{formatSpeed(aMaxSpeed)}</div>
+              <div class={resultDesignEnabled(Astro.url.pathname)?"him-duel-label":"stat-label"}>Top listed download tier</div>
             </div>
-            <div class="stat-item">
-              <div class="stat-value" style={priceWinner === providerA ? 'color:var(--brand-green)' : ''}>{listedPrice(aMinPrice)}</div>
-              <div class="stat-label">{priceScopeLabel(entryA?.priceScope)}{entryA&&<> · {listedSpeed(entryA.speed)}</>}</div>
+            <div class={resultDesignEnabled(Astro.url.pathname)?"him-duel-fact":"stat-item"}>
+              <div class={resultDesignEnabled(Astro.url.pathname)?"him-duel-value":"stat-value"} style={priceWinner === providerA ? 'color:var(--brand-green)' : ''}>{listedPrice(aMinPrice)}</div>
+              <div class={resultDesignEnabled(Astro.url.pathname)?"him-duel-label":"stat-label"}>{priceScopeLabel(entryA?.priceScope)}{entryA&&<> · {listedSpeed(entryA.speed)}</>}</div>
             </div>
-            <div class="stat-item">
-              <div class="stat-value">{providerA.zipCount.toLocaleString()}</div><div class="stat-label">Reported ZIP areas</div>
+            <div class={resultDesignEnabled(Astro.url.pathname)?"him-duel-fact":"stat-item"}>
+              <div class={resultDesignEnabled(Astro.url.pathname)?"him-duel-value":"stat-value"}>{providerA.zipCount.toLocaleString()}</div><div class={resultDesignEnabled(Astro.url.pathname)?"him-duel-label":"stat-label"}>Reported ZIP areas</div>
             </div>
           </div>
           {providerA.isPartner && (
@@ -108,17 +108,17 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
           <div class="flex justify-center gap-xs flex-wrap mt-sm">
             {providerB.types.map(t => <span class={`tag tag-${t}`}>{getTypeLabel(t)}</span>)}
           </div>
-          <div class="stats-bar" style="margin-top: var(--space-lg);">
-            <div class="stat-item">
-              <div class="stat-value" style={speedWinner === providerB ? 'color:var(--brand-green)' : ''}>{formatSpeed(bMaxSpeed)}</div>
-              <div class="stat-label">Top listed download tier</div>
+          <div class={resultDesignEnabled(Astro.url.pathname)?"him-duel-stats":"stats-bar"} style="margin-top: var(--space-lg);">
+            <div class={resultDesignEnabled(Astro.url.pathname)?"him-duel-fact":"stat-item"}>
+              <div class={resultDesignEnabled(Astro.url.pathname)?"him-duel-value":"stat-value"} style={speedWinner === providerB ? 'color:var(--brand-green)' : ''}>{formatSpeed(bMaxSpeed)}</div>
+              <div class={resultDesignEnabled(Astro.url.pathname)?"him-duel-label":"stat-label"}>Top listed download tier</div>
             </div>
-            <div class="stat-item">
-              <div class="stat-value" style={priceWinner === providerB ? 'color:var(--brand-green)' : ''}>{listedPrice(bMinPrice)}</div>
-              <div class="stat-label">{priceScopeLabel(entryB?.priceScope)}{entryB&&<> · {listedSpeed(entryB.speed)}</>}</div>
+            <div class={resultDesignEnabled(Astro.url.pathname)?"him-duel-fact":"stat-item"}>
+              <div class={resultDesignEnabled(Astro.url.pathname)?"him-duel-value":"stat-value"} style={priceWinner === providerB ? 'color:var(--brand-green)' : ''}>{listedPrice(bMinPrice)}</div>
+              <div class={resultDesignEnabled(Astro.url.pathname)?"him-duel-label":"stat-label"}>{priceScopeLabel(entryB?.priceScope)}{entryB&&<> · {listedSpeed(entryB.speed)}</>}</div>
             </div>
-            <div class="stat-item">
-              <div class="stat-value">{providerB.zipCount.toLocaleString()}</div><div class="stat-label">Reported ZIP areas</div>
+            <div class={resultDesignEnabled(Astro.url.pathname)?"him-duel-fact":"stat-item"}>
+              <div class={resultDesignEnabled(Astro.url.pathname)?"him-duel-value":"stat-value"}>{providerB.zipCount.toLocaleString()}</div><div class={resultDesignEnabled(Astro.url.pathname)?"him-duel-label":"stat-label"}>Reported ZIP areas</div>
             </div>
           </div>
           {providerB.isPartner && (
