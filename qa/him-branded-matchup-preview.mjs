@@ -61,9 +61,8 @@ const inspect=async(path,width,kind,slug,shots)=>{
 try{
  console.log('COMPARISON_INVENTORY',JSON.stringify(pairs));
  for(const pair of pairs){await inspect(pair.path,390,'pair',null,/att|frontier|tmobile|verizon/.test(pair.path));}
- const selected=[...new Set(pairs.filter(p=>/att/.test(p.path)).map(p=>p.path).concat(pairs.slice(0,2).map(p=>p.path)))];
- for(const path of selected)for(const w of [320,1440])await inspect(path,w,'pair',null,true);
- for(const path of [...listHistoricalEditorialPaths().filter(p=>p.family==='historical-comparison').map(p=>p.path),'/compare/att-air-vs-starlink','/compare/starlink-vs-tmobile-5g','/compare/att-air-vs-tmobile-5g']){await inspect(path,390,'alternate',null,true);if(/att.*fiber/.test(path))for(const w of [320,1440])await inspect(path,w,'alternate',null,true);}
+ for(const pair of pairs)for(const w of [320,1440])await inspect(pair.path,w,'pair',null,true);
+ for(const path of [...listHistoricalEditorialPaths().filter(p=>p.family==='historical-comparison').map(p=>p.path),'/compare/att-air-vs-starlink','/compare/starlink-vs-tmobile-5g','/compare/att-air-vs-tmobile-5g']){await inspect(path,390,'alternate',null,true);for(const w of [320,1440])await inspect(path,w,'alternate',null,true);}
  for(const p of providers){await inspect('/provider/'+p.slug,390,'provider',p.slug,true);const local=paths.find(x=>getRouteRecord(x)?.provider===p.slug);if(local)await inspect(local,390,'provider',p.slug,true);}
  for(const width of [320,390,768,1440])await inspect('/compare',width,'directory',null,true);
 }finally{await browser.close();writeFileSync(out+'/report.json',JSON.stringify({pairs,providers:providers.map(p=>p.slug),report,failures},null,2));}
