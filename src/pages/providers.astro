@@ -12,7 +12,7 @@ const historicalReferences=listHistoricalEditorialPaths().filter(r=>r.family==='
 import references from '@data/commercial/provider-directory-references.json';
 import {formatDownloadMbps} from '@lib/offer-speed.mjs';
 const displayReferenceSpeeds=(speeds:number[])=>speeds.map(formatDownloadMbps).join(' / ');
-import {supplementalOffers} from '@lib/supplemental-catalog.mjs';
+import {supplementalOffers,sortSupplementalPartners} from '@lib/supplemental-catalog.mjs';
 const supplemental=supplementalOffers();
 import Breadcrumb from '@components/Breadcrumb.astro';
 import SearchBar from '@components/SearchBar.astro';
@@ -167,7 +167,7 @@ const faqs=[{question:'How do I find internet providers near me?',answer:'Enter 
         <p style="font-size: var(--text-sm); color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.08em;">Explore internet provider options</p>
       </div>
       <div class="logos-grid">
-        {[...allProviders,...supplemental.filter(p=>p.slug!=='starlink'),...supplemental.filter(p=>p.slug==='starlink')].map((p) => (
+        {[...allProviders,...sortSupplementalPartners(supplemental)].map((p) => (
           <a href={`/provider/${p.slug}`} class="logo-item" title={p.name}>
             {p.logo ? (
               <img src={p.logo} alt={p.name} loading="lazy" />
