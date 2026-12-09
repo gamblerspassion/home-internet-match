@@ -1,6 +1,9 @@
 name: HIM built preview mobile performance
 on:
   workflow_dispatch:
+  push:
+    branches: [him-result-design-2026-12-09]
+    paths: [.github/workflows/him-result-performance.yml, qa/him-result-performance.mjs]
 permissions:
   contents: read
 jobs:
