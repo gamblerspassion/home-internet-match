@@ -54,6 +54,16 @@ for(const [name,path] of routes)for(const width of [320,390,768,1024,1440,1920])
   await evidence.locator('summary').click();await evidence.locator('summary').waitFor();assert.equal(await evidence.evaluate(e=>e.open),true);assert.equal(await evidence.locator('tr').count(),tableCount);
   await evidence.locator('summary').click();await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
  }
+ if(['home','city','state','neighborhood','zip','zip-results','availability','neighborhood-reference','zip-reference'].includes(name)){
+  const stage=page.locator(name==='home'?'#compare-providers .him-home-provider-grid':name==='zip-results'||name==='availability'?'.him-match-stage .him-match-list':'#static-providers.him-static-matches>.flex').first();
+  if(await stage.count()&&await stage.isVisible()){
+   const card=stage.locator('.provider-card.i4a-offer-row,.ps-row.ps-plan-first-row').first();
+   const metric=card.locator('.pc-col-metrics,.ps-metrics');const gauge=card.locator('.him-speed-gauge');
+   assert(await gauge.isVisible(),name+' speed gauge');assert.equal(await gauge.evaluate(e=>getComputedStyle(e).color),'rgb(8, 125, 53)');assert.equal(await metric.evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(243, 246, 249)');
+   const order=card.locator('.pc-direct-request,.ps-direct-order').first();const details=card.locator('.pc-view-plans-btn,.ps-view-plans').first();assert(await order.isVisible()&&await details.isVisible());assert(await order.evaluate(e=>getComputedStyle(e).backgroundColor)==='rgb(7, 95, 206)');
+   if([390,1440].includes(width))await stage.screenshot({path:out+'/'+name+'-'+width+'-match-cards.png',animations:'disabled',timeout:120000,style:'.site-header,.sticky-cta{visibility:hidden!important}'});
+  }
+ }
  const composition=await page.evaluate(()=>{const sel=['.local-shop-hero','.him-static-matches','.him-external-options','#best-for','.broadband-snapshot','.him-editorial-research','.him-area-alternatives','.him-coverage-band','#compare','#plans','#about','.him-household-choice','#faq','.him-final-match-cta','.site-footer'];return {height:document.documentElement.scrollHeight,sections:sel.flatMap(selector=>[...document.querySelectorAll(selector)].filter(e=>e.getClientRects().length).map(e=>{const r=e.getBoundingClientRect();return {selector,y:Math.round(r.top+scrollY),height:Math.round(r.height),width:Math.round(r.width),heading:e.querySelector('h2,h3')?.textContent?.trim()||null}}))}});
  await page.screenshot({path:out+'/'+name+'-'+width+'.png',fullPage:true,animations:'disabled',timeout:120000});
  report.push({name,path,width,errors,expanded,closed,...metrics,composition});await page.close();
