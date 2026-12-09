@@ -10,6 +10,8 @@ featured: false
 
 Two internet plans can advertise the same monthly rate and produce very different first-year bills. The way to compare them is to add every charge over the same 12-month period instead of judging the initial monthly number.
 
+[Compare local internet offers](/check-availability/) first, then use the worksheet below to choose the plan with the better total cost.
+
 ## Build a cost worksheet
 
 For each quote, write down the introductory monthly rate, the number of introductory months, the regular rate, any mandatory equipment charge, installation and activation fees, and confirmed credits. Use the actual broadband label and provider quote.
