@@ -3,7 +3,7 @@
 body#i4a-marketplace .him-premium-editorial {
  --hp-ink:#101b2b;--hp-muted:#465363;--hp-surface:#fff;--hp-rule:#d3d9de;
  --hp-night:#0c1625;--hp-panel:#192a3c;--hp-mist:#c4d1df;--hp-electric:#75edda;
- --hp-accent:var(--him-provider-accent,#28a89c);
+ --hp-accent:#1556cb;--hp-action:#1556cb;--hp-price:#10213b;
  display:grid;gap:14px;color:var(--hp-ink);min-width:0;
 }
 body#i4a-marketplace .him-premium-editorial :is(.ev2-band,.se-band,.np-band,.hd-region,.hd-summary,.directory-compact-band){
@@ -43,7 +43,7 @@ body#i4a-marketplace .him-premium-editorial :is(.ev2-metrics,.se-metrics,.np-met
 }
 body#i4a-marketplace .him-premium-editorial :is(.ev2-metrics,.se-metrics,.np-metrics,.hd-summary dl) dd{
  font-size:clamp(27px,4vw,44px);font-weight:900;line-height:1.04;letter-spacing:-.045em;
- color:var(--him-provider-dark,#122c3a);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
+ color:var(--hp-price);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
 }
 body#i4a-marketplace .him-premium-editorial :is(.ev2-metrics,.se-metrics,.np-metrics,.hd-summary dl) dt{font-size:12px;line-height:1.35;font-weight:600;color:#465363}
 body#i4a-marketplace .him-premium-editorial .him-dark-panel :is(.ev2-metrics,.se-metrics,.np-metrics,.hd-summary dl)>div{
@@ -55,16 +55,16 @@ body#i4a-marketplace .him-premium-editorial .him-dark-panel :is(.ev2-metrics,.se
 body#i4a-marketplace .him-premium-editorial :is(.ev2-buying article,.ev2-postal-options article,.se-zip-list article,.np-pros-cons article){
  border:1px solid #cdd4da;border-radius:9px;background:#fff;padding:12px;min-width:0;
 }
-body#i4a-marketplace .him-premium-editorial .ev2-buying article{border-top:3px solid var(--him-provider-accent,#166f6b)}
+body#i4a-marketplace .him-premium-editorial .ev2-buying article{border-top:3px solid var(--hp-accent)}
 body#i4a-marketplace .him-premium-editorial .ev2-buying article>strong{
- color:var(--him-provider-dark,#123544);font-size:clamp(26px,3.5vw,38px);font-weight:900;line-height:1.04;letter-spacing:-.045em;
+ color:var(--hp-price);font-size:clamp(26px,3.5vw,38px);font-weight:900;line-height:1.04;letter-spacing:-.045em;
 }
 body#i4a-marketplace .him-premium-editorial .ev2-buying article>small{
  color:#42515e;font-size:11px;font-weight:800;letter-spacing:.02em;line-height:1.25;
 }
 body#i4a-marketplace .him-premium-editorial .ev2-buying article>b{font-size:16px;color:#142032;line-height:1.25}
 body#i4a-marketplace .him-premium-editorial .ev2-buying article>p{color:#4c5966;font-size:12px;line-height:1.4}
-body#i4a-marketplace .him-premium-editorial :is(.ev2-button,.np-action){background:var(--him-provider-dark,#133e46);color:white!important;font-weight:800;border-radius:7px;min-height:44px}
+body#i4a-marketplace .him-premium-editorial :is(.ev2-button,.np-action){background:var(--hp-action);color:white!important;font-weight:800;border-radius:7px;min-height:44px}
 body#i4a-marketplace .him-premium-editorial .him-dark-panel :is(.ev2-postal-options article,.se-zip-list article){background:#1b2a3a;border-color:#3f5365}
 body#i4a-marketplace .him-premium-editorial .him-dark-panel .ev2-postal-options article>div strong{color:#edfffc!important;font-size:23px;font-weight:850}
 body#i4a-marketplace .him-premium-editorial .him-dark-panel .ev2-postal-options article>div small{color:#cdd9e5!important}
@@ -192,7 +192,31 @@ body#i4a-marketplace .him-premium-editorial .hp-provider-contrast .hp-dual-facts
 /* Technology colors are stable across every research chart; labels remain explicit. */
 body#i4a-marketplace .him-premium-editorial .him-dark-panel [data-tech="fiber"]>i>b{background:#6ce3cd}
 body#i4a-marketplace .him-premium-editorial .him-dark-panel [data-tech="cable"]>i>b{background:#a6baff}
-body#i4a-marketplace .him-premium-editorial .him-dark-panel :is([data-tech="home-wireless"],[data-tech="fixed-wireless"])>i>b{background:#f4bd76}
-body#i4a-marketplace .him-premium-editorial .him-dark-panel [data-tech="satellite"]>i>b{background:#c9b2f4}
+body#i4a-marketplace .him-premium-editorial .him-dark-panel :is([data-tech="home-wireless"],[data-tech="fixed-wireless"])>i>b{background:#8fbef8}
+body#i4a-marketplace .him-premium-editorial .him-dark-panel [data-tech="satellite"]>i>b{background:#a6baff}
 body#i4a-marketplace .him-premium-editorial .him-dark-panel [data-tech="dsl"]>i>b{background:#b6c2d0}
 body#i4a-marketplace .him-premium-editorial .hp-feature-number>span{max-width:29ch}
+
+/* Shared editorial accents follow the approved HIM logo and shopping palette.
+   Provider-specific colors stay in dedicated branded heroes and matchups,
+   not in mixed-provider editorial prices, controls or research charts. */
+body#i4a-marketplace .him-premium-editorial .np-pros-cons article:last-child{
+ background:#f4f6f9;border-color:#cdd4da;
+}
+body#i4a-marketplace .him-premium-editorial .ev2-buying article>.hp-monthly-value{
+ justify-content:flex-end;flex-wrap:nowrap;align-items:baseline;gap:2px;
+ font-size:clamp(23px,3vw,33px);overflow-wrap:normal;white-space:nowrap;
+}
+body#i4a-marketplace .him-premium-editorial .ev2-buying article>.hp-monthly-value .hp-price-number{
+ font-size:inherit;white-space:nowrap;letter-spacing:-.045em;
+}
+body#i4a-marketplace .him-premium-editorial .ev2-buying article>.hp-monthly-value .hp-price-unit{
+ font-size:11px;white-space:nowrap;
+}
+@media(max-width:600px){
+ body#i4a-marketplace .him-premium-editorial .ev2-buying article>.hp-monthly-value{font-size:clamp(17px,4.8vw,23px)}
+}
+@media(max-width:360px){
+ body#i4a-marketplace .him-premium-editorial .ev2-buying article>.hp-monthly-value{font-size:17px}
+ body#i4a-marketplace .him-premium-editorial .ev2-buying article>.hp-monthly-value .hp-price-unit{font-size:10px}
+}
