@@ -1,0 +1,32 @@
+name: HIM neighborhood editorial evidence audit
+on:
+  push:
+    branches: [him-result-design-2026-12-09]
+    paths: [.github/workflows/him-neighborhood-editorial-audit.yml, qa/him-neighborhood-editorial-audit.mjs]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      HIM_RELEASE_AUTHORIZED: 'false'
+      I4A_RELEASE_AUTHORIZED: 'false'
+      HIM_ORDER_SUBMISSION_ENABLED: 'false'
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - run: npm run prebuild
+      - run: node qa/him-neighborhood-editorial-audit.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: neighborhood-scope-evidence
+          path: evidence/neighborhood-editorial/
+          retention-days: 30
