@@ -90,6 +90,25 @@ try{
     row.selectedProvider=await page.locator('#su-provider').inputValue();
     assert.equal(row.selectedProvider,'spectrum','Provider-specific sticky CTA must retain provider context after qualification');
     assert.equal(await page.locator('#su-submit-btn').isDisabled(),true);
+    const unsupported=sample(ps=>ps.some(p=>direct(p))&&!ps.some(p=>p.slug==='spectrum'));
+    assert(unsupported,'No market without Spectrum found');
+    await zipField.fill(unsupported);
+    await page.locator('#su-order-zip-go').click();
+    await page.waitForFunction(z=>document.querySelector('#su-zip')?.value===z&&document.querySelector('#su-order-zip-status')?.textContent?.includes('not listed'),unsupported);
+    assert.equal(await page.locator('#su-provider').inputValue(),'','Unavailable provider must not remain selected');
+    assert.equal(await page.locator('#su-provider option[value="spectrum"]').count(),0);
+    await zipField.fill(zip);
+    await page.locator('#su-order-zip-go').click();
+    await page.waitForFunction(()=>document.querySelector('#su-provider')?.value==='spectrum');
+    row.requalified=true;
+    await page.locator('#su-close').click();
+    await page.goto(origin+'/internet-providers/ohio/',{waitUntil:'domcontentloaded'});
+    await page.locator('.sticky-cta a[data-direct-order]').first().evaluate(a=>a.click());
+    await page.locator('#signup-modal.open').waitFor();
+    await zipField.fill(zip);await page.locator('#su-order-zip-go').click();
+    await page.waitForFunction(z=>document.querySelector('#su-zip')?.value===z,zip);
+    assert.equal(await page.locator('#su-provider').inputValue(),'','Generic checkout must not retain provider preference');
+    row.genericReset=true;
     await page.locator('#su-close').click();
    });
   }
