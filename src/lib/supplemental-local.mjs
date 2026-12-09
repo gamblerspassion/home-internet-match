@@ -62,7 +62,7 @@ export function supplementalGeography(path){
 export function supplementalLocalContext(path){
  const p=normalize(path),family=getSupplementalExpansionFamily(p);if(!family)return null;const seg=p.split('/').slice(1), slug=seg[0]==='provider'||seg[0]==='deals'?seg[1]:null;
  const provider=slug?supplementalProvider(slug):null;
- if(family==='historical-provider'||family==='deals-provider')return {path:p,family,provider,options:[provider],title:provider.name+(family==='deals-provider'?' deals and plan terms':' internet plans and availability'),stateLinks:supplementalNationalSummary(slug)};
+ if(family==='historical-provider'||family==='deals-provider')return {path:p,family,provider,options:[provider],title:provider.slug==='viasat'?'Viasat Internet Plans & Pricing — From $39.99/mo':provider.name+(family==='deals-provider'?' deals and plan terms':' internet plans and availability'),stateLinks:supplementalNationalSummary(slug)};
  if(family==='comparison'){const options=seg[1].split('-vs-').map(supplementalProvider);if(options.some(x=>!x))throw Error('Invalid supplemental comparison '+p);return {path:p,family,options,title:options.map(x=>x.name).join(' vs ')+' — plans, cost and availability'};}
  const geography=supplementalGeography(p);if(!geography)throw Error('Missing supplemental geography '+p);
  const {name,st,zips,population,mask,isState,statePath,generalPath}=geography;
@@ -73,7 +73,7 @@ export function supplementalLocalContext(path){
  const i=provider?SUPPLEMENTAL_SLUGS.indexOf(provider.slug):-1;
  const displayedZips=isState?[]:[...zips].sort((a,b)=>Number(Boolean(provider?.slug==='viasat'?viasatZipEvidence(b):rows[b]?.[i+1]?.[0]))-Number(Boolean(provider?.slug==='viasat'?viasatZipEvidence(a):rows[a]?.[i+1]?.[0]))||a.localeCompare(b)).map(z=>({zip:z,evidence:supplementalZipEvidence(z),partners:getZipEvidence(z)}));
  const children=isState?expansionCityLinks(st,provider?.slug??null):expansionLinksForMarket(generalPath);
- return {path:p,family,name,st,stateName,statePath,location,population,scope,options,provider,wired,displayedZips,competitors:topWire(zips),children,generalPath,title:provider?`${provider.name} in ${location} — plans and availability`:`Internet providers in ${location} — compare home internet`,providerLinks:expansionLinksForMarket(generalPath),providerStateLink:provider?'/provider/'+provider.slug+'/'+states[st][1]:null};
+ return {path:p,family,name,st,stateName,statePath,location,population,scope,options,provider,wired,displayedZips,competitors:topWire(zips),children,generalPath,title:provider?provider.slug==='viasat'?`Viasat Internet in ${location} — Plans from $39.99/mo`:`${provider.name} in ${location} — plans and availability`:`Internet providers in ${location} — compare home internet`,providerLinks:expansionLinksForMarket(generalPath),providerStateLink:provider?'/provider/'+provider.slug+'/'+states[st][1]:null};
 }
 export function validateSupplementalExpansion(){
  const result={paths:listSupplementalExpansionPaths().length,providerCities:0,cities:0,states:0,providerStates:0};
