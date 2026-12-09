@@ -4,8 +4,12 @@ import {supplementalOffers,supplementalProvider,sortSupplementalPartners} from '
 import {getSupplementalMarket,getSupplementalMask} from '../src/lib/supplemental-market.mjs';
 import {viasatZipEvidence,viasatEvidenceInventory} from '../src/lib/viasat-zip-evidence.mjs';
 import {listZipCodes,getZipMarket} from '../src/lib/commercial-market.mjs';
-import {getSeoDisposition,listRenderablePaths} from '../src/lib/seo-publication.mjs';
-import {supplementalLocalContext} from '../src/lib/supplemental-local.mjs';
+import {getSeoDisposition,listRenderablePaths,listIndexablePaths,listProposedRedirects} from '../src/lib/seo-publication.mjs';
+import {supplementalLocalContext,listViasatExpansionPaths,getSupplementalExpansionFamily,supplementalGeography,validateSupplementalExpansion} from '../src/lib/supplemental-local.mjs';
+import {providerLocalReports} from '../src/lib/fin-editorial.mjs';
+import {providerCitySales} from '../src/lib/provider-city-sales.mjs';
+import {routeScope} from '../src/lib/geographic-scope.mjs';
+import {supplementalEditorialEnabled} from '../src/lib/him-supplemental-editorial-reference.mjs';
 import {toSignupCatalog} from '../src/lib/market-view.mjs';
 import {providerHandoffUrl} from '../src/lib/provider-handoff.mjs';
 import {checkMarketSelection} from '../src/lib/client/checkout-selection.mjs';
@@ -36,6 +40,33 @@ for(const zip of known){
 }
 assert(counts.eligibleZipReports>0);assert.equal(counts.eligibleZipReports+counts.negativeZips,known.length);
 assert.equal(supplementalLocalContext('/provider/viasat').provider.slug,'viasat');assert(listRenderablePaths().includes('/provider/viasat'));
+const routes=listViasatExpansionPaths(),routeCounts={national:0,state:0,city:0,reportPairs:0};
+assert.equal(new Set(routes).size,routes.length);
+const available=new Set(listRenderablePaths()),redirects=new Set(listProposedRedirects().map(r=>r.from));
+const preview={HIM_RESULT_DESIGN_PREVIEW:'true',HIM_EDITORIAL_REFERENCE_PREVIEW:'true',HIM_EDITORIAL_NATIONWIDE_PREVIEW:'true'};
+for(const path of routes){
+ assert(available.has(path)&&getSeoDisposition(path)?.decision==='INDEX'&&!redirects.has(path),path);
+ const f=getSupplementalExpansionFamily(path);
+ if(f==='historical-provider'){routeCounts.national++;continue;}
+ const g=supplementalGeography(path),scope=routeScope(path);
+ assert(g&&scope&&g.slug==='viasat'&&scope.provider==='viasat',path);
+ assert.deepEqual(scope.zips,[...new Set(g.zips)].sort());
+ assert.equal(getSeoDisposition(g.generalPath)?.decision,'INDEX',path);
+ const matches=g.zips.filter(z=>reported.has(z));assert(matches.length>0,path);
+ const direct=providerLocalReports(g.zips,'viasat');assert.equal(direct.length,matches.length,path);
+ for(const d of direct){const e=reported.get(d.zip);assert.equal(d.locations,e.locations);assert.equal(d.denominator,e.denominator);assert.equal(d.technology,'satellite');}
+ assert(supplementalEditorialEnabled(path,preview),path);
+ assert(!supplementalEditorialEnabled(path,{...preview,HIM_ORDER_SUBMISSION_ENABLED:'true'}),path);
+ routeCounts.reportPairs+=direct.length;
+ if(f==='provider-state')routeCounts.state++;
+ else{assert.equal(f,'provider-city');routeCounts.city++;assert(g.population>0);}
+}
+assert.equal(routeCounts.national,1);assert.equal(routeCounts.state,51);assert(routeCounts.city>0);
+assert.equal(listIndexablePaths().length,48731+routes.length);
+assert.equal(listRenderablePaths().length,56812+routes.length-1);
+assert.equal(providerCitySales(v).plans.length,3);
+validateSupplementalExpansion();
+console.log('VIASAT_GEOGRAPHIC',JSON.stringify({...routeCounts,renderable:listRenderablePaths().length,indexable:listIndexablePaths().length}));
 const e=viasatZipEvidence('45238');assert(e);assert.equal(additionalProviderRows({network:[['Viasat Inc','viasat','0004963088','satellite',100,e.locations,e.denominator,'2025-12-31']]},[],['viasat']).length,0);
 const input={form_type:'signup',order_ref:'IA-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA',first_name:'Example',last_name:'Customer',email:'example@example.com',phone:'2025550123',address:'123 Example Street',city:'Cincinnati',state:'OH',zip:'45238',provider:'Viasat',provider_slug:'viasat',plan:'Unleashed',listed_price:'69.99',dob:'1980-01-01',adult_confirmed:'true',consent_version:'test',identity_verification_required:'false',identity_verification_status:'not_required'};
 const lead=prepareLead(input,'https://homeinternetmatch.com/provider/viasat');assert(lead);assert(!lead.ssn);let captured;const response=await sendToHimSheet(mapHimLead(lead),{fetcher:async (url,opts)=>{captured=JSON.parse(opts.body);return {ok:true,text:async()=>JSON.stringify({status:'ok',version:'him-receiver-v1',order_ref:lead.order_ref,sheet_saved:true,sheet_row:2,customer_email_status:'disabled',source:'HomeInternetMatch'})}}});
