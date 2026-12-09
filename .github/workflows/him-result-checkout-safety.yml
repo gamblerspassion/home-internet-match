@@ -1,0 +1,58 @@
+name: HIM result checkout safety
+on:
+  push:
+    branches: [him-result-design-2026-12-09]
+    paths: [qa/him-result-checkout-safety.mjs, .github/workflows/him-result-checkout-safety.yml]
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      CI: 'true'
+      I4A_RELEASE_AUTHORIZED: 'false'
+      HIM_RELEASE_AUTHORIZED: 'false'
+      HIM_RESULT_DESIGN_PREVIEW: 'true'
+      HIM_ORDER_SUBMISSION_ENABLED: 'false'
+      HIM_PRIVATE_PUBLICATION_REHEARSAL: 'false'
+      ASTRO_TELEMETRY_DISABLED: '1'
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - run: node --test qa/him-result-design-scope.test.mjs
+      - run: npm run prebuild
+      - run: npm install --no-save --package-lock=false --no-audit --no-fund playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Verify candidate checkout selections without network mutations
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('astro.config.mjs');s=p.read_text();p.write_text(s.replace('defineConfig({','defineConfig({\n  devToolbar: { enabled: false },',1))
+          PY
+          ./node_modules/.bin/astro dev --host 127.0.0.1 --port 4173 > evidence/server.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 90); do
+            if curl --fail --silent --max-time 10 http://127.0.0.1:4173/ -o /dev/null; then break; fi
+            if ! kill -0 "$pid" 2>/dev/null; then cat evidence/server.log; exit 1; fi
+            sleep 2
+          done
+          node qa/him-result-checkout-safety.mjs
+      - name: Re-run exact geographic shopping and original checkout contract
+        if: always()
+        run: node --test qa/him-exact-geographic-order.test.mjs qa/him-original-checkout-contract.test.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: him-result-checkout-safety-evidence
+          path: evidence/
+          retention-days: 14
