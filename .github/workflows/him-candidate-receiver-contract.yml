@@ -1,0 +1,29 @@
+name: HIM candidate receiver and publication contract
+on:
+  push:
+    branches: [him-result-design-2026-12-09]
+    paths: [.github/workflows/him-candidate-receiver-contract.yml]
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CI: 'true'
+      HIM_RELEASE_AUTHORIZED: 'false'
+      I4A_RELEASE_AUTHORIZED: 'false'
+      HIM_ORDER_SUBMISSION_ENABLED: 'false'
+      HIM_PRIVATE_PUBLICATION_REHEARSAL: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - name: Original checkout and isolated receiver contract
+        run: node --test qa/him-original-checkout-contract.test.mjs qa/him-receiver-rehearsal.test.mjs qa/him-publication-mode.test.mjs qa/him-publication-draft.test.mjs
+      - name: Netlify receipt transport contract
+        run: node --test netlify/tests/receipt-core.test.mjs
