@@ -1,0 +1,62 @@
+name: HIM Viasat partner integration
+on:
+  push:
+    branches: [him-result-design-2026-12-09]
+    paths: [.github/workflows/him-viasat-integration.yml, qa/him-viasat-integration.mjs, qa/him-viasat-browser.mjs]
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      CI: 'true'
+      HIM_RELEASE_AUTHORIZED: 'false'
+      I4A_RELEASE_AUTHORIZED: 'false'
+      HIM_ORDER_SUBMISSION_ENABLED: 'false'
+      HIM_RESULT_DESIGN_PREVIEW: 'true'
+      HIM_EDITORIAL_REFERENCE_PREVIEW: 'true'
+      HIM_EDITORIAL_NATIONWIDE_PREVIEW: 'true'
+      HIM_NATIONAL_DIRECTORY_PREVIEW: 'true'
+      HIM_PRIVATE_PUBLICATION_REHEARSAL: 'false'
+      ASTRO_TELEMETRY_DISABLED: '1'
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - run: npm run prebuild
+      - name: Verify all postal lookups, exact plan actions and mock receiver
+        run: |
+          node qa/him-viasat-integration.mjs
+          npm run validate:commercial
+          node --test qa/him-supplemental-geographic.test.mjs
+          node qa/him-redesign-candidate.mjs
+      - run: npm install --no-save --package-lock=false --no-audit --no-fund playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Inspect Viasat in real desktop and mobile shopping pages
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          ./node_modules/.bin/astro dev --host 127.0.0.1 --port 4173 > evidence/viasat-server.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 90); do
+            if curl --fail --silent --max-time 10 http://127.0.0.1:4173/ -o /dev/null; then break; fi
+            if ! kill -0 "$pid" 2>/dev/null; then cat evidence/viasat-server.log; exit 1; fi
+            sleep 2
+          done
+          node qa/him-viasat-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: him-viasat-integration-evidence
+          path: |
+            evidence/viasat/
+            evidence/viasat-server.log
+            evidence/source-baseline.json
+          retention-days: 30
