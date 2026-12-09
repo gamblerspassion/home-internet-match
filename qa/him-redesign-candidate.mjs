@@ -9,8 +9,14 @@ mkdirSync('evidence',{recursive:true});
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const pinned=JSON.parse(readFileSync('qa/him-redesign-baseline.json','utf8'));
 const allowed=new Set(['src/lib/additional-provider-model.mjs','src/components/AdditionalProviderCards.astro','src/lib/client/additional-provider-cards.mjs',"src/components/GeographicMarketComparison.astro","src/components/GeographicIntelligence.astro","src/components/GeographicMarketGuide.astro","src/components/FinLocalContext.astro","src/components/AreaBroadbandReport.astro","src/components/FinGeographicMatchup.astro","src/components/LocalShoppingHero.astro","src/components/ProviderCityIntelligence.astro","src/components/ProviderSearch.astro","src/layouts/Base.astro","src/lib/client/static-market.mjs","src/pages/compare/[slug].astro","src/pages/internet-providers/[city].astro","src/pages/internet-providers/[stateAbbr]/[neighborhood].astro","src/pages/internet-providers/[state].astro","src/pages/internet-providers/zip/[zip].astro","src/pages/providers.astro","src/pages/zip-results.astro"]);
+// Exact, reviewed conversion fix exceptions; all other protected files retain baseline bytes.
+const reviewedCheckoutFix=new Map([
+ ['src/components/StickyCallBar.astro','40d6394a866e4ba3490f0a84f4dd3d22292b8ce6'],
+ ['src/components/SignUpForm.astro','66b45bdcab5649f137ca665784a795db1b5d032d']
+]);
+for(const [path,sha] of reviewedCheckoutFix){const b=readFileSync(path);if(createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex')!==sha)throw Error('Reviewed checkout fix mismatch '+path);}
 let protectedFiles=0;
-for(const f of pinned.files){if(allowed.has(f.path))continue;protectedFiles++;const b=readFileSync(f.path);const actual=createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');if(actual!==f.sha)throw Error('Baseline source mismatch '+f.path);}
+for(const f of pinned.files){if(allowed.has(f.path)||reviewedCheckoutFix.has(f.path))continue;protectedFiles++;const b=readFileSync(f.path);const actual=createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');if(actual!==f.sha)throw Error('Baseline source mismatch '+f.path);}
 const routes=[...new Set(listRenderablePaths())].sort().map(path=>({path,canonical:canonicalFor(path),...getSeoDisposition(path)}));
 const counts={};for(const r of routes)counts[r.family+':'+r.decision]=(counts[r.family+':'+r.decision]||0)+1;
 const zipRows=listZipCodes().sort().map(zip=>({zip,wired:getZipMarket(zip),supplemental:getSupplementalMarket([zip])}));
