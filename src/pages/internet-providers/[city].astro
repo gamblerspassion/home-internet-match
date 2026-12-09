@@ -118,6 +118,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
   <AdditionalProviderCards zips={market.zipCodes} location={cityData.name+", "+stateName} active={[...market.providers,...supplemental].map(p=>p.slug)}/>
   </GeographicZipOffers>
   <LocalBroadbandSnapshot path={path} providers={market.providers}/>
+  {resultDesignEnabled(Astro.url.pathname)&&<GeographicIntelligence path={path} excludeKinds={localResearch.map(f=>f.kind).filter(Boolean)} excludeTopics={localResearch.map(f=>f.topic).filter(Boolean)}/>}
   <nav class="local-guide-nav" aria-label="On this page"><a href="#best-for">Buying guide</a><a href="#compare">Compare</a><a href="#plans">Plans</a><a href="#about">About</a><a href="#faq">FAQ</a></nav>
 
   <!-- STATS BAR -->
@@ -167,7 +168,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
         {localResearch.map(f=><p><strong>ZIP {f.zip}:</strong> {f.detail}</p>)}
         <p class="text-sm text-secondary">Source: <a href="https://broadbandmap.fcc.gov/">FCC Broadband Data Collection</a>, December 31, 2025. These ZIP-area reports are historical network observations, not current address availability, current shopping prices or a complete list of providers. Confirm the exact technology and tier at your address.</p>
       </div>}
-      <GeographicIntelligence path={path} excludeKinds={localResearch.map(f=>f.kind).filter(Boolean)} excludeTopics={localResearch.map(f=>f.topic).filter(Boolean)}/>
+      {!resultDesignEnabled(Astro.url.pathname)&&<GeographicIntelligence path={path} excludeKinds={localResearch.map(f=>f.kind).filter(Boolean)} excludeTopics={localResearch.map(f=>f.topic).filter(Boolean)}/>}
       <h3 style="margin-top:var(--space-lg);">How to Choose the Best Internet Provider in {cityData.name}, {stateName}</h3>
       <p><strong>Speed requirements:</strong> A household with a few devices, email, browsing and HD streaming may find 100–300 Mbps suitable. Households running several 4K streams, large downloads and video calls at once may benefit from a faster tier. {fastest&&<>The highest advertised tier in our displayed catalog is {formatSpeed(maxSpd)} from {fastest.name}; check which tier your address qualifies for.</>}</p>
       <p><strong>Budget:</strong> {cheapest?cheapest.name+' has a listed promotional rate of '+priceLabel(minPrc)+' where eligible.':'Request a quote to compare costs.'} Compare equipment, installation, taxes and the post-promotion rate. A plan with a lower starting price may cost more over time.</p>

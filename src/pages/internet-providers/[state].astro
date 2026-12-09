@@ -14,6 +14,7 @@ import AdditionalProviderCards from '@components/AdditionalProviderCards.astro';
 import StickyCallBar from '@components/StickyCallBar.astro';
 import SearchBar from '@components/SearchBar.astro';
 import GeographicMarketComparison from '@components/GeographicMarketComparison.astro';
+import GeographicIntelligence from '@components/GeographicIntelligence.astro';
 import GeographicMarketGuide from '@components/GeographicMarketGuide.astro';
 import StateNeighborhoodDirectory from '@components/StateNeighborhoodDirectory.astro';
 import {listTemplatePaths} from '@lib/template-market.mjs';
@@ -55,12 +56,13 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
   </>}
   <AdditionalProviderCards zips={market.zipCodes} location={stateName} active={[...market.providers,...supplemental].map(p=>p.slug)}/>
   <LocalBroadbandSnapshot path={path} providers={market.providers}/>
+  {resultDesignEnabled(Astro.url.pathname)&&<GeographicIntelligence path={path}/>}
   <nav class="local-guide-nav" aria-label="On this page"><a href="#static-providers">Providers</a><a href="#compare">Compare</a><a href="#plans">Plans</a><a href="#about">About</a><a href="#faq">FAQ</a></nav>
   <div class="card reveal" style="margin-bottom:var(--space-2xl);padding:var(--space-xl)"><div class="stats-bar"><div class="stat-item"><div class="stat-value">{market.providers.length}</div><div class="stat-label">Wired partner options</div></div><div class="stat-item"><div class="stat-value">{speed(summary.highest)}</div><div class="stat-label">Highest listed tier</div></div><div class="stat-item"><div class="stat-value">{price(summary.lowest)}</div><div class="stat-label">Lowest listed rate</div></div><div class="stat-item"><div class="stat-value">{context.fiber.length}</div><div class="stat-label">Fiber options</div></div></div></div>
   <GeographicMarketComparison context={context}/>
 
   <AreaBroadbandReport path={path} statePath={statePath} stateName={stateName}/>
-  <GeographicMarketGuide context={context}/>
+  <GeographicMarketGuide context={context} showResearch={!resultDesignEnabled(Astro.url.pathname)}/>
   <StateNeighborhoodDirectory path={path} location={stateName}/>
   <!-- Broadband Glossary -->
   <div class="reveal" style="margin-bottom:var(--space-2xl);">

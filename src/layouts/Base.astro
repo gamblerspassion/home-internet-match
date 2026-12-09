@@ -137,6 +137,20 @@ const schemas = schema
     <slot />
   </main>
   <Footer />
+  <script is:inline>
+  if(document.body.dataset.himResultDesign==='candidate'){
+    function revealResearchAnchor(hash){
+      if(!hash||hash==='#')return;
+      let id;try{id=decodeURIComponent(hash.slice(1));}catch{return;}
+      const target=document.getElementById(id);if(!target)return;
+      let changed=false;for(let parent=target.parentElement;parent;parent=parent.parentElement){if(parent.matches('details[data-him-research-disclosure]')&&!parent.open){parent.open=true;changed=true;}}
+      if(changed)requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+    }
+    addEventListener('hashchange',()=>revealResearchAnchor(location.hash));
+    document.addEventListener('click',e=>{const a=e.target.closest?.('a[href^="#"]');if(a)revealResearchAnchor(a.hash);});
+    revealResearchAnchor(location.hash);
+  }
+  </script>
   <SignUpForm marketProviders={marketProviders} supplementalProviders={supplementalProviders} serviceZip={serviceZip} />
 
   <!-- Sticky CTA bar logic -->

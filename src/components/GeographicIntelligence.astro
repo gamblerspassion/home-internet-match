@@ -1,4 +1,5 @@
 ---
+import {resultDesignEnabled} from '@lib/him-result-design.mjs';
 import {geographicIntelligence} from '../lib/geographic-intelligence.mjs';
 import FinEditorialResearch from './FinEditorialResearch.astro';
 import FinLocalResearch from './FinLocalResearch.astro';
@@ -11,17 +12,20 @@ const {path,excludeKinds=[],excludeTopics=[]}=Astro.props;
 const data=geographicIntelligence(path,{excludeKinds,excludeTopics});
 if(!data)throw Error('Missing geographic intelligence: '+path);
 const {scope,aggregate,statewide}=data;
+const design=resultDesignEnabled(Astro.url.pathname);
 const n=aggregate.network;
 const f=(v:number)=>v.toLocaleString('en-US');
 ---
 <section class="geo-intelligence" aria-label="Geographic network intelligence">
  <div class="geo-selected-zip" data-zips={scope.zips.join(',')} hidden><p>Selected service ZIP: <strong></strong>. This guide covers associated ZIP areas; compare plans in your exact ZIP or check your street address.</p><a class="geo-exact-plans" href="/zip-results/">Compare plans in selected ZIP</a> · <a class="geo-address-check" href="/check-availability">Check availability at your address</a></div>
  {n.measured>0&&!scope.provider&&!statewide&&<div class="geo-snapshot"><h3>Compare connection options across this guide</h3><p>Direct December 2025 network reports cover {f(n.measured)} of {f(aggregate.total)} associated ZIP areas. These counts describe ZIP areas, not households or exact neighborhood boundaries.</p><p>{f(n.thresholds.fiber25)} ZIP areas have at least one fiber network reporting a footprint of 25% or more; {f(n.thresholds.cable25)} have a cable network meeting that threshold. {f(n.thresholds.wireless25)} have a fixed wireless network meeting it. The same ZIP may appear in more than one group.</p></div>}
- <GeographicZipEvidence scope={scope}/>
- <ProviderLocalReports scope={scope}/>
- <FinGeographicMatchup scope={scope} projection={data}/>
- <details class="geo-research-details" open data-mobile-collapse><summary>More local network research and source comparisons</summary>
- <FinLocalContext scope={scope} projection={data}/>
+ {design?<>
+  <FinGeographicMatchup scope={scope} projection={data}/>
+  <FinLocalContext scope={scope} projection={data}/>
+  <details class="him-research-disclosure" data-him-research-disclosure><summary>Detailed network evidence by ZIP</summary><GeographicZipEvidence scope={scope}/><ProviderLocalReports scope={scope}/></details>
+ </>:<><GeographicZipEvidence scope={scope}/><ProviderLocalReports scope={scope}/><FinGeographicMatchup scope={scope} projection={data}/></>}
+ <details class="geo-research-details" open={!design} data-mobile-collapse={design?undefined:true} data-him-research-disclosure={design?true:undefined}><summary>More local network research and source comparisons</summary>
+ {!design&&<FinLocalContext scope={scope} projection={data}/> }
  <FinEditorialResearch zips={scope.zips} path={scope.path} provider={scope.provider} statewide={statewide} excludeKinds={excludeKinds} excludeTopics={excludeTopics} projection={data}/>
  {!scope.provider&&<FinLocalResearch zips={scope.zips} statewide={statewide} projection={data.networkPresentation}/>}
  </details>
