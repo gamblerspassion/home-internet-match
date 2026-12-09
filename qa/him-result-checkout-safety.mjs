@@ -72,6 +72,27 @@ try{
   for(const path of ['/provider/spectrum/','/provider/spectrum/ohio/','/provider/spectrum/cincinnati-oh/'])await testCase('provider tier selection',path,async row=>{
    row.order=await openOrder(page.locator('main a[data-signup-provider="spectrum"][data-signup-plan]:visible').first());
   });
+  if(width===390){
+   const zip=sample(ps=>ps.some(p=>p.slug==='spectrum'));
+   assert(zip,'No Spectrum market available for sticky checkout test');
+   await testCase('provider sticky CTA preserves provider after ZIP qualification','/provider/spectrum/',async row=>{
+    const button=page.locator('.sticky-cta a').first();
+    await button.waitFor({state:'attached'});
+    row.trigger=await button.evaluate(a=>({provider:a.dataset.signupProvider||null,direct:a.hasAttribute('data-direct-order'),href:a.getAttribute('href')}));
+    // Use the actual delegated click handler even if the sticky bar is scroll-gated.
+    await button.evaluate(a=>a.click());
+    await page.locator('#signup-modal.open').waitFor();
+    const zipField=page.locator('#su-order-zip');
+    if(await zipField.isVisible()){
+     await zipField.fill(zip);await page.locator('#su-order-zip-go').click();
+     await page.waitForFunction(()=>Array.from(document.querySelector('#su-provider')?.options||[]).some(o=>o.value==='spectrum'));
+    }
+    row.selectedProvider=await page.locator('#su-provider').inputValue();
+    assert.equal(row.selectedProvider,'spectrum','Provider-specific sticky CTA must retain provider context after qualification');
+    assert.equal(await page.locator('#su-submit-btn').isDisabled(),true);
+    await page.locator('#su-close').click();
+   });
+  }
   await testCase('invalid ZIP','/zip-results/?zip=00000',async row=>{
    await page.locator('[data-zip-not-found]').waitFor();
    assert.equal(await page.locator('#ps-results a[data-signup-provider]').count(),0);
