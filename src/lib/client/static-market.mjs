@@ -1,5 +1,5 @@
 import {offerDownloadLabel,offerDownloadBasis,offerUploadLabel} from '../offer-speed.mjs';
-import {supplementalLookupOptions} from '../supplemental-catalog.mjs';
+import {supplementalLookupOptions,sortSupplementalPartners} from '../supplemental-catalog.mjs';
 import {detailedResearchPanel} from './fin-research-panel.mjs';
 import {matchColumns} from '../result-match-layout.mjs';
 import {providerHandoffUrl} from '../provider-handoff.mjs';
@@ -59,7 +59,7 @@ function offerRow(p,zip,{planFirst=false,initialOpen=false,coverageFilter='all'}
 }
 export function renderMarket(container,result,{showLocationHeading=true,simpleMatches=false}={}){container.replaceChildren();container.classList.remove('ps-marketplace');if(!result){const heading=make('h3','We couldn’t find that ZIP code.');heading.setAttribute('data-zip-not-found','');heading.setAttribute('role','status');container.append(heading,make('p','Check the ZIP code and try again.'));return;}
  if(showLocationHeading){const heading=make('div',null,'ps-location-heading');heading.append(make('h2',`Internet plans near ${result.name}, ${result.state} ${result.zip}`),make('p','Providers reporting service in this ZIP. Plans, prices and service vary by address.','text-secondary'));container.append(heading);}
- const supplemental=[...(result.wirelessOptions||[])].sort((a,b)=>Number(b.slug==='starlink')-Number(a.slug==='starlink'));
+ const supplemental=sortSupplementalPartners(result.wirelessOptions||[]);
  const all=[...result.providers,...supplemental];
  if(!all.length&&!simpleMatches)container.append(make('p','No matching partner plans appear in this ZIP. Request help checking your address.'));
  if(simpleMatches){
