@@ -58,7 +58,7 @@ with gzip.open(candidate/'rendered-differences.jsonl.gz','wt',encoding='utf8') a
         removed_ids=sorted(oldids-newids)
         if removed_ids:counts['pagesWithRemovedIds']+=1;changes['removedIds']=removed_ids
         if changes:out.write(json.dumps({'path':path,**changes},ensure_ascii=False)+'\n')
-report={'sourceChecks':source_checks,'counts':dict(counts),'examples':examples,'baseline':load_json(baseline/'rendered-summary.json'),'candidate':load_json(candidate/'rendered-summary.json'),'limitations':['Rendered table-row counts do not prove exact cell content parity. Text fingerprints intentionally change for design copy; review all reported link, ID and heading changes. Baseline itself has legacy test failures. This is a preview comparison, not production indexing or order acceptance.']}
+report={'sourceChecks':source_checks,'counts':dict(counts),'examples':examples,'baseline':load_json(baseline/'rendered-summary.json'),'candidate':load_json(candidate/'rendered-summary.json'),'limitations':['Consumer-first presentation moves original plan highlights ahead of research; table counts and link deltas are evaluated across all routes. Rendered table-row counts do not prove exact cell content parity. Text fingerprints intentionally change for design copy; review all reported link, ID and heading changes. Baseline itself has legacy test failures. This is a preview comparison, not production indexing or order acceptance.']}
 (candidate/'national-parity-report.json').write_text(json.dumps(report,indent=2))
 print(json.dumps(report,indent=2))
 critical=['pathMismatch','canonicalChanged','robotsChanged','descriptionChanged','titleChanged','h1Changed','tableRowLoss','newUnresolvedInternalTarget']

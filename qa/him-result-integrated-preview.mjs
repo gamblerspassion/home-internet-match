@@ -18,12 +18,14 @@ for(const [name,path] of routes)for(const width of [320,390,1440]){
  const first=page.locator('.him-match-stage .ps-view-plans').first();let expanded=null;let closed=null;if(await first.count()){const id=await first.getAttribute('aria-controls');const details=page.locator('#'+id);assert.equal(await details.evaluate(e=>e.open),false);await first.click();await page.waitForFunction(id=>document.getElementById(id)?.open===true,id);await page.waitForFunction(id=>document.querySelector('[aria-controls="'+id+'"]')?.getAttribute('aria-expanded')==='true',id);expanded=await first.getAttribute('aria-expanded');await first.click();await page.waitForFunction(id=>document.getElementById(id)?.open===false,id);await page.waitForFunction(id=>document.querySelector('[aria-controls="'+id+'"]')?.getAttribute('aria-expanded')==='false',id);closed=await first.getAttribute('aria-expanded');}
  await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));await page.waitForFunction(()=>window.scrollY===0);await page.waitForTimeout(150);
  if(['state','city','neighborhood','zip'].includes(name)){
+  const highlights=page.locator('#best-for');if(await highlights.count()){assert.equal(await highlights.count(),1);assert(await page.evaluate(()=>Boolean(document.querySelector('#best-for').compareDocumentPosition(document.querySelector('.him-editorial-research'))&Node.DOCUMENT_POSITION_FOLLOWING)));}
   const research=page.locator('.him-editorial-research').first();await research.waitFor();assert.equal(await research.locator('.him-editorial-heading h2').count(),1);
   // Only the isolated editorial capture suppresses the floating site chrome. Full-page captures remain untouched.
   await research.screenshot({path:out+'/'+name+'-'+width+'-research.png',animations:'disabled',timeout:120000,style:'.site-header,.sticky-cta{visibility:hidden!important}'});
   assert.equal(await research.locator('.him-consumer-steps article').count(),3);
   assert.match(await research.locator('.him-editorial-heading h2').innerText(),/Find the right internet/);
   const speeds=research.locator('.him-editorial-speed details');if(await speeds.count())assert.equal(await speeds.evaluate(e=>e.open),false,'Network ceiling must not be presented as a retail plan');
+  if(await highlights.count())await highlights.screenshot({path:out+'/'+name+'-'+width+'-buying-shortcuts.png',animations:'disabled',timeout:120000,style:'.site-header,.sticky-cta{visibility:hidden!important}'});
   const techs=await research.locator('.him-editorial-technology').allTextContents();assert.equal(new Set(techs).size,techs.length,'Duplicate highlighted technology');
   if(name==='state')assert.match(await research.locator('.him-editorial-heading h2').innerText(),/Ohio/);
   if(name==='zip')assert.match(await research.locator('.him-editorial-heading h2').innerText(),/ZIP 01002/);

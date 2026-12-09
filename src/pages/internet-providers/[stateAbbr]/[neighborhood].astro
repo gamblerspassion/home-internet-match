@@ -57,11 +57,12 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
   </>}
   <AdditionalProviderCards zips={market.zipCodes} location={label} active={[...market.providers,...supplemental].map(p=>p.slug)}/>
   </GeographicZipOffers>
+  {resultDesignEnabled(Astro.url.pathname)&&<GeographicMarketComparison context={context} part="highlights"/>}
   <LocalBroadbandSnapshot path={path} providers={market.providers}/>
   {resultDesignEnabled(Astro.url.pathname)&&<GeographicIntelligence path={path}/>}
   <nav class="local-guide-nav" aria-label="On this page"><a href="#local-offer-entry">Providers</a><a href="#compare">Compare</a><a href="#plans">Plans</a><a href="#about">About</a><a href="#faq">FAQ</a></nav>
   <div class="card reveal" style="margin-bottom:var(--space-2xl);padding:var(--space-xl)"><div class="stats-bar"><div class="stat-item"><div class="stat-value">{market.providers.length}</div><div class="stat-label">Wired partner options</div></div><div class="stat-item"><div class="stat-value">{speed(summary.highest)}</div><div class="stat-label">Highest listed tier</div></div><div class="stat-item"><div class="stat-value">{price(summary.lowest)}</div><div class="stat-label">Lowest listed rate</div></div><div class="stat-item"><div class="stat-value">{context.fiber.length}</div><div class="stat-label">Fiber options</div></div></div></div>
-  <GeographicMarketComparison context={context}/>
+  <GeographicMarketComparison context={context} part={resultDesignEnabled(Astro.url.pathname)?'support':'all'}/>
   <HouseholdSpeedGuide name={name}/>
 <div class="grid grid-2" style="gap:var(--space-lg);margin-bottom:var(--space-2xl)"><div class="card"><h2>Budget guide for {name}</h2><p>Compare the listed monthly rate to the total ongoing cost. {summary.cheapest?`${summary.cheapest.name} has a listed rate of ${price(summary.lowest)} where eligible.`:'Check the actual address for a price.'} Ask about equipment, installation and any discount requirements.</p><p>Choose an appropriate speed rather than the most expensive tier. If the price is a promotion, ask when it changes and what the regular charge will be.</p></div><div class="card"><h2>Moving to {name}? Internet checklist</h2><ol><li>Confirm your service ZIP and full address.</li><li>Ask your landlord or property manager about wiring.</li><li>Compare provider plans and equipment.</li><li>Schedule installation around your move.</li><li>Test your new connection before canceling an existing plan.</li></ol></div></div>
   <AreaBroadbandReport path={path} statePath={statePath} stateName={stateName}/>

@@ -1,8 +1,8 @@
 ---
 import {resultDesignEnabled} from '@lib/him-result-design.mjs';
 import {formatMarketPrice as price} from '@lib/market-view.mjs';
-interface Props { context:any; }
-const {context:c}=Astro.props;
+interface Props { context:any; part?:'all'|'highlights'|'support'; }
+const {context:c,part='all'}=Astro.props;
 const {m}=c;
 const design=resultDesignEnabled(Astro.url.pathname);
 import {localBuyingHighlights,offerScope,offerSpeed} from '@lib/local-buying-highlights.mjs';
@@ -19,14 +19,15 @@ const highlightRows=[
 const uniqueHighlights=highlightRows.filter((x,i)=>highlightRows.findIndex(y=>y.value.slug===x.value.slug&&y.value.offer===x.value.offer)===i);
 const highlightLabels=(row:any)=>highlightRows.filter(x=>x.value.slug===row.value.slug&&x.value.offer===row.value.offer).map(x=>x.label).join(' · ');
 ---
-<div id="best-for" class="reveal" style="margin-bottom:var(--space-lg)">
- <h2>{design?`Find a plan that fits your budget in ${c.name}`:`Compare listed internet plans in ${c.name}`}</h2>
- <p class="text-secondary">{design?"We picked out the lowest listed prices for a few popular ways to shop. These are advertised wired partner plans; confirm the price and availability at your address.":`${c.scope} The comparison below covers the wired partner offers in this entire guide, not a verified street-address quote. Use your exact ZIP shopping results to narrow the options.`}</p>
+{part!=='support'&&<div id="best-for" class:list={["reveal",design&&"him-consumer-highlights"]} style="margin-bottom:var(--space-lg)">
+ {design&&<span class="him-editorial-eyebrow">A little help choosing</span>}<h2>{design?"Our shortcuts to choosing a plan":`Compare listed internet plans in ${c.name}`}</h2>
+ <p class="text-secondary">{design?(uniqueHighlights.length?"Looking for a lower bill, gigabit speed, or fiber? Here are the lowest listed wired partner prices for those priorities. Your address determines which plans and prices are available.":"No priced wired partner plan is listed for this area. Check the other matches above or request help confirming your address."):`${c.scope} The comparison below covers the wired partner offers in this entire guide, not a verified street-address quote. Use your exact ZIP shopping results to narrow the options.`}</p>
  {uniqueHighlights.length>0&&<dl class="local-buying-summary">
   {uniqueHighlights.map(row=><div><dt>{highlightLabels(row)}</dt><dd>{design?<><strong class="him-consumer-offer-rate">{price(row.value.offer.monthlyPrice)}</strong><span class="him-consumer-offer-tier">{row.value.provider} · {row.value.offer.name} · {offerSpeed(row.value.offer)}</span></>:<><strong>{row.value.provider} · {row.value.offer.name}</strong> — {price(row.value.offer.monthlyPrice)} · {offerSpeed(row.value.offer)}</>}<small>{offerScope(row.value.offer)}. {row.value.offer.priceNote}</small><a href="#get-connected" data-signup-provider={row.value.slug} data-signup-plan={row.value.offer.name} data-guide-offer={guideOfferFact(row.value.offer)}>Order this plan →</a></dd></div>)}
  </dl>}
  {highlights.under50.plans>0&&<p>{highlights.under50.plans} distinct listed wired {highlights.under50.plans===1?'plan':'plans'} from {highlights.under50.providers} {highlights.under50.providers===1?'provider':'providers'} priced below $50/month, subject to the displayed terms.</p>}
-</div>
+</div>}
+{part!=='highlights'&&<>
 <div class="reveal" style="margin-bottom:var(--space-2xl)">
  <h2>Internet connection types in {c.name}</h2>{m.providers.length===0&&<p>No wired partner plan is listed for these associated ZIP areas. Check the wireless and satellite options above, or use your service ZIP.</p>}<div class="connection-badges">
  {c.fiber.length>0&&<a href="/internet-types/fiber" class="connection-badge badge-fiber"><span class="cb-label">Fiber</span><span class="cb-count">{c.fiber.length} provider options</span></a>}
@@ -49,6 +50,7 @@ const highlightLabels=(row:any)=>highlightRows.filter(x=>x.value.slug===row.valu
  <h2>Internet plans to check in {c.name}</h2><p class="text-secondary">Expand each provider to compare the listed tiers and conditions. No price is shown when an applicable listed rate is missing.</p>
  <div class="plan-accordion">{m.providers.map((p:any)=><details class="card" style="margin-bottom:var(--space-sm)"><summary style="cursor:pointer;font-weight:700;display:flex;align-items:center;gap:12px">{p.logo&&<img src={p.logo} alt="" width="52" height="32" loading="lazy" style="object-fit:contain"/>}{p.name} — {p.offers.length} listed tiers</summary>{p.offers.length>0?<div style="overflow-x:auto"><table class="compare-table i4a-mobile-data" style="min-width:640px"><thead><tr><th>Plan</th><th>Download / upload</th><th>Advertised rate</th><th>Conditions and features</th><th></th></tr></thead><tbody>{p.offers.map((o:any)=><tr><td data-label="Plan">{o.name}</td><td data-label="Download">{offerSpeed(o)}{offerUploadLabel(o)&&<><br/>{offerUploadLabel(o)} upload</>}</td><td data-label="Listed rate">{price(o.monthlyPrice)}</td><td data-label="Conditions">{offerScope(o)}. {o.priceNote}{o.contract&&<p>{o.contract}</p>}{o.contractTerms&&o.contractTerms!==o.contract&&<p>{o.contractTerms}</p>}{o.dataCap&&<p>{o.dataCap}</p>}{o.features?.length>0&&<p>{o.features.join(' · ')}</p>}{Number.isFinite(o.regularPrice)&&o.regularPrice>0&&o.regularPrice!==o.monthlyPrice&&<p>Listed regular rate: {price(o.regularPrice)}</p>}</td><td data-label="Action"><a class="btn btn-cta btn-sm" href="#get-connected" data-signup-provider={p.slug} data-signup-plan={o.name} data-guide-offer={guideOfferFact(o)}>Order Now</a></td></tr>)}</tbody></table></div>:<p>Plan tiers need to be checked at your service address. <a href="#get-connected" data-signup-provider={p.slug}>Order Now</a>.</p>}</details>)}</div>
 </div>
+</>}
 <style>
 .local-buying-summary{display:grid;gap:8px;margin:12px 0}.local-buying-summary>div{border-left:3px solid var(--brand-blue);padding:10px 12px;background:var(--surface);border-radius:4px}.local-buying-summary dt{margin:0;font-weight:700}.local-buying-summary dd{margin:4px 0 0}.local-buying-summary small{display:block;margin:5px 0}.local-buying-summary a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}.compare-table td[data-label="Entry offer"],.compare-table td[data-label="Highest listed tier"]{overflow-wrap:anywhere}
 
