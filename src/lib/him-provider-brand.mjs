@@ -42,3 +42,5 @@ const palettes = {
 const neutral={primary:'#476078',light:'#edf2f7',dark:'#26394d'};
 export function providerPalette(slug){return palettes[slug]||neutral;}
 export function providerBrandStyle(slug){const p=providerPalette(slug);const dark=slug==='kinetic'?'#493078':slug==='optimum'?'#9d3900':slug==='ziply'?'#006b38':p.dark;return '--him-provider-accent:'+p.primary+';--him-provider-dark:'+dark+';--him-provider-light:'+p.light;}
+
+export function matchupBrandStyle(path){const pair=path.replace(/\/$/,'').split('/').at(-1).split('-vs-');const alias=s=>s==='verizon'?'verizon-fios':s==='t-mobile-fiber'?'tmobile-fiber':s;return providerBrandStyle(alias(pair[0])).replaceAll('--him-provider-','--him-a-')+';'+providerBrandStyle(alias(pair[1])).replaceAll('--him-provider-','--him-b-');}
