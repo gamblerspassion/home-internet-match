@@ -36,7 +36,7 @@ body#i4a-marketplace .him-premium-editorial .him-dark-panel{
 body#i4a-marketplace .him-premium-editorial .him-dark-panel :is(h2,h3){color:#f5f8fb!important}
 body#i4a-marketplace .him-premium-editorial .him-dark-panel :is(.ev2-kicker,.se-kicker,.np-kicker,.hd-kicker){color:var(--hp-electric)!important}
 body#i4a-marketplace .him-premium-editorial .him-dark-panel :is(p,.ev2-note,.se-note,.np-note){color:var(--hp-mist)!important}
-body#i4a-marketplace .him-premium-editorial .him-dark-panel a:not(.ev2-button):not(.np-action):not(.btn):not(.hd-links a){color:#a9f5e8!important}
+body#i4a-marketplace .him-premium-editorial .him-dark-panel a:where(:not(.ev2-button,.np-action,.btn,.hd-links a,.np-table a,.directory-compact-links a,.np-search a)){color:#a9f5e8!important}
 body#i4a-marketplace .him-premium-editorial :is(.ev2-metrics,.se-metrics,.np-metrics,.hd-summary dl){gap:7px}
 body#i4a-marketplace .him-premium-editorial :is(.ev2-metrics,.se-metrics,.np-metrics,.hd-summary dl)>div{
  border:1px solid #d2d8de;background:#f7f7f4;border-radius:8px;padding:13px;gap:6px;min-width:0;
@@ -157,4 +157,34 @@ body#i4a-marketplace .him-premium-editorial .him-dark-panel .ev2-postal-options 
 @media(max-width:360px){
  body#i4a-marketplace .him-premium-editorial .ev2-buying article>strong{font-size:19px;white-space:normal;overflow-wrap:normal}
  body#i4a-marketplace .him-premium-editorial .hp-dual-facts strong{font-size:22px}
+}
+
+/* Correct white-on-mint inheritance and prevent price suffixes breaking mid-word. */
+body#i4a-marketplace .him-premium-editorial .him-dark-panel .np-table a,
+body#i4a-marketplace .him-premium-editorial .him-dark-panel .directory-compact-links a{
+ color:#173843!important;
+}
+body#i4a-marketplace .him-premium-editorial .hp-monthly-value{
+ display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 3px;line-height:1.05;
+}
+body#i4a-marketplace .him-premium-editorial .hp-monthly-value .hp-price-number{
+ white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:-.05em;
+}
+body#i4a-marketplace .him-premium-editorial .hp-monthly-value .hp-price-unit{
+ font-size:12px;line-height:1.2;white-space:nowrap;font-weight:650;letter-spacing:0;color:inherit;
+}
+body#i4a-marketplace .him-premium-editorial .hp-provider-contrast .hp-dual-facts{align-items:stretch}
+@media(min-width:960px){
+ body#i4a-marketplace .him-premium-editorial :is(.ev2-contrast,.se-contrast){grid-template-columns:minmax(200px,1fr) minmax(0,1.6fr);align-items:start;column-gap:24px}
+ body#i4a-marketplace .him-premium-editorial :is(.ev2-contrast,.se-contrast)>h3{grid-column:1/-1}
+ body#i4a-marketplace .him-premium-editorial :is(.ev2-contrast,.se-contrast)>.hp-feature-number{grid-column:1;grid-row:2;border-bottom:0;align-self:center;flex-direction:column}
+ body#i4a-marketplace .him-premium-editorial :is(.ev2-contrast,.se-contrast)>.ev2-bars,
+ body#i4a-marketplace .him-premium-editorial :is(.ev2-contrast,.se-contrast)>.se-bars{grid-column:2;grid-row:2/4;align-self:center}
+ body#i4a-marketplace .him-premium-editorial :is(.ev2-contrast,.se-contrast)>p:not(.ev2-note):not(.se-note){grid-column:1;grid-row:3}
+ body#i4a-marketplace .him-premium-editorial :is(.ev2-contrast,.se-contrast)>.ev2-note,
+ body#i4a-marketplace .him-premium-editorial :is(.ev2-contrast,.se-contrast)>.se-note{grid-column:1/-1}
+ body#i4a-marketplace .him-premium-editorial :is(.ev2-contrast,.se-contrast) .hp-feature-number>span{max-width:28ch}
+}
+@media(max-width:360px){
+ body#i4a-marketplace .him-premium-editorial .hp-monthly-value .hp-price-number{font-size:22px}
 }
