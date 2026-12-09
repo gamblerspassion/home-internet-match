@@ -6,7 +6,7 @@ import {listTemplatePaths} from '../src/lib/template-market.mjs';
 import assert from 'node:assert/strict';
 const origin='http://127.0.0.1:4173';
 const pick=(family,preferred)=>{const p=listTemplatePaths(family);return (p.find(x=>x===preferred)||p.find(x=>x.includes('spectrum'))||p[0])+'/';};
-const routes=[['state','/internet-providers/ohio/'],['city','/internet-providers/cincinnati-oh/'],['neighborhood','/internet-providers/oh/cincinnati-avondale/'],['zip','/internet-providers/zip/01002/'],['zip-results','/zip-results/?zip=45238'],['availability','/check-availability/'],['provider','/provider/spectrum/'],['provider-state',pick('provider-state','/provider/spectrum/ohio')],['provider-city','/provider/spectrum/cincinnati-oh/'],['comparison',pick('comparison','/compare/spectrum-vs-brightspeed')],['directory','/providers/']];
+const routes=[['homepage','/'],['state-directory','/internet-providers/'],['large-city','/internet-providers/new-york-ny/'],['supplemental-state','/internet-providers/hawaii/'],['supplemental-provider-state','/provider/tmobile-5g/texas/'],['state','/internet-providers/ohio/'],['city','/internet-providers/cincinnati-oh/'],['neighborhood','/internet-providers/oh/cincinnati-avondale/'],['zip','/internet-providers/zip/01002/'],['zip-results','/zip-results/?zip=45238'],['availability','/check-availability/'],['provider','/provider/spectrum/'],['provider-state',pick('provider-state','/provider/spectrum/ohio')],['provider-city','/provider/spectrum/cincinnati-oh/'],['comparison',pick('comparison','/compare/spectrum-vs-brightspeed')],['directory','/providers/']];
 const out='evidence/mobile-performance';mkdirSync(out,{recursive:true});
 const results=[];const failures=[];
 for(const [name,path] of routes){
@@ -14,7 +14,11 @@ for(const [name,path] of routes){
  try{
   const res=await fetch(origin+path);assert.equal(res.status,200);
   const html=await res.text();
-  assert(html.includes('data-him-result-design="candidate"'),'Not the design candidate');
+  if(!['homepage','state-directory'].includes(name))assert(html.includes('data-him-result-design="candidate"'),'Not the design candidate');
+  if(['state','city','large-city','neighborhood','zip','provider-state','provider-city'].includes(name))assert(html.includes('data-editorial-reference='),'Missing approved geographic editorial layout '+path);
+  if(name.startsWith('supplemental-'))assert(html.includes('data-supplemental-editorial='),'Missing supplemental editorial layout '+path);
+  if(name==='provider')assert(html.includes('him-national-provider-editorial'),'Missing national profile');
+  if(name==='state-directory')assert(html.includes('data-state-directory='),'Missing state directory');
   assert(/noindex,\s*nofollow/.test(html),'Preview indexing guard missing');
   chrome=await launch({chromePath:chromium.executablePath(),chromeFlags:['--headless=new','--no-sandbox','--disable-dev-shm-usage','--proxy-server=http://127.0.0.1:9','--proxy-bypass-list=127.0.0.1;localhost']});
   const run=await lighthouse(origin+path,{port:chrome.port,output:'json',logLevel:'error',onlyCategories:['performance'],formFactor:'mobile',maxWaitForLoad:60000});
