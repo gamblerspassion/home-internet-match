@@ -422,3 +422,17 @@ body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .h
 body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-supporting-alternatives p{font-size:14px;line-height:1.55;color:#43566d;max-width:85ch}
 body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-alternative-preview{font-weight:650;color:#10213b!important;margin:10px 0}
 body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-supporting-alternatives .additional-provider-grid{padding-block:12px}
+
+/* Locked reference: contrast the ZIP comparison, buying guidance and FAQ; avoid a second shopping catalog. */
+body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-coverage-band{background:#10213b!important;color:#e1ebfa!important;padding:clamp(18px,3vw,36px)!important;border-radius:10px;margin:24px 0!important}
+body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-coverage-band h2{color:#fff!important;font-size:clamp(24px,3vw,38px)!important;line-height:1.15!important;letter-spacing:-.035em!important}
+body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-coverage-band>p{color:#dbe8fa!important;font-size:14px!important;line-height:1.55}
+body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-coverage-band .him-editorial-table{color:#10213b!important}
+body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-coverage-band .him-editorial-table :is(th,td){color:#10213b!important}
+body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-faq-band{background:#eef3f9!important;padding:clamp(18px,3vw,32px)!important;border-top:1px solid #d7e2ef;border-bottom:1px solid #d7e2ef;margin:24px 0!important}
+body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-faq-band h2{font-size:clamp(24px,3vw,36px)!important;line-height:1.2!important;letter-spacing:-.035em!important;color:#10213b!important;margin-bottom:16px!important}
+body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-faq-band .faq-item{background:white!important;border:1px solid #d7e2ef!important;border-radius:7px!important;margin:6px 0!important}
+body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-faq-band .faq-question{color:#10213b!important;min-height:44px!important;font-size:14px!important;line-height:1.5!important}
+body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-consumer-detail-body>.card.reveal,body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-consumer-detail-body>.reveal{margin-bottom:8px!important}
+body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-plan-reference{margin-bottom:24px!important}
+@media(max-width:760px){body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-coverage-band,body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-faq-band{padding:16px 12px!important;margin:18px 0!important}}

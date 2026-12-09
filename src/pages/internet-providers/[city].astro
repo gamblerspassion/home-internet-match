@@ -4,6 +4,7 @@ import ResultMatches from '@components/ResultMatches.astro';
 import Base from '@layouts/Base.astro';
 import GeographicZipOffers from '@components/GeographicZipOffers.astro';
 import LocalShoppingHero from '@components/LocalShoppingHero.astro';
+import HimSupportingDetail from '@components/HimSupportingDetail.astro';
 import LocalBroadbandSnapshot from '@components/LocalBroadbandSnapshot.astro';
 import SupplementalShopping from '@components/SupplementalShopping.astro';
 import GeographicIntelligence from '@components/GeographicIntelligence.astro';
@@ -121,8 +122,49 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
   <LocalBroadbandSnapshot path={path} providers={market.providers}/>
   {resultDesignEnabled(Astro.url.pathname)&&<GeographicIntelligence path={path} excludeKinds={localResearch.map(f=>f.kind).filter(Boolean)} excludeTopics={localResearch.map(f=>f.topic).filter(Boolean)}/>}
   {resultDesignEnabled(Astro.url.pathname)&&market.providers.length+supplemental.length>0&&<div class="him-area-alternatives"><AdditionalProviderCards zips={market.zipCodes} location={cityData.name+", "+stateName} active={[...market.providers,...supplemental].map(p=>p.slug)} supporting={true}/></div>}
+  <!-- ═══════════════════════════════════════════
+       ZIP COVERAGE TABLE — confirmed providers per ZIP
+       ═══════════════════════════════════════════ -->
+  {hasZipCoverage && (
+    <div class:list={["reveal",resultDesignEnabled(Astro.url.pathname)&&"him-coverage-band"]} style="margin-bottom:var(--space-2xl);">
+      <h2 style="margin-bottom:var(--space-xs);">Compare internet coverage by ZIP in {cityData.name}</h2>
+      <p style="color:var(--text-secondary);font-size:var(--text-sm);margin-bottom:var(--space-lg);">
+        {zipCoverageSummary.length} of {cityData.zipCodes.length} ZIP codes in {cityData.name} have associated ZIP records. Click any ZIP for detailed plans and pricing.
+      </p>
+      <details open={!resultDesignEnabled(Astro.url.pathname)} class="him-editorial-table" data-him-research-disclosure={resultDesignEnabled(Astro.url.pathname)?true:undefined}><summary>View all listed partner coverage rows</summary><div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+        <table class="compare-table i4a-mobile-data" style="min-width:500px;">
+          <thead>
+            <tr>
+              <th>ZIP Code</th>
+              <th>Reported providers</th>
+              <th>Partner count</th>
+              <th>Fiber</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {zipCoverageSummary.slice(0, 20).map(z => {
+              const fiberCount = z.providers.filter(p => p.fiber).length;
+              const nhLabel = z.providers.map(p=>p.name).join(', ');
+              return (
+                <tr>
+                  <td data-label="ZIP code"><a href={zipLink(z.zip)} style="font-weight:700;color:var(--brand-blue);">{z.zip}</a></td>
+                  <td data-label="Reported providers" style="font-size:var(--text-sm);color:var(--text-secondary);">{nhLabel || '—'}</td>
+                  <td data-label="Partner count">{z.providers.length} provider{z.providers.length !== 1 ? 's' : ''}</td>
+                  <td data-label="Fiber">{fiberCount > 0 ? <span style="color:var(--brand-green);font-weight:600;">&#10003; {fiberCount} fiber</span> : <span style="color:var(--text-tertiary);">—</span>}</td>
+                  <td data-label="Options"><a href={zipLink(z.zip)} style="font-size:var(--text-sm);color:var(--brand-blue);">View plans &rarr;</a></td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div></details>
+    </div>
+  )}
+
   <nav class="local-guide-nav" aria-label="On this page"><a href="#best-for">Buying guide</a><a href="#compare">Compare</a><a href="#plans">Plans</a><a href="#about">About</a><a href="#faq">FAQ</a></nav>
 
+  <HimSupportingDetail enabled={resultDesignEnabled(Astro.url.pathname)} title="More local plan and provider statistics">
   <!-- STATS BAR -->
   <div class="card reveal city-market-stats" style="margin-bottom:var(--space-2xl);padding:var(--space-xl);">
     <div class="stats-bar">
@@ -153,6 +195,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
     </div>
   </div>
 
+  </HimSupportingDetail>
   <GeographicMarketComparison context={comparisonContext} part={resultDesignEnabled(Astro.url.pathname)?'support':'all'}/>
 
   <!-- ═══════════════════════════════════════════
@@ -165,11 +208,11 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
       <p>{techHighlight} The provider table above reflects reports of service across {cityData.zipCodes.length} ZIP areas associated with {cityData.name}; it does not establish the share of homes served in the city or at your address.</p>
       <p>{zipCoverageSummary.filter(z=>z.providers.length>0).length} of the associated ZIP areas have positive partner service evidence. {zipCoverageSummary.filter(z=>z.providers.some(p=>p.fiber)).length} have reported fiber service and {zipCoverageSummary.filter(z=>z.providers.length>1).length} have reports from more than one partner. Overlapping reports do not establish that those providers serve the same homes.</p>
       {advice.tips.length>0&&<div class="card" style="margin-top:var(--space-lg)"><h3>Choose internet for your home in {cityData.name}</h3>{advice.tips.map(tip=><p>{tip}</p>)}</div>}
-      {localResearch.length>0&&<div class="card" style="margin-top:var(--space-lg);padding:var(--space-lg);">
+      {localResearch.length>0&&<HimSupportingDetail enabled={resultDesignEnabled(Astro.url.pathname)} title="More local network findings"><div class="card" style="margin-top:var(--space-lg);padding:var(--space-lg);">
         <h3>Local network differences worth checking</h3>
         {localResearch.map(f=><p><strong>ZIP {f.zip}:</strong> {f.detail}</p>)}
         <p class="text-sm text-secondary">Source: <a href="https://broadbandmap.fcc.gov/">FCC Broadband Data Collection</a>, December 31, 2025. These ZIP-area reports are historical network observations, not current address availability, current shopping prices or a complete list of providers. Confirm the exact technology and tier at your address.</p>
-      </div>}
+      </div></HimSupportingDetail>}
       {!resultDesignEnabled(Astro.url.pathname)&&<GeographicIntelligence path={path} excludeKinds={localResearch.map(f=>f.kind).filter(Boolean)} excludeTopics={localResearch.map(f=>f.topic).filter(Boolean)}/>}
       <details open={!resultDesignEnabled(Astro.url.pathname)} class="him-editorial-table" data-him-research-disclosure={resultDesignEnabled(Astro.url.pathname)?true:undefined}><summary>Household buying guidance and switching considerations</summary><h3 style="margin-top:var(--space-lg);">How to Choose the Best Internet Provider in {cityData.name}, {stateName}</h3>
       <p><strong>Speed requirements:</strong> A household with a few devices, email, browsing and HD streaming may find 100–300 Mbps suitable. Households running several 4K streams, large downloads and video calls at once may benefit from a faster tier. {fastest&&<>The highest advertised tier in our displayed catalog is {formatSpeed(maxSpd)} from {fastest.name}; check which tier your address qualifies for.</>}</p>
@@ -189,8 +232,8 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
       <p><strong>Fiber:</strong> Uses optical connections and can support high download and upload rates. Compare actual equipment, availability and upload tiers. {fiberProviders.length?'Reported fiber partners: '+fiberProviders.map(p=>p.name).join(', ')+'.':''}</p>
       <p><strong>Cable:</strong> Uses coaxial infrastructure and can provide fast downloads for streaming and home offices. Ask about upload speeds and network congestion. {cableProviders.length?'Reported cable partners: '+cableProviders.map(p=>p.name).join(', ')+'.':''}</p>
       <p><strong>Other technologies:</strong> Explore the wireless and satellite plans listed above, or <a href="/wireless-internet/">compare equipment and service types</a> if you want an alternative to fiber or cable.</p>
-      </details><h3 style="margin-top:var(--space-lg);">Explore reported coverage</h3>
-      <CoverageMap height="420px" preselect={market.providers[0]?.slug} region={market.state}/>
+      </details><HimSupportingDetail enabled={resultDesignEnabled(Astro.url.pathname)} title="Explore the coverage map"><h3 style="margin-top:var(--space-lg);">Explore reported coverage</h3>
+      <CoverageMap height="420px" preselect={market.providers[0]?.slug} region={market.state}/></HimSupportingDetail>
     </div>
   </div>
 
@@ -252,46 +295,6 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
   </div>
 
   <!-- ═══════════════════════════════════════════
-       ZIP COVERAGE TABLE — confirmed providers per ZIP
-       ═══════════════════════════════════════════ -->
-  {hasZipCoverage && (
-    <div class="reveal" style="margin-bottom:var(--space-2xl);">
-      <h2 style="margin-bottom:var(--space-xs);">Reported Partner Coverage by ZIP Code in {cityData.name}</h2>
-      <p style="color:var(--text-secondary);font-size:var(--text-sm);margin-bottom:var(--space-lg);">
-        {zipCoverageSummary.length} of {cityData.zipCodes.length} ZIP codes in {cityData.name} have associated ZIP records. Click any ZIP for detailed plans and pricing.
-      </p>
-      <details open={!resultDesignEnabled(Astro.url.pathname)} class="him-editorial-table" data-him-research-disclosure={resultDesignEnabled(Astro.url.pathname)?true:undefined}><summary>View all listed partner coverage rows</summary><div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
-        <table class="compare-table i4a-mobile-data" style="min-width:500px;">
-          <thead>
-            <tr>
-              <th>ZIP Code</th>
-              <th>Reported providers</th>
-              <th>Partner count</th>
-              <th>Fiber</th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody>
-            {zipCoverageSummary.slice(0, 20).map(z => {
-              const fiberCount = z.providers.filter(p => p.fiber).length;
-              const nhLabel = z.providers.map(p=>p.name).join(', ');
-              return (
-                <tr>
-                  <td data-label="ZIP code"><a href={zipLink(z.zip)} style="font-weight:700;color:var(--brand-blue);">{z.zip}</a></td>
-                  <td data-label="Reported providers" style="font-size:var(--text-sm);color:var(--text-secondary);">{nhLabel || '—'}</td>
-                  <td data-label="Partner count">{z.providers.length} provider{z.providers.length !== 1 ? 's' : ''}</td>
-                  <td data-label="Fiber">{fiberCount > 0 ? <span style="color:var(--brand-green);font-weight:600;">&#10003; {fiberCount} fiber</span> : <span style="color:var(--text-tertiary);">—</span>}</td>
-                  <td data-label="Options"><a href={zipLink(z.zip)} style="font-size:var(--text-sm);color:var(--brand-blue);">View plans &rarr;</a></td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div></details>
-    </div>
-  )}
-
-  <!-- ═══════════════════════════════════════════
        STEP 10: ZIP CODES + NEARBY CITIES AS PILLS
        ═══════════════════════════════════════════ -->
   {cityData.zipCodes.length > 0 && (
@@ -351,11 +354,11 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
   {otherCities.length > 0 && (
     <div class="reveal" style="margin-bottom:var(--space-2xl);">
       <h2 style="margin-bottom:var(--space-sm);">Browse more cities in {stateName}</h2><p class="text-secondary">For nearby markets, use the bordering ZIP guides above. The state directory includes all published city guides.</p>
-      <div class="grid grid-4 gap-sm" style="margin-bottom:var(--space-md);">
+      <HimSupportingDetail enabled={resultDesignEnabled(Astro.url.pathname)} title={`Browse ${otherCities.length} city guides`}><div class="grid grid-4 gap-sm" style="margin-bottom:var(--space-md);">
         {otherCities.map(city => (
           <a href={city.path} style="display:block;padding:var(--space-xs) 0;font-size:var(--text-sm);color:var(--text-secondary);">{city.name}</a>
         ))}
-      </div>
+      </div></HimSupportingDetail>
       <a href={statePath||"/internet-providers"} class="btn btn-secondary">View All {stateName} Providers &#8594;</a>
     </div>
   )}
@@ -384,7 +387,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
   </div>
 
   <!-- FAQ -->
-  <div id="faq" class="reveal" style="margin-bottom:var(--space-2xl);">
+  <div id="faq" class:list={["reveal",resultDesignEnabled(Astro.url.pathname)&&"him-faq-band"]} style="margin-bottom:var(--space-2xl);">
     <h2 style="margin-bottom:var(--space-xl);">Frequently Asked Questions — {cityData.name}, {stateName} Internet</h2>
     {faqs.map(faq => (
       <details class="faq-item">
@@ -394,6 +397,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
     ))}
   </div>
 
+  <HimSupportingDetail enabled={resultDesignEnabled(Astro.url.pathname)} title="Browse additional ZIP guide links">
   <!-- ═══════════════════════════════════════════
        RELATED AREAS
        ═══════════════════════════════════════════ -->
@@ -418,6 +422,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
     )}
   </div>
 
+  </HimSupportingDetail>
   <!-- ═══════════════════════════════════════════
        STEP 15: EDITORIAL DISCLAIMER + METHODOLOGY
        ═══════════════════════════════════════════ -->
