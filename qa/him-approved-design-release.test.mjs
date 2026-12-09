@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {approvedDesignReleaseEnabled,APPROVED_DESIGN_REVISION,HIM_PRODUCTION_SITE_ID} from '../src/lib/him-approved-design-release.mjs';
+import {listViasatExpansionPaths} from '../src/lib/supplemental-local.mjs';
 import {publicationMode} from '../src/lib/him-publication-mode.mjs';
 import {resultDesignEnabled} from '../src/lib/him-result-design.mjs';
 import {editorialInventory,editorialReferenceEnabled} from '../src/lib/him-editorial-reference.mjs';
@@ -27,7 +28,7 @@ test('only independently authorized exact project or isolated rehearsal uses acc
   assert(editorialInventory.every(p=>editorialReferenceEnabled(p,e)));
   assert(supplementalEditorialInventory.every(p=>supplementalEditorialEnabled(p,e)));
   assert.equal(editorialInventory.length,36126);
-  assert.equal(supplementalEditorialInventory.length,19938);
+  assert.equal(supplementalEditorialInventory.length,19938+listViasatExpansionPaths().filter(p=>p!=='/provider/viasat').length);
  }
 });
 test('wrong site, domain, revision, mixed release or order flags fail closed',()=>{
