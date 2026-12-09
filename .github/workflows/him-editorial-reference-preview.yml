@@ -2,7 +2,7 @@ name: HIM editorial reference pages
 on:
   push:
     branches: [him-result-design-2026-12-09]
-    paths: [.github/workflows/him-editorial-reference-preview.yml, qa/him-editorial-reference-preview.mjs, src/components/HimMarketEditorialReference.astro, src/lib/him-editorial-reference.mjs]
+    paths: [.github/workflows/him-editorial-reference-preview.yml, qa/him-editorial-reference-preview.mjs, src/components/HimMarketEditorialReference.astro, src/lib/him-editorial-reference.mjs, qa/him-editorial-reference-content.mjs]
 permissions:
   contents: read
 jobs:
@@ -47,7 +47,16 @@ jobs:
             if ! kill -0 "$pid" 2>/dev/null; then cat evidence/server.log; exit 1; fi
             sleep 2
           done
+          HIM_EDITORIAL_REFERENCE_PREVIEW=false ./node_modules/.bin/astro dev --host 127.0.0.1 --port 4174 > evidence/baseline-server.log 2>&1 &
+          baseline=$!
+          trap 'kill "$pid" "$baseline" 2>/dev/null || true' EXIT
+          for i in $(seq 1 90); do
+            if curl --fail --silent --max-time 10 http://127.0.0.1:4174/ -o /dev/null; then break; fi
+            if ! kill -0 "$baseline" 2>/dev/null; then cat evidence/baseline-server.log; exit 1; fi
+            sleep 2
+          done
           node qa/him-editorial-reference-preview.mjs
+          node qa/him-editorial-reference-content.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
