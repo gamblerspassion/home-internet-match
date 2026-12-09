@@ -21,6 +21,9 @@ for(const [name,path] of routes)for(const width of [320,390,1440]){
   const research=page.locator('.him-editorial-research').first();await research.waitFor();assert.equal(await research.locator('.him-editorial-heading h2').count(),1);
   // Only the isolated editorial capture suppresses the floating site chrome. Full-page captures remain untouched.
   await research.screenshot({path:out+'/'+name+'-'+width+'-research.png',animations:'disabled',timeout:120000,style:'.site-header,.sticky-cta{visibility:hidden!important}'});
+  assert.equal(await research.locator('.him-consumer-steps article').count(),3);
+  assert.match(await research.locator('.him-editorial-heading h2').innerText(),/Find the right internet/);
+  const speeds=research.locator('.him-editorial-speed details');if(await speeds.count())assert.equal(await speeds.evaluate(e=>e.open),false,'Network ceiling must not be presented as a retail plan');
   const techs=await research.locator('.him-editorial-technology').allTextContents();assert.equal(new Set(techs).size,techs.length,'Duplicate highlighted technology');
   if(name==='state')assert.match(await research.locator('.him-editorial-heading h2').innerText(),/Ohio/);
   if(name==='zip')assert.match(await research.locator('.him-editorial-heading h2').innerText(),/ZIP 01002/);

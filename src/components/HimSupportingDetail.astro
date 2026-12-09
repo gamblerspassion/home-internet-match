@@ -1,0 +1,4 @@
+---
+const {enabled=false,title}=Astro.props;
+---
+{enabled?<details class="him-editorial-table him-consumer-detail" data-him-research-disclosure><summary>{title}</summary><div class="him-consumer-detail-body"><slot/></div></details>:<slot/>}
