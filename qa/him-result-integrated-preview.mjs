@@ -19,8 +19,12 @@ for(const [name,path] of routes)for(const width of [320,390,1440]){
  await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));await page.waitForFunction(()=>window.scrollY===0);await page.waitForTimeout(150);
  if(['state','city','neighborhood','zip'].includes(name)){
   const research=page.locator('.him-editorial-research').first();await research.waitFor();assert.equal(await research.locator('.him-editorial-heading h2').count(),1);
-  await research.screenshot({path:out+'/'+name+'-'+width+'-research.png',animations:'disabled',timeout:120000});
-  const evidence=page.locator('details.him-research-disclosure').first();assert.equal(await evidence.count(),1);
+  // Only the isolated editorial capture suppresses the floating site chrome. Full-page captures remain untouched.
+  await research.screenshot({path:out+'/'+name+'-'+width+'-research.png',animations:'disabled',timeout:120000,style:'.site-header,.sticky-cta{visibility:hidden!important}'});
+  const techs=await research.locator('.him-editorial-technology').allTextContents();assert.equal(new Set(techs).size,techs.length,'Duplicate highlighted technology');
+  if(name==='state')assert.match(await research.locator('.him-editorial-heading h2').innerText(),/Ohio/);
+  if(name==='zip')assert.match(await research.locator('.him-editorial-heading h2').innerText(),/ZIP 01002/);
+  const evidence=page.locator(name==='state'?'details.geo-research-details':'details.him-research-disclosure').first();assert.equal(await evidence.count(),1);
   assert.equal(await evidence.evaluate(e=>e.open),false);
   const tableCount=await evidence.locator('tr').count();
   await evidence.locator('summary').click();await evidence.locator('summary').waitFor();assert.equal(await evidence.evaluate(e=>e.open),true);assert.equal(await evidence.locator('tr').count(),tableCount);
