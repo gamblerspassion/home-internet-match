@@ -8,7 +8,7 @@ import {getPhase5CandidatePaths,getPublicationDisposition} from './phase3-dispos
 import {getCityMarket,getNeighborhoodMarket,getZipEvidence,getCommercialProviders,getZipMarket,getStateMarket} from './commercial-market.mjs';
 import {listBaselineHistoricalLocationPaths,listPriorityLocationPaths} from './historical-location-guides.mjs';
 import {listHistoricalEditorialPaths} from './historical-editorial-guides.mjs';
-import {listSupplementalExpansionPaths,getSupplementalExpansionFamily,expansionStateDirectory} from './supplemental-local.mjs';
+import {listBaselineSupplementalExpansionPaths,listViasatExpansionPaths,getSupplementalExpansionFamily,expansionStateDirectory} from './supplemental-local.mjs';
 import {listOriginalProviderReferences} from './original-provider-reference.mjs';
 import {getSupplementalMarket} from './supplemental-market.mjs';
 import {listRecoveredCityPaths} from './recovered-city-shopping.mjs';
@@ -66,7 +66,7 @@ for(const p of listBaselineHistoricalLocationPaths()){if(['INDEX','NOINDEX_FOLLO
 for(const v of listHistoricalEditorialPaths()){if(['INDEX','NOINDEX_FOLLOW','REDIRECT'].includes(decisions.get(v.path)?.decision))throw Error('Legacy editorial collision '+v.path);set(v.path,v.family,v.index?'INDEX':'NOINDEX_FOLLOW','REVIEWED_HISTORICAL_EDUCATIONAL_OR_LOOKUP_GUIDE');}
 // Supplemental publication is a distinct evidence-backed expansion; the nine wired candidate rules are unchanged.
 // Existing historical routes are upgraded in place, never duplicated or mass redirected.
-for(const p of listSupplementalExpansionPaths()){
+for(const p of listBaselineSupplementalExpansionPaths()){
  const old=decisions.get(p),family=getSupplementalExpansionFamily(p);
  if(old?.decision==='INDEX'&&!(old.family==='historical-provider'&&family==='historical-provider'))throw Error('Supplemental index collision '+p);
  if(old?.decision==='REDIRECT'||old?.decision==='WITHHELD')throw Error('Supplemental original hold/redirect collision '+p);
@@ -137,6 +137,24 @@ for(const r of priorityOverlay.redirects){
  if(!/^\d{5}$/.test(zip)||r.from!=='/internet-providers/zip/'+zip||r.to!=='/check-availability/?zip='+zip||r.status!==301||!getZipMarket(zip)||!legacy||!legacy.inLegacyInventory||redirectSources.has(r.from)||(d&&d.decision!=='WITHHELD'))throw Error('Invalid priority ZIP redirect '+r.from);
  if(!['INDEX','NOINDEX_FOLLOW'].includes(decisions.get('/check-availability')?.decision))throw Error('Missing exact lookup destination');
  const updated={...legacy,action:'EXACT_REDIRECT',reason:r.reason,destination:r.to};legacyRows[legacyRows.indexOf(legacy)]=updated;byLegacyPath.set(r.from,updated);approved.push(r);redirectSources.add(r.from);
+}
+// Viasat partner promotion is reviewed separately from the immutable original source ledger.
+for(const p of listViasatExpansionPaths()){
+ const old=decisions.get(p),family=getSupplementalExpansionFamily(p);
+ if(redirectSources.has(p))throw Error('Viasat route would override approved redirect '+p);
+ if(p==='/provider/viasat'){
+  if(old?.family!=='historical-provider-reference'||old.decision!=='NOINDEX_FOLLOW')throw Error('Unexpected Viasat national predecessor');
+ }else{
+  if(old&&old.decision!=='WITHHELD')throw Error('Viasat route collision '+p);
+  const market=p.split('/').at(-1);
+  if(!isIndex('/internet-providers/'+market))throw Error('Missing indexed Viasat parent '+p);
+ }
+ index(p,family,'VIASAT_PARTNER_DIRECT_DECEMBER_2025_FCC_REPORTS');
+ const legacy=byLegacyPath.get(p);
+ if(legacy){
+  const updated={...legacy,action:'RETAIN_INDEXABLE',reason:decisions.get(p).reason,destination:null};
+  legacyRows[legacyRows.indexOf(legacy)]=updated;byLegacyPath.set(p,updated);
+ }
 }
 export function listLegacySeoDispositions(){return legacyRows;}
 export function listProposedRedirects(){return approved;}
