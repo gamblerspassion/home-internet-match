@@ -1,4 +1,5 @@
 ---
+import {providerBrandStyle} from '@lib/him-provider-brand.mjs';
 import {providerHandoffUrl} from '@lib/provider-handoff.mjs';
 import ProviderCityIntelligence from '@components/ProviderCityIntelligence.astro';
 import {providerCityFaqs} from '@lib/provider-city-intelligence.mjs';
@@ -31,7 +32,7 @@ const entry=comparisonRows([p])[0].entry;
 ---
 <Base title={title+' | Plans and availability'} description={'Compare '+p.name+' plans in '+location+'. Check offer conditions and reported service in local ZIP areas.'} schema={generateFAQSchema(faqs)} marketProviders={[p]}>
 <StickyCallBar text={'Check '+p.name+' service in '+location} provider={p.slug}/>
-<section class="section finish-local-provider" style="padding-top:var(--space-xl)"><div class="container">
+<section class="section finish-local-provider him-branded-provider" style={`padding-top:var(--space-xl);${providerBrandStyle(p.slug)}`}><div class="container">
 <Breadcrumb items={[{name:'Internet Providers',url:'/providers'},{name:p.name,url:'/provider/'+p.slug},...(c.m.parent?[{name:c.m.parent.label,url:c.m.parent.path}]:[]),{name:location}]}/>
 {providerCity?<ProviderCitySales provider={p} location={location}/>:<>
 <div class="card provider-hero premium-provider-local finish-local-intro" style="margin-bottom:var(--space-xl);padding:var(--space-xl)"><div class="flex items-center gap-lg flex-wrap provider-identity"><div class="brand-logo-wrap">{p.logo&&<img src={p.logo} alt={p.name+' logo'} width="128" height="96" style="object-fit:contain"/>}</div><div style="flex:1;min-width:0"><h1>{p.name} internet in <span class="gradient-text">{location}</span></h1><p>{c.scope} Confirm service at your address.</p></div></div><div class="local-intro-actions"><a href="#local-plans" class="btn btn-cta">View Plans</a> <a href="#local-markets" class="btn btn-secondary">Compare by ZIP</a></div></div>
