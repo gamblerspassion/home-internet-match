@@ -1,0 +1,28 @@
+name: HIM approved design release guard
+on:
+  push:
+    branches: [him-result-design-2026-12-09]
+    paths: [.github/workflows/him-approved-design-release.yml, qa/him-approved-design-release.test.mjs, src/lib/him-approved-design-release.mjs, src/lib/him-result-design.mjs, src/lib/him-editorial-reference.mjs, src/lib/him-supplemental-editorial-reference.mjs, src/lib/him-national-directory-preview.mjs]
+permissions:
+  contents: read
+jobs:
+  scope:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CI: 'true'
+      HIM_RELEASE_AUTHORIZED: 'false'
+      I4A_RELEASE_AUTHORIZED: 'false'
+      HIM_ORDER_SUBMISSION_ENABLED: 'false'
+      HIM_PRIVATE_PUBLICATION_REHEARSAL: 'false'
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - run: npm run prebuild
+      - run: node --test qa/him-approved-design-release.test.mjs qa/him-result-design-scope.test.mjs
