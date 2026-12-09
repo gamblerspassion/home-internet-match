@@ -4,7 +4,7 @@ import {resultDesignEnabled} from '@lib/him-result-design.mjs';
 import CommerceGraphic from "@components/CommerceGraphic.astro";
 import Base from '@layouts/Base.astro';
 import {listOriginalProviderReferences} from '@lib/original-provider-reference.mjs';
-const originalReferences=listOriginalProviderReferences();
+const originalReferences=listOriginalProviderReferences().filter(r=>r.slug!=='viasat');
 import {listHistoricalEditorialPaths,historicalEditorialGuide} from '@lib/historical-editorial-guides.mjs';
 import {isIndexable} from '@lib/seo-publication.mjs';
 import {getSupplementalExpansionFamily} from '@lib/supplemental-local.mjs';
