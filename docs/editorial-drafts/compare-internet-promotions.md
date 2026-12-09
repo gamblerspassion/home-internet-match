@@ -10,6 +10,8 @@ featured: false
 
 A free month, a gift card and a monthly discount are not equivalent. The best way to compare internet promotions is to translate each benefit into the same period of actual spending and identify the requirements to receive it.
 
+[Shop current internet deals](/deals/) and check the service address before choosing an offer. Use the comparison below to decide which benefit is actually worth taking.
+
 ## Compare the value of four offer types
 
 | Offer | How to value it | What to verify |
