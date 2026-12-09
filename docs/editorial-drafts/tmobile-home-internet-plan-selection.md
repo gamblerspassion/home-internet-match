@@ -10,6 +10,8 @@ featured: false
 
 T-Mobile Home Internet uses a cellular gateway, while T-Mobile Fiber uses a wired optical connection. They are separate residential services with different eligibility, equipment and plan choices. Confirm which service can be ordered at your address before comparing prices.
 
+[Compare T-Mobile Home Internet plans and request service](/provider/tmobile-5g/). The published entry plan starts at $50/mo with AutoPay, before applicable taxes and fees; eligibility varies by address.
+
 ## Compare the three wireless plans
 
 | Wireless plan | Advertised monthly rate | Published typical download range |
@@ -25,6 +27,8 @@ These are published select-market residential rates with AutoPay, before applica
 At the listed rates, moving from Rely to Amplified adds $10 per month, or $120 over 12 months. Moving from Amplified to All-In adds another $120 over 12 months. Both higher tiers list the same typical download range in our dated catalog, so do not assume that moving to All-In guarantees a higher speed than Amplified.
 
 Rely lists a gateway and unlimited data. Amplified lists a premium gateway and unlimited data. All-In lists a premium gateway and additional benefits; confirm exactly which benefits are included and whether you would otherwise pay for them. An upgrade makes financial sense when the features or observed service are worth the difference to your household.
+
+[Choose a T-Mobile Home Internet plan](/provider/tmobile-5g/) once you have identified the features and cost that fit your household.
 
 ## Test where you will use the connection
 
