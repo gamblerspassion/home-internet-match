@@ -8,7 +8,7 @@ import {routeScope} from '../src/lib/geographic-scope.mjs';
 import {technologyPresence} from '../src/lib/him-technology-presence.mjs';
 import {listTemplatePaths} from '../src/lib/template-market.mjs';
 const out='evidence/implemented-preview';mkdirSync(out,{recursive:true});
-const browser=await chromium.launch();const report=[];
+const browser=await chromium.launch();const report=[],mobileCardMeasurements=[];
 const routeFor=(family,preferred)=>{const paths=listTemplatePaths(family);return (paths.find(p=>p===preferred)||paths.find(p=>p.includes('spectrum'))||paths[0])+'/';};
 const westwood=listTemplatePaths('neighborhood').find(p=>/\/oh\/cincinnati-westwood$/.test(p))||listTemplatePaths('neighborhood').find(p=>/\/oh\/.*westwood$/.test(p)&&routeScope(p)?.name==='Westwood');
 const refZip='/internet-providers/zip/45238/';
@@ -77,14 +77,15 @@ for(const [name,path] of routes)for(const width of [320,390,768,1024,1440,1920])
    const capacity=result.width<560?1:result.width<852?2:result.width<1160?3:4;
    assert.deepEqual(result.rows.map(r=>r.count),matchRowSizes(n,capacity),name+' '+width+' '+n+' row balance');
    assert(result.rows.every(r=>Math.abs(r.left-result.left)<2&&Math.abs(r.right-result.right)<2&&r.max-r.min<2),name+' '+width+' '+n+' filled, aligned rows');
+   if(width<=390){const heights=await grid.evaluate(e=>[...e.children].map(x=>Math.round(x.getBoundingClientRect().height)));mobileCardMeasurements.push({name,width,count:n,heights});assert(Math.max(...heights)<=(width===320?250:225),name+' '+width+' '+n+' compact mobile card: '+heights.join(','));}
    const priceFits=await grid.evaluate(e=>[...e.querySelectorAll('.ps-price-value:has(.ps-price-unit),.pc-metric:first-child .pc-metric-value:has(.pc-metric-unit) strong')].every(p=>p.scrollWidth<=p.clientWidth+1));assert(priceFits,name+' '+width+' '+n+' price must remain intact');
-   if([390,1440].includes(width)&&[1,2,3,5,7,8,12].includes(n))await grid.screenshot({path:out+'/'+name+'-'+width+'-layout-'+n+'.png',animations:'disabled',timeout:120000,style:'.site-header,.sticky-cta{visibility:hidden!important}'});
+   if([390,1440].includes(width)&&[1,2,3,4,5,7,8,12].includes(n))await grid.screenshot({path:out+'/'+name+'-'+width+'-layout-'+n+'.png',animations:'disabled',timeout:120000,style:'.site-header,.sticky-cta{visibility:hidden!important}'});
   }
   await grid.evaluate((e,s)=>{e.innerHTML=s.html;e.dataset.matchCount=s.count},source);
  }
  report.push({name,path,width,errors,expanded,closed,...metrics,composition});await page.close();
 }
-}finally{await browser.close();writeFileSync(out+'/report.json',JSON.stringify(report,null,2));}
+}finally{await browser.close();writeFileSync(out+'/report.json',JSON.stringify(report,null,2));writeFileSync(out+'/mobile-card-measurements.json',JSON.stringify(mobileCardMeasurements,null,2));}
 assert.equal(report.length,routes.length*6);
 assert(report.every(x=>x.errors.length===0&&x.scrollWidth<=x.width&&x.robots?.includes('noindex')&&x.candidate===(x.name!=='home')));
 assert(report.filter(x=>['zip-results','availability'].includes(x.name)).every(x=>x.filters===0&&x.matchRows>0&&x.expanded==='true'&&x.closed==='false'&&x.orderLinks.filter(l=>l.provider).every(l=>l.zip==='45238')));
