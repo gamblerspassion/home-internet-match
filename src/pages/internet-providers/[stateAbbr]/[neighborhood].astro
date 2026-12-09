@@ -1,4 +1,6 @@
 ---
+import HimMarketEditorialReference from "@components/HimMarketEditorialReference.astro";
+import {editorialReferenceEnabled} from "@lib/him-editorial-reference.mjs";
 import {resultDesignEnabled} from '@lib/him-result-design.mjs';
 import ResultMatches from '@components/ResultMatches.astro';
 import Base from '@layouts/Base.astro';
@@ -58,6 +60,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
   </>}
   {!(resultDesignEnabled(Astro.url.pathname)&&market.providers.length+supplemental.length>0)&&<AdditionalProviderCards zips={market.zipCodes} location={label} active={[...market.providers,...supplemental].map(p=>p.slug)}/>}
   </GeographicZipOffers>
+{editorialReferenceEnabled(path)?<HimMarketEditorialReference path={path}/>:<>
   {resultDesignEnabled(Astro.url.pathname)&&<GeographicMarketComparison context={context} part="highlights"/>}
   <LocalBroadbandSnapshot path={path} providers={market.providers}/>
   {resultDesignEnabled(Astro.url.pathname)&&<GeographicIntelligence path={path}/>}
@@ -95,6 +98,8 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
     </details>
   </div>
 
+
+</>}
   <div id="faq" class:list={["reveal",resultDesignEnabled(Astro.url.pathname)&&"him-faq-band"]} style="margin-bottom:var(--space-2xl)"><h2>Frequently asked questions — internet in {label}</h2>{faqs.map((faq:any)=><details class="faq-item"><summary class="faq-question">{faq.question}</summary><div class="faq-answer"><div class="faq-answer-inner">{faq.answer}</div></div></details>)}</div>
   <div class="reveal" style="margin-bottom:var(--space-2xl)"><div class="card" style="padding:var(--space-xl)"><h2>Ready to get connected in {name}?</h2><p>Request help confirming service at your address, plan conditions and installation timing.</p><a href="#get-connected" class="btn btn-cta btn-lg">Get connected</a> <a href="/check-availability" class="btn btn-secondary">Check another ZIP</a></div></div>
   <div class="reveal" style="margin-bottom:var(--space-2xl)"><p class="text-sm"><strong>About these listings:</strong> We show wired internet partners with reported ZIP-area service and additional wireless or satellite options for address checks. We may receive compensation when customers order through us. Other providers may serve your home. Prices and service vary by address. <a href="/methodology">Learn how we compare options</a>.</p></div>
