@@ -754,3 +754,7 @@ body#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace[data-him-re
  body#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace[data-him-result-design="candidate"] .him-compact-duel:after{width:28px;height:28px;top:25px}
  body#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace[data-him-result-design="candidate"] .him-legacy-matchup .compare-table :is(th,td){font-size:12px!important;padding:5px!important}
 }
+
+/* Matchup cards must not inherit the general mobile full-width grid rules. */
+body#i4a-marketplace[data-him-result-design="candidate"] .him-matchup-page .him-fight-ring>.card{grid-column:auto!important;width:auto!important;max-width:none!important;justify-self:stretch!important;align-self:stretch!important}
+@media(max-width:760px){body#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace[data-him-result-design="candidate"] .him-matchup-page .him-fight-ring>.card{grid-template-rows:42px minmax(36px,auto) minmax(24px,auto) 1fr auto!important;padding:8px 5px!important}body#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace[data-him-result-design="candidate"] .him-matchup-page .him-fight-ring .stats-bar{margin:4px 0!important}body#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace[data-him-result-design="candidate"] .him-matchup-page .him-fight-ring .stat-item{min-height:43px!important}}
