@@ -4,7 +4,6 @@ import {gunzipSync} from 'node:zlib';
 import {resolve} from 'node:path';
 import {getAssociatedMarket,getStateMarket,getZipEvidence,getCommercialGeography} from './commercial-market.mjs';
 import {supplementalProvider,supplementalOffers} from './supplemental-catalog.mjs';
-import {getPhase5CandidatePaths} from './phase3-dispositions.mjs';
 import {viasatZipEvidence} from './viasat-zip-evidence.mjs';
 import {getSupplementalMask} from './supplemental-market.mjs';
 function read(name){const f=JSON.parse(readFileSync(resolve('src/data/commercial',name),'utf8'));if(f.schema!==2)throw Error('Invalid supplemental evidence');return JSON.parse(gunzipSync(Buffer.from(f.data??f.parts.map(p=>JSON.parse(readFileSync(resolve('src/data/commercial',p),'utf8')).data).join(''),'base64')));}
@@ -24,7 +23,8 @@ let viasatPaths;
 export function listViasatExpansionPaths(){
  if(!viasatPaths){
   const out=new Map([['/provider/viasat','historical-provider']]);
-  const publishedCities=new Set([...getPhase5CandidatePaths('city'),...Object.keys(paths).filter(p=>paths[p]==='city')]);
+  // Existing supplemental provider-city guides already have an accepted general city parent.
+  const publishedCities=new Set(Object.entries(paths).flatMap(([p,f])=>f==='city'?[p]:f==='provider-city'?['/internet-providers/'+p.split('/').at(-1)]:[]));
   for(const [st,[name,slug]] of Object.entries(states)){
    const zips=getCommercialGeography('state',st)?.zips||[];
    if(zips.some(z=>viasatZipEvidence(z)))out.set('/provider/viasat/'+slug,'provider-state');
