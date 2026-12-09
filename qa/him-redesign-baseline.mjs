@@ -1,0 +1,21 @@
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {listRenderablePaths,getSeoDisposition,canonicalFor} from '../src/lib/seo-publication.mjs';
+import {listZipCodes,getZipMarket} from '../src/lib/commercial-market.mjs';
+import {getSupplementalMarket} from '../src/lib/supplemental-market.mjs';
+import {providerHandoffUrl} from '../src/lib/provider-handoff.mjs';
+import {gzipSync} from 'node:zlib';
+mkdirSync('evidence',{recursive:true});
+const hash=b=>createHash('sha256').update(b).digest('hex');
+const pinned=JSON.parse(readFileSync('qa/him-redesign-baseline.json','utf8'));
+for(const f of pinned.files){const b=readFileSync(f.path);const actual=createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');if(actual!==f.sha)throw Error('Baseline source mismatch '+f.path);}
+const routes=[...new Set(listRenderablePaths())].sort().map(path=>({path,canonical:canonicalFor(path),...getSeoDisposition(path)}));
+const counts={};for(const r of routes)counts[r.family+':'+r.decision]=(counts[r.family+':'+r.decision]||0)+1;
+const zipRows=listZipCodes().sort().map(zip=>({zip,wired:getZipMarket(zip),supplemental:getSupplementalMarket([zip])}));
+const catalogHash=hash(JSON.stringify(zipRows));
+const providerSlugs=[...new Set(zipRows.flatMap(z=>[...z.wired.providers,...z.supplemental].map(p=>p.slug)))].sort();
+const handoffs=providerSlugs.map(slug=>({slug,href:providerHandoffUrl(slug)||null}));
+writeFileSync('evidence/route-ledger.json.gz',gzipSync(JSON.stringify(routes)));
+writeFileSync('evidence/zip-market-baseline.json.gz',gzipSync(JSON.stringify(zipRows)));
+writeFileSync('evidence/source-baseline.json',JSON.stringify({commit:pinned.baselineCommit,verifiedFiles:pinned.files.length,routeCount:routes.length,counts,zipCount:zipRows.length,catalogHash,handoffs},null,2));
+console.log(JSON.stringify({verifiedFiles:pinned.files.length,routeCount:routes.length,counts,zipCount:zipRows.length,catalogHash},null,2));
