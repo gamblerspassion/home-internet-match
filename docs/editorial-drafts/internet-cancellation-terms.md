@@ -10,6 +10,8 @@ featured: false
 
 No annual contract can make a plan easier to leave, but it does not mean every cost disappears when you cancel. Compare the service agreement, the promotion and the equipment arrangement separately.
 
+[Compare flexible internet plans](/no-contract-internet/) and [check options near your address](/check-availability/) if you are ready to switch without a long-term commitment.
+
 ## Four different obligations
 
 | Obligation | What it means | Question to ask |
