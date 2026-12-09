@@ -173,7 +173,7 @@ const badgeLabels: Record<string, string> = {
             <span class="badge badge-blue" style="font-size:0.6rem;margin-bottom:8px;">Most Popular</span>
           )}
           <div class="pc-modal-plan-name">{plan.name}</div>
-          <div class="pc-modal-plan-speed">{offerDownloadLabel(plan)+(plan.speedEvidence?.kind==='network-baseline'?' network baseline':plan.speedEvidence?' typical':'')}</div>
+          <div class="pc-modal-plan-speed">{offerDownloadLabel(plan)+(plan.speedEvidence?.kind==='network-baseline'?' burst speed':plan.speedEvidence?' typical':'')}</div>
           {offerUploadLabel(plan)&&<div class="pc-plan-upload">{offerUploadLabel(plan)} {plan.speedEvidence?'typical ':''}upload</div>}
           <div class="pc-modal-price-block">
           {plan.pricePrefix && <div style="font-size:var(--text-xs);color:var(--text-tertiary);">{plan.pricePrefix}</div>}
@@ -206,8 +206,8 @@ const badgeLabels: Record<string, string> = {
     {provider.plans.map((plan, i) => (
       <div class={`plan-card ${!provider.marketEvidence && i === Math.floor(provider.plans.length / 2) ? 'plan-card--featured gradient-border' : ''}`}>
         <div class="plan-name">{plan.name}</div>
-        <div class="plan-speed-block"><div class="plan-speed">{offerDownloadLabel(plan)+(plan.speedEvidence?.kind==='network-baseline'?' network baseline':plan.speedEvidence?' typical':'')}</div>
-        <div class="plan-speed-unit">download speed</div></div>
+        <div class="plan-speed-block"><div class="plan-speed">{offerDownloadLabel(plan)+(plan.speedEvidence?.kind==='network-baseline'?' burst speed':plan.speedEvidence?' typical':'')}</div>
+        <div class="plan-speed-unit">{plan.speedEvidence?.kind==='network-baseline'?'Maximum burst':'download speed'}</div></div>
         <div class="plan-rate-block">{plan.pricePrefix && <div style="font-size:var(--text-xs);color:var(--text-tertiary);margin-top:var(--space-sm);">{plan.pricePrefix}</div>}
         <div class="plan-price">
           {planPrice(plan)} {plan.promoPrice!=null&&<span>/mo</span>}
