@@ -46,5 +46,6 @@ try{
  writeFileSync(out+'/content-delta.json',JSON.stringify({references:report,summary:{pages:report.length,lostGeographicDestinations:report.reduce((n,r)=>n+r.lostGeographicDestinations.length,0),unresolvedAdded:report.reduce((n,r)=>n+r.unresolvedAdded.length,0),changedRows:report.reduce((n,r)=>n+r.changedRows.length,0)}},null,2));
 }
 assert(report.every(r=>r.unresolvedAdded.length===0),'New internal destinations must resolve. See content delta.');
+assert(report.every(r=>r.lostGeographicDestinations.length===0),'Previously linked geographic destinations must remain accessible. See content delta.');
 // Changed table structure is not a proof of evidence loss. Require editorial review of changed rows
 // and removed contextual links before any reference expansion or production promotion.
