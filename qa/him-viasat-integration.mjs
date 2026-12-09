@@ -11,6 +11,7 @@ import {providerCitySales} from '../src/lib/provider-city-sales.mjs';
 import {routeScope} from '../src/lib/geographic-scope.mjs';
 import {supplementalEditorialEnabled} from '../src/lib/him-supplemental-editorial-reference.mjs';
 import {toSignupCatalog} from '../src/lib/market-view.mjs';
+import {offerDownloadLabel,offerDownloadBasis} from '../src/lib/offer-speed.mjs';
 import {providerHandoffUrl} from '../src/lib/provider-handoff.mjs';
 import {checkMarketSelection} from '../src/lib/client/checkout-selection.mjs';
 import {lookupZip,setMarketOrderAction} from '../src/lib/client/static-market.mjs';
@@ -23,6 +24,8 @@ assert.deepEqual(supplementalOffers().map(p=>p.slug),['viasat','att-air','tmobil
 assert.deepEqual(v.offers.map(o=>[o.name,o.monthlyPrice,o.regularPrice,o.contract]),[['Essentials',39.99,69.99,'24-month agreement'],['Unleashed',69.99,99.99,'No long-term contract'],['Unleashed Max',109.99,179.99,'No long-term contract']]);
 assert(v.offers.every(o=>o.speedEvidence?.kind==='network-baseline'&&o.speedEvidence.maxMbps===80&&o.downloadMbps===null&&o.priceNote.includes('equipment lease')&&o.priceNote.includes('temporary bursts')));
 assert.deepEqual(v.offers.map(o=>o.speedEvidence.burstMbps),[150,180,200]);
+assert.deepEqual(v.offers.map(offerDownloadLabel),['Up to 150 Mbps','Up to 180 Mbps','Up to 200 Mbps']);
+assert(v.offers.every(o=>offerDownloadBasis(o)==='Burst speed'));
 assert.equal(v.startingPriceNote,v.offers[0].priceNote);assert(existsSync('public'+v.logo));
 assert.equal(providerHandoffUrl('viasat'),null);assert(!requiresProviderSsn('viasat'));assert(providerHandoffUrl('starlink'));
 assert.equal(toSignupCatalog(supplementalOffers()).find(p=>p.slug==='viasat').plans.length,3);
