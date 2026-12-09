@@ -779,3 +779,10 @@ body#i4a-marketplace[data-him-result-design="candidate"] .him-fight-ring .him-du
 body#i4a-marketplace[data-him-result-design="candidate"] .him-fight-ring .him-duel-value{font-size:clamp(17px,2.4vw,29px);font-weight:850;line-height:1.13;letter-spacing:-.025em;color:var(--corner)!important;white-space:nowrap;font-variant-numeric:tabular-nums}
 body#i4a-marketplace[data-him-result-design="candidate"] .him-fight-ring .him-duel-label{font-size:12px;line-height:1.2;color:#34445a;white-space:normal;overflow-wrap:normal}
 @media(max-width:760px){body#i4a-marketplace[data-him-result-design="candidate"] .him-fight-ring .him-duel-stats{gap:4px!important;margin:4px 0!important;grid-auto-rows:minmax(43px,auto)}body#i4a-marketplace[data-him-result-design="candidate"] .him-fight-ring .him-duel-fact{padding:4px 2px}body#i4a-marketplace[data-him-result-design="candidate"] .him-fight-ring .him-duel-value{font-size:clamp(15px,4.4vw,20px)}body#i4a-marketplace[data-him-result-design="candidate"] .him-fight-ring .him-duel-label{font-size:11px}}
+
+/* Keep long provider names intact on the smallest screens. */
+@media(max-width:360px){
+ body#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace[data-him-result-design="candidate"] .him-matchup-page .him-fight-ring>.card h2{font-size:15px!important;line-height:1.18!important;letter-spacing:-.035em!important;overflow-wrap:normal!important;word-break:normal!important;text-wrap:balance}
+ body#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace[data-him-result-design="candidate"] .him-matchup-page .him-fight-ring>.card{grid-template-rows:42px minmax(28px,auto) minmax(21px,auto) 1fr auto!important}
+ body#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace[data-him-result-design="candidate"] .him-matchup-page .him-fight-ring{padding-block:8px!important;gap:10px!important}
+}
