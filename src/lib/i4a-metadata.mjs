@@ -119,7 +119,7 @@ Object.assign(staticPages,{
  '/quiz':['Stop Paying for Speed You Don’t Need — Internet Quiz','Find your recommended internet speed based on your household, devices and budget. Take the quick quiz and compare matching plans.'],
  '/coverage-map':['Who Offers Internet Near You? See the Coverage Map','Explore reported internet provider coverage by state. Choose a provider, view its footprint and check your ZIP for local plans.'],
  '/bill-analyzer':['Paying Too Much for Internet? Compare Your Bill','Enter your monthly internet bill, speed and ZIP to compare local advertised rates. See what a comparable plan could cost.'],
- '/speed-test':['Internet Speed Test — Getting What You Pay For?','Test your download and upload speeds. See how your connection performs and explore internet plans that fit your household.'],
+ '/speed-test':['Free Internet Speed Test — Measure Your Connection','Measure download, upload, ping and jitter. Compare wired and Wi-Fi results, understand the numbers and find a plan that fits your household.'],
  '/internet-affordability-index':['Where Is Internet Cheapest in America?','Explore the Home Internet Match affordability index and compare published internet prices across regions. See how local choices affect cost.'],
  '/internet-monopoly-report':['How Much Internet Choice Do Americans Really Have?','See how internet provider choice differs across local broadband markets. Explore reported network competition and find local plans.'],
  '/bill-shock':['Internet Bill Shock? See How to Compare Your Rate','Understand introductory pricing, recurring charges and plan terms. Compare your current internet bill with advertised rates.'],
