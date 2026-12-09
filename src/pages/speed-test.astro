@@ -9,7 +9,7 @@ const year = new Date().getFullYear();
 const speedTestFaqs = [
   {
     question: 'How accurate is this internet speed test?',
-    answer: 'This free speed test measures real throughput against high-capacity CDN endpoints. It tests download speed, upload speed, ping latency, and jitter in your actual network conditions — giving you a practical picture of your internet connection speed right now.',
+    answer: 'This browser test uses actual transfers to Cloudflare endpoints. It measures download, upload, HTTP round-trip latency and jitter from the device you are using. Results are a snapshot of that connection, not a certification of the provider’s line speed.',
   },
   {
     question: 'What is a good internet speed for home use?',
@@ -17,7 +17,7 @@ const speedTestFaqs = [
   },
   {
     question: 'Why is my WiFi speed slower than my plan speed?',
-    answer: 'WiFi speed tests often show lower results due to router distance, interference from walls and appliances, outdated router hardware, network congestion during peak hours, and the number of connected devices. Run an ethernet speed test for your true line speed.',
+    answer: 'WiFi speed tests often show lower results due to router distance, interference from walls and appliances, outdated router hardware, network congestion during peak hours, and the number of connected devices. Compare with a wired Ethernet test to reduce Wi-Fi effects; the result still includes device and network-path limitations.',
   },
   {
     question: 'What should I do if my internet speed is slow?',
@@ -29,23 +29,23 @@ const speedTestFaqs = [
   },
   {
     question: 'What is ping and why does it matter?',
-    answer: 'Ping (latency) measures how fast data makes a round trip between your device and a server, in milliseconds. Low ping (under 20ms) is critical for online gaming, video calls, and real-time apps. High ping causes lag and delays even with fast download speeds.',
+    answer: 'Ping (latency) measures how fast data makes a round trip between your device and a server, in milliseconds. Lower response times generally help real-time activities. The test measures HTTP request timing to an endpoint, not latency to your specific game or meeting server.',
   },
   {
     question: 'What is jitter and how does it affect my connection?',
-    answer: 'Jitter measures the variation in ping over time. High jitter (above 15ms) means your connection is unstable — causing choppy video calls, gaming lag spikes, and buffering even when average speeds look fine. Fiber internet typically has the lowest jitter.',
+    answer: 'Jitter measures the variation in ping over time. Large or repeated variations can affect calls and gaming even when download speed is adequate. Compare several runs and check the application itself before diagnosing a fault.',
   },
   {
     question: 'Why is my upload speed so much slower than download?',
-    answer: 'Cable internet (Xfinity, Spectrum, Cox) uses asymmetric technology that prioritizes download bandwidth. Upload speeds are typically 5-10x slower. If you need strong upload for video calls, cloud backups, or streaming, fiber internet offers symmetrical speeds.',
+    answer: 'Some cable, DSL and wireless plans have lower upload than download rates. Many fiber plans offer matching speeds, but tiers differ. Compare your measured upload with the actual plan and broadband label.',
   },
   {
     question: 'Is my ISP throttling my internet speed?',
-    answer: 'Run speed tests at different times and on different content types. If speeds drop consistently during peak hours or on specific services, throttling may be occurring. A VPN test can help confirm. If throttled, switching to a fiber provider often eliminates the issue.',
+    answer: 'A slow test alone cannot establish intentional throttling. Congestion, Wi-Fi, routing, application servers and plan terms can all affect results. Record the pattern, check your provider’s network-management policy and contact support.',
   },
   {
     question: 'How often should I run a speed test?',
-    answer: 'Test your internet speed at least once a month, at different times of day (morning, evening, weekend). This builds a history that reveals patterns like peak-hour congestion, letting you hold your ISP accountable or find a better provider.',
+    answer: 'Test when service feels slow, after changing equipment or after a plan change. Record results at different times using the same device and connection method so the comparison is meaningful.',
   },
   {
     question: 'Can I use this speed test on my phone or tablet?',
@@ -53,15 +53,15 @@ const speedTestFaqs = [
   },
   {
     question: 'What is the difference between Mbps and MBps?',
-    answer: 'Mbps (megabits per second) is how ISPs advertise speeds. MBps (megabytes per second) is 8x smaller — it is how file downloads are measured. A 100 Mbps connection downloads at about 12.5 MBps in ideal conditions.',
+    answer: 'Mbps (megabits per second) is how ISPs advertise speeds. One byte contains eight bits. File downloads may be displayed in MB/s (megabytes per second). A 100 Mbps connection downloads at about 12.5 MBps in ideal conditions.',
   },
 ];
 
 const howToSteps = [
   { name: 'Close background applications', text: 'Shut down streaming, downloads, cloud syncing, and other bandwidth-heavy apps on all devices to get the cleanest measurement of your internet connection speed.' },
-  { name: 'Connect via ethernet if possible', text: 'A wired ethernet connection gives you the most accurate speed test by eliminating WiFi variables. If testing WiFi, stand near your router for baseline results.' },
+  { name: 'Connect via ethernet if possible', text: 'Use Ethernet to reduce Wi-Fi variables. If testing wirelessly, compare a result near the router with a result where you normally use the device.' },
   { name: 'Click Start Speed Test', text: 'Press the Start button above. The test automatically measures download speed, upload speed, ping latency, and jitter using real data transfers to high-capacity servers.' },
-  { name: 'Review your results', text: 'Compare your measured download and upload speeds against your ISP plan. Check ping and jitter for connection quality. Our analysis highlights exactly where your connection falls short.' },
+  { name: 'Review your results', text: 'Compare your measured download and upload speeds against your ISP plan. Check ping and jitter for connection quality. Use the measurements as clues, then confirm your plan’s expected performance and repeat the test if needed.' },
   { name: 'Take action on your results', text: 'If speeds are below your plan, troubleshoot or contact your ISP. Use our provider comparison to find faster, more affordable internet options available at your address.' },
 ];
 
@@ -80,8 +80,8 @@ const webAppSchema = {
 const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
 ---
 <Base
-  title="Free Internet Speed Test — Check Speed, Ping & Jitter"
-  description="Test your download speed, upload speed, ping & jitter in seconds. See if your ISP delivers what you pay for — then compare faster plans at your address."
+  title="Free Internet Speed Test — Measure Your Connection"
+  description="Measure download, upload, ping and jitter. Compare a wired test with Wi-Fi, understand your results and find internet plans that fit your home."
   schema={[
     generateBreadcrumbSchema([{ name: 'Home', url: 'https://homeinternetmatch.com' }, { name: 'Speed Test', url: 'https://homeinternetmatch.com/speed-test' }]),
     generateFAQSchema(speedTestFaqs),
@@ -95,7 +95,7 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
     <div class="container container--wide">
       <Breadcrumb items={[{ name: 'Speed Test' }]} />
 
-      <div class="st-workspace"><header class="st-page-header"><h1>Internet speed test</h1><p class="st-subtitle">Measure your connection’s download speed, upload speed, ping and jitter.</p><dl class="st-metric-guide"><div><dt>Download</dt><dd>Streaming, browsing and downloads</dd></div><div><dt>Upload</dt><dd>Video calls and sending files</dd></div><div><dt>Ping</dt><dd>Response time in milliseconds</dd></div><div><dt>Jitter</dt><dd>Variation in response time</dd></div></dl><p class="st-test-note">For a representative result, pause other downloads and streams before testing.</p></header>
+      <div class="st-workspace"><header class="st-page-header"><h1>Internet speed test</h1><p class="st-subtitle">Check download, upload, response time and connection consistency before deciding whether to upgrade.</p><dl class="st-metric-guide"><div><dt>Download</dt><dd>Streaming, browsing and downloads</dd></div><div><dt>Upload</dt><dd>Video calls and sending files</dd></div><div><dt>Ping</dt><dd>Response time in milliseconds</dd></div><div><dt>Jitter</dt><dd>Variation in response time</dd></div></dl><p class="st-test-note">For a representative result, pause other downloads and streams before testing.</p></header>
       <div class="st-test-shell" style="margin-top: var(--space-lg);">
         <div class="st-panel">
           <div class="st-panel-bg" aria-hidden="true"></div>
@@ -297,15 +297,15 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
       <div class="grid grid-3 st-explainer-grid">
           <div>
             <h4>Download Speed Test</h4>
-            <p>Measures how fast data reaches your device by downloading progressively larger files (100 KB to 35 MB). Your ISP advertises this number — we check if they deliver it. A good download speed is 100+ Mbps for modern households.</p>
+            <p>Measures how fast data reaches your device by downloading progressively larger files (100 KB to 35 MB). Compare the measurement with the speed on your own plan. A faster tier is useful only if your household needs more capacity.</p>
           </div>
           <div>
             <h4>Upload Speed Test</h4>
-            <p>Measures outgoing bandwidth by sending real data packets to a remote server. Upload speed matters for Zoom calls, cloud backups, and streaming. Cable internet often delivers upload speeds 5-10× slower than download.</p>
+            <p>Measures outgoing bandwidth by sending real data packets to a remote server. Upload speed matters for Zoom calls, cloud backups, and streaming. Check upload separately from download, especially for video meetings and file transfers.</p>
           </div>
           <div>
             <h4>Ping, Jitter & Latency Test</h4>
-            <p>Ping measures round-trip time in milliseconds. Jitter measures variation between pings. Both determine whether gaming, video calls, and real-time apps feel smooth or laggy. Fiber has the lowest latency.</p>
+            <p>Ping measures round-trip time in milliseconds. Jitter measures variation between pings. Both determine whether gaming, video calls, and real-time apps feel smooth or laggy. The distance and route to a destination also influence response time.</p>
           </div>
         </div>
         <div class="st-howto-steps">
@@ -324,7 +324,7 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
   <section id="speed-needs" class="st-content-section">
     <div class="container container--narrow">
       <h2>What Internet Speed Do You Actually Need?</h2>
-      <p class="st-section-intro">Your ideal speed depends on how many people and devices share your connection. The averages below reflect real-world usage — not the marketing numbers ISPs put on a billboard. Use the speed test above to see where you stand.</p>
+      <p class="st-section-intro">Your ideal speed depends on how many people and devices share your connection. The tiers below are illustrative shopping starting points, not measured household averages or universal requirements. Use the speed test above to see where you stand.</p>
         <div class="speed-guide-visual" aria-label="Example download speed tiers"><div><strong>25 Mbps</strong><span style="--tier-width:2.5%"></span><small>Everyday browsing</small></div><div><strong>100 Mbps</strong><span style="--tier-width:10%"></span><small>Streaming and video calls</small></div><div><strong>300 Mbps</strong><span style="--tier-width:30%"></span><small>Multiple connected devices</small></div><div><strong>1 Gbps</strong><span style="--tier-width:100%"></span><small>Large downloads and busy homes</small></div><p>Illustrative plan tiers; household requirements depend on simultaneous use and upload needs.</p></div>
         <div class="grid grid-2">
           <div class="card">
@@ -349,7 +349,7 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
               <span class="badge badge-purple">300+ Mbps</span>
               <span class="text-sm text-secondary">Multiple gamers, Zoom + streaming at same time</span>
             </div>
-            <p class="text-xs text-tertiary" style="margin-top:var(--space-sm);">Most homes with remote workers should target this tier.</p>
+            <p class="text-xs text-tertiary" style="margin-top:var(--space-sm);">A home office may need better upload or stability rather than a higher download tier.</p>
           </div>
           <div class="card">
             <h4 style="margin-bottom:var(--space-md);">Heavy Usage (5+ people)</h4>
@@ -361,7 +361,7 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
               <span class="badge badge-amber">1 Gbps+</span>
               <span class="text-sm text-secondary">Gigabit for power users, content creators, large families</span>
             </div>
-            <p class="text-xs text-tertiary" style="margin-top:var(--space-sm);">Gigabit fiber is increasingly the sweet spot for heavy households.</p>
+            <p class="text-xs text-tertiary" style="margin-top:var(--space-sm);">Gigabit can shorten large transfers when the device, router and remote server support it.</p>
           </div>
           <div class="card">
             <h4 style="margin-bottom:var(--space-md);">Upload Speed Needs</h4>
@@ -373,7 +373,7 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
               <span class="badge badge-blue">50-100+ Mbps</span>
               <span class="text-sm text-secondary">Live streaming (Twitch/YouTube), large file uploads</span>
             </div>
-            <p class="text-xs text-tertiary" style="margin-top:var(--space-sm);">Cable gives poor upload. Fiber gives symmetrical upload and download.</p>
+            <p class="text-xs text-tertiary" style="margin-top:var(--space-sm);">Compare the actual upload tier: some cable networks support improved upload, while many fiber tiers are symmetrical.</p>
           </div>
         </div>
         <div class="card text-center st-plan-cta">
@@ -386,7 +386,7 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
   <section id="connection-types" class="st-content-section">
     <div class="container container--narrow">
       <h2>Internet Speed by Connection Type</h2>
-      <p class="st-section-intro">Not all internet connections are equal. The type of infrastructure your ISP uses directly determines your speed, latency, reliability, and upload performance. Here is how the major connection types compare in a real-world speed test.</p>
+      <p class="st-section-intro">Not all internet connections are equal. The type of infrastructure your ISP uses directly determines your speed, latency, reliability, and upload performance. The examples below describe connection characteristics; they are not results collected from customers.</p>
         <div class="st-conn-table-wrap">
           <table class="st-conn-table">
             <thead>
@@ -401,50 +401,50 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
             <tbody>
               <tr>
                 <td><strong>Fiber</strong></td>
-                <td>300 Mbps – 10 Gbps</td>
-                <td>300 Mbps – 10 Gbps (symmetrical)</td>
-                <td>1 – 8 ms</td>
-                <td>Everything — gaming, WFH, streaming, smart homes</td>
+                <td>Check advertised tier</td>
+                <td>Often symmetrical; check plan</td>
+                <td>Often low; route-dependent</td>
+                <td>Large transfers, calls, gaming</td>
               </tr>
               <tr>
                 <td><strong>Cable</strong></td>
-                <td>50 – 1,200 Mbps</td>
-                <td>5 – 50 Mbps (asymmetric)</td>
-                <td>10 – 30 ms</td>
-                <td>Streaming, general browsing — weak upload</td>
+                <td>Check advertised tier</td>
+                <td>Varies by network and tier</td>
+                <td>Route and load dependent</td>
+                <td>Streaming and general household use</td>
               </tr>
               <tr>
                 <td><strong>5G Home Internet</strong></td>
-                <td>50 – 300 Mbps</td>
-                <td>10 – 50 Mbps</td>
-                <td>20 – 50 ms</td>
-                <td>Areas without wired options, secondary connections</td>
+                <td>Provider-specific ranges</td>
+                <td>Signal and load dependent</td>
+                <td>Signal and route dependent</td>
+                <td>Eligible homes without a new wired drop</td>
               </tr>
               <tr>
                 <td><strong>DSL</strong></td>
-                <td>5 – 100 Mbps</td>
-                <td>1 – 10 Mbps</td>
-                <td>20 – 60 ms</td>
-                <td>Light use only — outdated technology</td>
+                <td>Line-dependent</td>
+                <td>Line-dependent</td>
+                <td>Route-dependent</td>
+                <td>Where faster service is unavailable</td>
               </tr>
               <tr>
                 <td><strong>Fixed Wireless</strong></td>
-                <td>25 – 100 Mbps</td>
-                <td>3 – 20 Mbps</td>
-                <td>25 – 60 ms</td>
-                <td>Rural areas without cable or fiber</td>
+                <td>Provider-specific tier</td>
+                <td>Network-dependent</td>
+                <td>Signal and route dependent</td>
+                <td>Rural and suburban homes</td>
               </tr>
               <tr>
-                <td><strong>Satellite (Starlink)</strong></td>
-                <td>25 – 220 Mbps</td>
-                <td>5 – 20 Mbps</td>
-                <td>25 – 60 ms (LEO) / 600+ ms (geo)</td>
-                <td>Remote areas — only option for some locations</td>
+                <td><strong>Satellite</strong></td>
+                <td>Viasat up to 150–200 Mbps burst; other plans vary</td>
+                <td>Check plan terms</td>
+                <td>Orbit, route and load dependent</td>
+                <td>Remote homes; check sky view and capacity</td>
               </tr>
             </tbody>
           </table>
         </div>
-        <p class="st-bottom-line"><strong>Bottom line:</strong> If fiber internet is available at your address, it's almost always the best choice for speed, upload performance, latency, and reliability. Run a <a href="#start-test">fiber speed test</a> above to see how your current connection compares.</p>
+        <p class="st-bottom-line"><strong>Bottom line:</strong> Compare the plans actually offered at your address, including upload, monthly cost and installation. For satellite, see <a href="/provider/viasat/">Viasat plans</a> and <a href="/provider/starlink/">Starlink plans</a>. Maximum Viasat burst speeds are temporary, not guaranteed sustained speeds.</p>
     </div>
   </section>
 
@@ -455,11 +455,11 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
       <div class="grid grid-3 st-factor-grid">
           <div class="card st-factor-card">
             <h4>WiFi vs. Ethernet</h4>
-            <p class="text-sm text-secondary">WiFi speed tests will almost always be slower than wired tests. WiFi signals weaken through walls, are affected by interference from microwaves and Bluetooth devices, and slow down with distance from your router. For a true bandwidth test, plug in via ethernet.</p>
+            <p class="text-sm text-secondary">A wireless test measures the Wi-Fi link as well as the internet connection. WiFi signals weaken through walls, are affected by interference from microwaves and Bluetooth devices, and slow down with distance from your router. Use Ethernet to reduce local wireless interference.</p>
           </div>
           <div class="card st-factor-card">
             <h4>Router Age & Quality</h4>
-            <p class="text-sm text-secondary">An older router may cap your WiFi speed well below what your ISP delivers. WiFi 5 routers max out around 800 Mbps in practice; WiFi 6E routers handle multi-gigabit speeds. If your router speed test shows poor results, upgrading hardware can help.</p>
+            <p class="text-sm text-secondary">An older router may cap your WiFi speed well below what your ISP delivers. Check the Ethernet port rating, device Wi-Fi capabilities and link conditions before buying new hardware.</p>
           </div>
           <div class="card st-factor-card">
             <h4>Network Congestion</h4>
@@ -467,7 +467,7 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
           </div>
           <div class="card st-factor-card">
             <h4>Number of Devices</h4>
-            <p class="text-sm text-secondary">Every connected device shares your bandwidth. A typical household has 8-12 devices online simultaneously — TVs, phones, laptops, tablets, smart speakers, security cameras. More devices = less speed per device in your network speed test.</p>
+            <p class="text-sm text-secondary">Every connected device shares your bandwidth. Only devices actively sending or receiving data consume substantial bandwidth. Pause large transfers and compare the result.</p>
           </div>
           <div class="card st-factor-card">
             <h4>Background Activity</h4>
@@ -475,7 +475,7 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
           </div>
           <div class="card st-factor-card">
             <h4>ISP Throttling</h4>
-            <p class="text-sm text-secondary">Some providers intentionally slow certain types of traffic (streaming, gaming, VPN) during peak times. If your speed test shows fast results but Netflix buffers, throttling may be the cause. <a href="#isp-throttling">Learn more below</a>.</p>
+            <p class="text-sm text-secondary">A difference between a speed test and an application does not establish throttling. Check Wi-Fi, congestion, the application and plan policies. <a href="#isp-throttling">Learn more below</a>.</p>
           </div>
         </div>
     </div>
@@ -488,11 +488,11 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
       <div class="grid grid-2 st-tip-grid">
           <div class="card st-tip-card">
             <h4>1. Restart Your Modem & Router</h4>
-            <p class="text-sm text-secondary">Unplug both for 30 seconds, then reconnect modem first, wait 2 minutes, then router. This clears memory leaks and re-establishes your connection. It fixes slow WiFi speed more often than you'd think.</p>
+            <p class="text-sm text-secondary">Unplug both for 30 seconds, then reconnect modem first, wait 2 minutes, then router. This can re-establish the connection and clear temporary equipment issues.</p>
           </div>
           <div class="card st-tip-card">
             <h4>2. Optimize Router Placement</h4>
-            <p class="text-sm text-secondary">Place your router centrally, elevated, away from walls and metal objects. Avoid placing it near microwaves, baby monitors, or cordless phones. Router placement is the #1 factor in WiFi speed test performance.</p>
+            <p class="text-sm text-secondary">Place your router centrally, elevated, away from walls and metal objects. Avoid placing it near microwaves, baby monitors, or cordless phones. Compare results near the router and in the room where you need coverage.</p>
           </div>
           <div class="card st-tip-card">
             <h4>3. Switch to 5 GHz WiFi Band</h4>
@@ -504,7 +504,7 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
           </div>
           <div class="card st-tip-card">
             <h4>5. Use a Mesh WiFi System</h4>
-            <p class="text-sm text-secondary">If your home is larger than 1,500 sq ft, a single router may not cover it. A mesh WiFi system (like Eero, Google Nest WiFi, or Orbi) eliminates dead zones and gives consistent network speed throughout your home.</p>
+            <p class="text-sm text-secondary">Home layout and building materials affect coverage. Mesh access points or wired access points can help; test placement and backhaul before purchasing.</p>
           </div>
           <div class="card st-tip-card">
             <h4>6. Upgrade Your Internet Plan</h4>
@@ -518,8 +518,8 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
     <div class="container container--narrow">
       <div class="st-throttle-card">
         <h2>Is Your ISP Throttling Your Internet Speed?</h2>
-        <p class="st-section-intro">Internet throttling is when your ISP intentionally slows your connection — often during peak hours, or when you're streaming, gaming, or torrenting. It's more common than most people realize and it's a major reason speed test results don't match real-world performance.</p>
-        <h4>Signs Your ISP May Be Throttling You</h4>
+        <p class="st-section-intro">Intentional traffic management differs from ordinary congestion or a slow device. Speed tests can identify patterns, but cannot establish a provider’s motive or policy by themselves.</p>
+        <h4>Patterns Worth Investigating</h4>
           <ul class="st-throttle-list">
             <li>Your speed test shows fast results, but Netflix, YouTube, or Twitch buffer frequently</li>
             <li>Internet slows down at the same time every evening (peak-hour congestion)</li>
@@ -527,15 +527,15 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
             <li>Upload speed is extremely slow compared to download (beyond normal cable asymmetry)</li>
             <li>Gaming ping spikes at certain times but your internet speed test looks fine</li>
           </ul>
-        <h4>How to Test for ISP Throttling</h4>
+        <h4>How to Document a Performance Problem</h4>
           <ol class="st-throttle-steps">
             <li><strong>Run this speed test</strong> — Note your baseline download, upload, and ping results.</li>
-            <li><strong>Run a VPN speed test</strong> — Connect to a VPN and run the test again. If speeds are significantly faster through a VPN, your ISP may be throttling specific traffic types.</li>
-            <li><strong>Test at different times</strong> — Compare morning vs. evening results. A large gap suggests network congestion or deliberate throttling.</li>
-            <li><strong>Check specific services</strong> — If streaming is slow but speed tests look fine, your ISP may be selectively throttling video traffic.</li>
+            <li><strong>Run a VPN speed test</strong> — Connect to a VPN and run the test again. A VPN changes routing and adds overhead; differences are clues, not proof of throttling.</li>
+            <li><strong>Test at different times</strong> — Compare morning vs. evening results. A large gap may indicate changing demand or network conditions.</li>
+            <li><strong>Check specific services</strong> — Compare the affected app on another device or connection and check its own service status.</li>
           </ol>
           <div class="st-throttle-cta">
-            <p class="st-throttle-cta-title">Tired of being throttled?</p>
+            <p class="st-throttle-cta-title">Still seeing poor performance?</p>
             <p class="text-sm text-secondary">If your connection is consistently slow, compare faster internet plans available in your ZIP.</p>
             <div class="st-throttle-cta-actions">
               <a href="/check-availability" class="btn btn-primary">Find Fiber at My Address</a>
@@ -566,43 +566,43 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
       <div class="grid grid-2 st-provider-grid">
           <div class="card st-prov-card">
             <h4>Xfinity / Comcast Speed Test</h4>
-            <p class="text-sm text-secondary">Xfinity uses DOCSIS cable technology. Typical download: 75-1,200 Mbps. Upload is usually 5-35 Mbps. If your Xfinity speed test shows lower than your plan, check for congestion during peak hours — cable is shared bandwidth.</p>
+            <p class="text-sm text-secondary">Compare your measured upload and download with the Xfinity plan on your bill. Test with Ethernet before investigating a Wi-Fi bottleneck. <a href="/provider/xfinity/">View Xfinity plans.</a></p>
           </div>
           <div class="card st-prov-card">
             <h4>Spectrum / Charter Speed Test</h4>
-            <p class="text-sm text-secondary">Spectrum offers 300-1,000 Mbps download on cable. No data caps. If your Spectrum speed test is below 250 Mbps, router placement or congestion may be the issue. Upload maxes at 35 Mbps on most plans.</p>
+            <p class="text-sm text-secondary">Use your actual Spectrum tier and check whether your network offers enhanced upload. A result from one device does not establish your entire connection’s capacity. <a href="/provider/spectrum/">View Spectrum plans.</a></p>
           </div>
           <div class="card st-prov-card">
             <h4>AT&T / AT&T Fiber Speed Test</h4>
-            <p class="text-sm text-secondary">AT&T offers both DSL (legacy) and fiber. AT&T Fiber delivers symmetrical speeds up to 5 Gbps. Your speed test alone cannot identify which network serves your home.</p>
+            <p class="text-sm text-secondary">AT&T has different connection types. The test cannot identify your service technology; use your bill and address-specific plan details. <a href="/provider/att-fiber/">Compare fiber</a> or <a href="/provider/att-air/">Internet Air</a>.</p>
           </div>
           <div class="card st-prov-card">
             <h4>Verizon 5G Home Internet Speed Test</h4>
-            <p class="text-sm text-secondary">Verizon 5G Home Internet delivers wireless broadband via Verizon's 5G Ultra Wideband and LTE networks. Typical speeds range 85–300 Mbps on the base plan, up to 1 Gbps on Plus/Ultimate. If results are consistently below 50 Mbps, try repositioning your gateway near a window or to a higher floor for a stronger 5G signal.</p>
+            <p class="text-sm text-secondary">For Verizon wireless service, compare gateway placement and results at different times. For Fios, use Ethernet to reduce Wi-Fi limitations. <a href="/provider/verizon-fios/">Compare Fios plans.</a></p>
           </div>
           <div class="card st-prov-card">
             <h4>Cox Internet Speed Test</h4>
-            <p class="text-sm text-secondary">Cox uses cable with download speeds from 50 to 2,000 Mbps. Like all cable, upload is limited (10-100 Mbps). Cox also has data caps in most markets. Run a Cox speed test to verify you're getting your plan speed.</p>
+            <p class="text-sm text-secondary">Compare the actual Cox download and upload rates on your broadband label. Check equipment and local network conditions before changing plans.</p>
           </div>
           <div class="card st-prov-card">
             <h4>Frontier / Frontier Fiber Speed Test</h4>
-            <p class="text-sm text-secondary">Frontier offers both legacy DSL and expanding fiber (up to 5 Gbps symmetrical). If your Frontier speed test shows under 50 Mbps, check fiber availability — Frontier is aggressively rolling out fiber in 2025-2026.</p>
+            <p class="text-sm text-secondary">Confirm whether the address has Frontier fiber or an older connection. Compare actual plan tiers rather than inferring technology from a test. <a href="/provider/frontier/">View Frontier plans.</a></p>
           </div>
           <div class="card st-prov-card">
             <h4>Google Fiber Speed Test</h4>
-            <p class="text-sm text-secondary">Google Fiber delivers 1-8 Gbps symmetrical with no data caps and consistently low ping. If your Google Fiber speed test isn't hitting gigabit, check your router — older hardware can bottleneck fiber speeds.</p>
+            <p class="text-sm text-secondary">Multi-gig plans require compatible Ethernet ports, cabling and devices to measure high speeds. Check your subscribed tier.</p>
           </div>
           <div class="card st-prov-card">
-            <h4>Starlink / Satellite Speed Test</h4>
-            <p class="text-sm text-secondary">Starlink (LEO satellite) typically delivers 50-220 Mbps download with 25-60 ms ping — far better than traditional satellite. If your Starlink speed test shows low results, check for obstructions in your dish's field of view.</p>
+            <h4>Viasat / Starlink Satellite Speed Test</h4>
+            <p class="text-sm text-secondary">Satellite latency and throughput depend on orbit, equipment, obstruction and demand. Compare <a href="/provider/viasat/">Viasat</a> and <a href="/provider/starlink/">Starlink</a> plan terms and check the dish’s view of the sky.</p>
           </div>
           <div class="card st-prov-card">
             <h4>T-Mobile Home Internet Speed Test</h4>
-            <p class="text-sm text-secondary">T-Mobile 5G Home Internet delivers 33-245 Mbps depending on tower proximity and congestion. If your T-Mobile speed test is under 50 Mbps, try repositioning the gateway near a window facing the nearest tower.</p>
+            <p class="text-sm text-secondary">Compare indoor gateway positions and evening performance with your service’s published ranges. <a href="/provider/tmobile-5g/">View T-Mobile Home Internet plans.</a></p>
           </div>
           <div class="card st-prov-card">
             <h4>CenturyLink / Brightspeed Speed Test</h4>
-            <p class="text-sm text-secondary">CenturyLink (now Brightspeed in some areas) offers DSL and fiber. DSL tops out at 100 Mbps; fiber offers up to 940 Mbps. Run a broadband speed test to see which technology you're connected to.</p>
+            <p class="text-sm text-secondary">Check the operator and connection type listed for your address. A speed test alone cannot distinguish DSL from fiber. <a href="/provider/brightspeed/">Compare Brightspeed plans.</a></p>
           </div>
       </div>
     </div>
@@ -638,14 +638,14 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
           </div>
           <div class="card st-methodology-card">
             <h4>Ping Measurement</h4>
-            <p class="text-sm text-secondary">We send seven zero-byte requests to a CDN endpoint and measure the round-trip time for each. We drop the highest (worst) ping value and average the remaining six. This gives you a realistic ping that filters out one-off spikes.</p>
+            <p class="text-sm text-secondary">We send seven zero-byte requests to a CDN endpoint and measure the round-trip time for each. We discard the highest successful sample and average the remaining successful samples. At least two successes are required. This gives you a realistic ping that filters out one-off spikes.</p>
           </div>
           <div class="card st-methodology-card">
             <h4>Jitter Calculation</h4>
-            <p class="text-sm text-secondary">Jitter is the average absolute difference between consecutive ping measurements across six requests. High jitter (above 15 ms) indicates an unstable connection, even if average ping looks acceptable. Fiber connections typically show jitter under 5 ms.</p>
+            <p class="text-sm text-secondary">Jitter is the average absolute difference between consecutive ping measurements across six requests. The calculation uses successive successful samples. A large variation is a clue to investigate, not a diagnosis.</p>
           </div>
         </div>
-        <p class="st-methodology-note">All tests run entirely in your browser. We do not install software, store personal data, or track individual results. Test duration adapts to your connection — minimum 12 seconds total with at least 5 seconds each for download and upload phases.</p>
+        <p class="st-methodology-note">All tests run entirely in your browser. No software installation is required. Test requests are sent to Cloudflare; see our privacy policy for data-handling details. Test duration adapts to your connection — minimum 12 seconds total with at least 5 seconds each for download and upload phases.</p>
       </div>
     </div>
   </section>
@@ -664,7 +664,7 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
         </a>
         <a href="/deals" class="card st-related-card">
           <h4>Best Deals</h4>
-          <p>Today's lowest prices</p>
+          <p>Compare advertised offers</p>
         </a>
         <a href="/cheap-internet" class="card st-related-card">
           <h4>Cheap Internet</h4>
@@ -676,11 +676,11 @@ const monthYear = new Date().toLocaleDateString('en-US', { month: 'long', year: 
         </a>
         <a href="/internet-for/gaming" class="card st-related-card">
           <h4>Best for Gaming</h4>
-          <p>Low ping, zero lag</p>
+          <p>Latency and gaming guidance</p>
         </a>
         <a href="/internet-for/streaming" class="card st-related-card">
           <h4>Best for Streaming</h4>
-          <p>Buffer-free 4K</p>
+          <p>Streaming bandwidth guidance</p>
         </a>
         <a href="/bill-analyzer" class="card st-related-card">
           <h4>Bill Analyzer</h4>
