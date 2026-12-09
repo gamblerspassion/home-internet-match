@@ -13,7 +13,7 @@ const allowed=new Set(['src/lib/additional-provider-model.mjs','src/components/A
 const reviewedCheckoutFix=new Map([
  ['src/pages/provider/[slug].astro','c5f32757ab4714240186f7c0519a712da3289c79'],
  ['src/pages/provider/[slug]/[market].astro','6a494264b4e13874a2547462808dc1926967131a'],
- ['src/pages/compare.astro','562f9730453026a8067459cbdd85df528db48877'],
+ ['src/pages/compare.astro','06ebd6e246cc7150d88885c7efe8150b73dc088f'],
  ['src/components/StickyCallBar.astro','40d6394a866e4ba3490f0a84f4dd3d22292b8ce6'],
  ['src/components/SignUpForm.astro','66b45bdcab5649f137ca665784a795db1b5d032d']
 ]);
