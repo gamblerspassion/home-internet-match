@@ -1501,6 +1501,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let partnerSlugs = new Set(partners.map(p => p.slug));
   let requestSequence=0;
   let directOrder=false,directReady=false,receiptLocked=false;
+  let directPreferredProvider='';
 
   // Generic speed-tier plans shown for non-partner providers (no prices — address verification needed first)
   const GENERIC_PLANS = [
@@ -1867,6 +1868,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function openModal(providerSlug?: string, planName?: string, catalog?: PartnerInfo[], serviceZip?: string, fromDirect=false) {
     directOrder=fromDirect;directReady=fromDirect&&Boolean(serviceZip);receiptLocked=false;
+    if(!fromDirect)directPreferredProvider='';
     partners=catalog??defaultPartners;
     partnerSlugs=new Set(partners.map(p=>p.slug));
     providerSelect.replaceChildren(new Option('Choose a provider...',''),...partners.map(p=>new Option(p.name,p.slug)),new Option('Help me choose a plan','other'));
@@ -1936,7 +1938,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if(submitting)return;
     requestSequence++;
     modal.classList.remove('open');
-    directOrder=false;directReady=false;
+    directOrder=false;directReady=false;directPreferredProvider='';
     document.body.classList.remove('i4a-checkout-open');
     document.body.style.overflow = '';
     closePlanMenu();
@@ -2410,7 +2412,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const plan = target.dataset.signupPlan || '';
     const seq=++requestSequence;
     const zip=selectSignupZip(target.dataset.marketZip,document.getElementById('ps-root')?.dataset.selectedZip,modal.dataset.serviceZip,new URLSearchParams(location.search).get('zip'));
-    if(target.hasAttribute('data-direct-order')){openModal(undefined,undefined,[],undefined,true);const initial=zip||location.pathname.match(/\/zip\/(\d{5})(?:\/|$)/)?.[1]||readServiceLocation()?.zip;if(initial){(document.getElementById('su-order-zip') as HTMLInputElement).value=initial;void loadDirectZip();}else(document.getElementById('su-order-zip') as HTMLInputElement).focus();return;}
+    if(target.hasAttribute('data-direct-order')){directPreferredProvider=target.dataset.directOrderProvider||slug;openModal(undefined,undefined,[],undefined,true);const initial=zip||location.pathname.match(/\/zip\/(\d{5})(?:\/|$)/)?.[1]||readServiceLocation()?.zip;if(initial){(document.getElementById('su-order-zip') as HTMLInputElement).value=initial;void loadDirectZip();}else(document.getElementById('su-order-zip') as HTMLInputElement).focus();return;}
     if(zip){
       void lookupZip(zip).then(m=>{
         if(seq!==requestSequence)return;
@@ -2425,7 +2427,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const input=document.getElementById('su-order-zip') as HTMLInputElement,button=document.getElementById('su-order-zip-go') as HTMLButtonElement,status=document.getElementById('su-order-zip-status')!;
     const zip=input.value.trim();if(!/^\d{5}$/.test(zip)){status.textContent='Enter your five-digit ZIP code.';return;}
     const seq=++requestSequence;directReady=false;providerField.style.display='none';refreshButtonStates();button.disabled=true;status.textContent='Finding plans…';
-    try{const m=await lookupZip(zip);if(seq!==requestSequence||!directOrder)return;if(!m){status.textContent='Enter a valid service ZIP code.';return;}const catalog=toSignupCatalog([...(m.providers??[]),...(m.wirelessOptions??[])].filter(p=>Object.hasOwn(allProviders,p.slug)));openModal(undefined,undefined,catalog,zip,true);status.textContent=catalog.length?'Choose your provider and plan.':'Choose agent-assisted plan selection.';}
+    try{const m=await lookupZip(zip);if(seq!==requestSequence||!directOrder)return;if(!m){status.textContent='Enter a valid service ZIP code.';return;}const catalog=toSignupCatalog([...(m.providers??[]),...(m.wirelessOptions??[])].filter(p=>Object.hasOwn(allProviders,p.slug)));const preferred=catalog.some(p=>p.slug===directPreferredProvider)?directPreferredProvider:undefined;openModal(preferred,undefined,catalog,zip,true);status.textContent=preferred?'Choose your plan.':directPreferredProvider&&catalog.length?'That provider is not listed in this ZIP. Choose an available provider or request assistance.':catalog.length?'Choose your provider and plan.':'Choose agent-assisted plan selection.';}
     catch{if(seq===requestSequence)status.textContent='Please try your ZIP again.';}finally{if(seq===requestSequence)button.disabled=false;}
   }
   document.getElementById('su-order-zip-go')?.addEventListener('click',()=>void loadDirectZip());
