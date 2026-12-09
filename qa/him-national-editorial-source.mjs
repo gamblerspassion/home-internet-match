@@ -3,6 +3,9 @@ import {mkdirSync,openSync,writeSync,closeSync,writeFileSync} from 'node:fs';
 import {editorialInventory,editorialReferenceEnabled} from '../src/lib/him-editorial-reference.mjs';
 import {supplementalEditorialInventory,supplementalEditorialEnabled} from '../src/lib/him-supplemental-editorial-reference.mjs';
 import {listRenderablePaths,getSeoDisposition} from '../src/lib/seo-publication.mjs';
+import {listViasatExpansionPaths} from '../src/lib/supplemental-local.mjs';
+import {viasatZipEvidence} from '../src/lib/viasat-zip-evidence.mjs';
+import {supplementalProvider} from '../src/lib/supplemental-catalog.mjs';
 import {marketContext} from '../src/lib/market-context.mjs';
 import {routeScope} from '../src/lib/geographic-scope.mjs';
 import {offerScope,offerSpeed} from '../src/lib/local-buying-highlights.mjs';
@@ -10,6 +13,8 @@ import {offerUploadLabel} from '../src/lib/offer-speed.mjs';
 import {formatMarketPrice as price} from '../src/lib/market-view.mjs';
 const env={HIM_RESULT_DESIGN_PREVIEW:'true',HIM_EDITORIAL_REFERENCE_PREVIEW:'true',HIM_EDITORIAL_NATIONWIDE_PREVIEW:'true'};
 const known=new Set(listRenderablePaths());
+const viasatRoutes=listViasatExpansionPaths();assert.equal(known.size,56812+viasatRoutes.length-1,'Unexpected route delta outside Viasat');
+const viasat=supplementalProvider('viasat');
 const inventory=[...editorialInventory.map(path=>({path,kind:'original',enabled:editorialReferenceEnabled})),...supplementalEditorialInventory.map(path=>({path,kind:'supplemental',enabled:supplementalEditorialEnabled}))].sort((a,b)=>a.path.localeCompare(b.path));
 assert.equal(new Set(inventory.map(x=>x.path)).size,inventory.length,'Editorial template collision');
 mkdirSync('evidence/national-editorial',{recursive:true});
@@ -30,9 +35,10 @@ try{
    record.zipRows=(c.m.family==='state'?[]:c.m.family==='provider-state'?c.zipRows.filter(z=>z.providers.length>0):c.zipRows).map(z=>({zip:z.zip,providers:z.providers.map(p=>p.name),fiber:z.providers.filter(p=>p.fiber).length}));
    for(const k of Object.keys(totals))totals[k]+=record[k==='providerCoverage'?'coverage':k].length;
   }
+  if(scope.provider==='viasat')record.viasat={count:scope.zips.filter(z=>viasatZipEvidence(z)).length,associated:scope.zips.length,plans:viasat.offers.map(o=>({name:o.name,price:price(o.monthlyPrice),regular:price(o.regularPrice)}))};
   writeSync(fd,JSON.stringify(record)+'\n');
  }
 }finally{closeSync(fd);}
-const summary={routes:inventory.length,counts,totals,renderable:known.size,productionActivation:false};
+const summary={routes:inventory.length,counts,totals,renderable:known.size,viasatAdded: viasatRoutes.length-1,productionActivation:false};
 writeFileSync('evidence/national-editorial/source-inventory.json',JSON.stringify(summary,null,2));
 console.log('NATIONAL_EDITORIAL_SOURCE',JSON.stringify(summary));
