@@ -71,7 +71,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
               <span style="font-weight:800;font-size:var(--text-xl);color:var(--text-tertiary);">{providerA.name.charAt(0)}</span>
             )}
           </div>
-          <h2 style="font-size: var(--text-2xl);">{providerA.name}</h2>
+          <h2 class:list={[resultDesignEnabled(Astro.url.pathname)&&"him-duel-name"]} style={resultDesignEnabled(Astro.url.pathname)?"font-size:clamp(13px,3.8vw,24px)!important;line-height:1.15!important;letter-spacing:-.035em!important;max-width:100%!important;min-width:0!important;overflow-wrap:normal!important;word-break:normal!important;white-space:normal!important;margin:0!important;":"font-size: var(--text-2xl);"}>{providerA.name}</h2>
           <div class="flex justify-center gap-xs flex-wrap mt-sm">
             {providerA.types.map(t => <span class={`tag tag-${t}`}>{getTypeLabel(t)}</span>)}
           </div>
@@ -104,7 +104,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
               <span style="font-weight:800;font-size:var(--text-xl);color:var(--text-tertiary);">{providerB.name.charAt(0)}</span>
             )}
           </div>
-          <h2 style="font-size: var(--text-2xl);">{providerB.name}</h2>
+          <h2 class:list={[resultDesignEnabled(Astro.url.pathname)&&"him-duel-name"]} style={resultDesignEnabled(Astro.url.pathname)?"font-size:clamp(13px,3.8vw,24px)!important;line-height:1.15!important;letter-spacing:-.035em!important;max-width:100%!important;min-width:0!important;overflow-wrap:normal!important;word-break:normal!important;white-space:normal!important;margin:0!important;":"font-size: var(--text-2xl);"}>{providerB.name}</h2>
           <div class="flex justify-center gap-xs flex-wrap mt-sm">
             {providerB.types.map(t => <span class={`tag tag-${t}`}>{getTypeLabel(t)}</span>)}
           </div>
