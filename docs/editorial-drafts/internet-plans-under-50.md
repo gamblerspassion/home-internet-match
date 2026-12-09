@@ -8,7 +8,24 @@ tags: ["affordable internet","internet under $50","budget"]
 featured: false
 ---
 
-A plan advertised under $50 per month can still cost more than $50 on your bill. When the budget is firm, compare the total recurring charge at your address, not just the largest price on a provider card.
+Looking for internet under $50? Our current partner catalog includes fiber and cable offers from $19.99/mo at eligible addresses. [Shop affordable internet in your ZIP](/check-availability/) to find plans you can request. A service rate under $50 does not guarantee a total bill below $50.
+
+## Internet plans advertised under $50
+
+| Provider | Plan | Listed monthly service rate |
+|---|---|---:|
+| [Kinetic](/provider/kinetic/) | Fiber 100 | $19.99 |
+| [Frontier](/provider/frontier/) | Fiber 200 | $29.99 |
+| [Spectrum](/provider/spectrum/) | Internet Advantage 100 | $30 |
+| [Verizon Fios](/provider/verizon-fios/) | Fios 300 Mbps | $30 |
+| [T-Mobile Fiber](/provider/tmobile-fiber/) | Fiber 300 Mbps | $35 |
+| [AT&T Fiber](/provider/att-fiber/) | Internet 300 | $35 |
+| [Optimum](/provider/optimum/) | Fiber 300 | $35 |
+| [Xfinity](/provider/xfinity/) | 300 Mbps | $45 |
+
+These are advertised plan rates in our commercial catalog reviewed December 9, 2026, not a live quote. New-customer, regional, address and payment-method eligibility apply. Kinetic's rates include a qualifying AutoPay credit; Frontier and Verizon include applicable payment discounts; AT&T's introductory rate lasts 12 months; Optimum requires eligible ACH AutoPay and paperless billing; Spectrum's offer is typically introductory; Xfinity and T-Mobile Fiber rates have applicable billing requirements. Equipment, taxes and fees may be additional. Confirm current terms on each provider page.
+
+[Check which offers are available near your home](/check-availability/).
 
 ## Define your limit before shopping
 
