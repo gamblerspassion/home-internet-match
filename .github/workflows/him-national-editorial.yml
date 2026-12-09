@@ -1,0 +1,100 @@
+name: HIM nationwide editorial rehearsal
+on:
+  push:
+    branches: [him-result-design-2026-12-09]
+    paths: [.github/workflows/him-national-editorial.yml, qa/him-national-editorial-source.mjs, qa/him-national-editorial-render.py]
+permissions:
+  contents: read
+jobs:
+  build-and-capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [baseline, candidate]
+    env:
+      CI: 'true'
+      HIM_RELEASE_AUTHORIZED: 'false'
+      I4A_RELEASE_AUTHORIZED: 'false'
+      HIM_ORDER_SUBMISSION_ENABLED: 'false'
+      HIM_PRIVATE_PUBLICATION_REHEARSAL: 'false'
+      HIM_RESULT_DESIGN_PREVIEW: 'true'
+      HIM_EDITORIAL_REFERENCE_PREVIEW: ${{ matrix.mode == 'candidate' && 'true' || 'false' }}
+      HIM_EDITORIAL_NATIONWIDE_PREVIEW: ${{ matrix.mode == 'candidate' && 'true' || 'false' }}
+      NODE_OPTIONS: --max-old-space-size=4096
+      ASTRO_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci --no-audit --no-fund
+      - run: python -m pip install lxml==5.3.2
+      - name: Verify protected source and generate full editorial fact ledger
+        run: |
+          set -euo pipefail
+          node qa/him-redesign-candidate.mjs
+          npm run prebuild
+          node qa/him-national-editorial-source.mjs
+      - name: Build complete static website with publication disabled
+        run: |
+          set -euo pipefail
+          npm run build 2>&1 | tee evidence/national-editorial/build.log
+          npm run validate:commercial
+          npm run validate:geographic
+      - name: Inspect every rendered HTML page
+        run: python qa/him-national-editorial-render.py ${{ matrix.mode }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: national-editorial-${{ matrix.mode }}
+          path: |
+            evidence/national-editorial/pages.jsonl.gz
+            evidence/national-editorial/capture-report.json
+            evidence/national-editorial/source-inventory.json
+            evidence/national-editorial/build.log
+            evidence/source-baseline.json
+            evidence/route-ledger.json.gz
+          retention-days: 30
+  compare:
+    needs: build-and-capture
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install lxml==5.3.2
+      - uses: actions/download-artifact@v4
+        with:
+          name: national-editorial-baseline
+          path: baseline-artifact
+      - uses: actions/download-artifact@v4
+        with:
+          name: national-editorial-candidate
+          path: candidate-artifact
+      - name: Compare all rendered pages and immutable source ledgers
+        run: |
+          set -euo pipefail
+          mkdir -p evidence/national-editorial
+          ln -s baseline-artifact/national-editorial baseline-national
+          ln -s candidate-artifact/national-editorial candidate-national
+          cmp baseline-artifact/source-baseline.json candidate-artifact/source-baseline.json
+          cmp baseline-artifact/route-ledger.json.gz candidate-artifact/route-ledger.json.gz
+          python qa/him-national-editorial-render.py compare
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: national-editorial-comparison
+          path: evidence/national-editorial/
+          retention-days: 30
