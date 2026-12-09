@@ -9,9 +9,12 @@ import {listTemplatePaths} from '../src/lib/template-market.mjs';
 const out='evidence/implemented-preview';mkdirSync(out,{recursive:true});
 const browser=await chromium.launch();const report=[];
 const routeFor=(family,preferred)=>{const paths=listTemplatePaths(family);return (paths.find(p=>p===preferred)||paths.find(p=>p.includes('spectrum'))||paths[0])+'/';};
-const routes=[['state','/internet-providers/ohio/'],['city','/internet-providers/cincinnati-oh/'],['neighborhood','/internet-providers/oh/cincinnati-avondale/'],['zip','/internet-providers/zip/01002/'],['zip-results','/zip-results/?zip=45238'],['availability','/check-availability/?zip=45238'],['provider','/provider/spectrum/'],['provider-city','/provider/spectrum/cincinnati-oh/'],['provider-state',routeFor('provider-state','/provider/spectrum/ohio')],['compare',routeFor('comparison','/compare/spectrum-vs-brightspeed')],['directory','/providers/'],['home','/']];
+const westwood=listTemplatePaths('neighborhood').find(p=>/\/oh\/cincinnati-westwood$/.test(p))||listTemplatePaths('neighborhood').find(p=>/\/oh\/.*westwood$/.test(p)&&routeScope(p)?.name==='Westwood');
+const refZip='/internet-providers/zip/45238/';
+const routes=[['state','/internet-providers/ohio/'],['city','/internet-providers/cincinnati-oh/'],['neighborhood','/internet-providers/oh/cincinnati-avondale/'],['zip','/internet-providers/zip/01002/'],['zip-results','/zip-results/?zip=45238'],['availability','/check-availability/?zip=45238'],['provider','/provider/spectrum/'],['provider-city','/provider/spectrum/cincinnati-oh/'],['provider-state',routeFor('provider-state','/provider/spectrum/ohio')],['compare',routeFor('comparison','/compare/spectrum-vs-brightspeed')],['directory','/providers/'],['home','/'],...(westwood?[['neighborhood-reference',westwood+'/']]:[]),...(routeScope(refZip)?[['zip-reference',refZip]]:[])];
+writeFileSync(out+'/reference-route-availability.json',JSON.stringify({westwood:westwood||null,zip45238:!!routeScope(refZip)},null,2));
 try{
-for(const [name,path] of routes)for(const width of [320,390,1440]){
+for(const [name,path] of routes)for(const width of [320,390,768,1024,1440,1920]){
  const page=await browser.newPage({viewport:{width,height:900}});
  const errors=[];page.on('pageerror',e=>errors.push(String(e)));
  const response=await page.goto('http://127.0.0.1:4173'+path,{waitUntil:'load',timeout:90000});assert.equal(response.status(),200,path);
@@ -51,11 +54,12 @@ for(const [name,path] of routes)for(const width of [320,390,1440]){
   await evidence.locator('summary').click();await evidence.locator('summary').waitFor();assert.equal(await evidence.evaluate(e=>e.open),true);assert.equal(await evidence.locator('tr').count(),tableCount);
   await evidence.locator('summary').click();await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
  }
+ const composition=await page.evaluate(()=>{const sel=['.local-shop-hero','.him-static-matches','.him-external-options','#best-for','.broadband-snapshot','.him-editorial-research','.him-area-alternatives','.him-coverage-band','#compare','#plans','#about','.him-household-choice','#faq','.him-final-match-cta','.site-footer'];return {height:document.documentElement.scrollHeight,sections:sel.flatMap(selector=>[...document.querySelectorAll(selector)].filter(e=>e.getClientRects().length).map(e=>{const r=e.getBoundingClientRect();return {selector,y:Math.round(r.top+scrollY),height:Math.round(r.height),width:Math.round(r.width),heading:e.querySelector('h2,h3')?.textContent?.trim()||null}}))}});
  await page.screenshot({path:out+'/'+name+'-'+width+'.png',fullPage:true,animations:'disabled',timeout:120000});
- report.push({name,path,width,errors,expanded,closed,...metrics});await page.close();
+ report.push({name,path,width,errors,expanded,closed,...metrics,composition});await page.close();
 }
 }finally{await browser.close();writeFileSync(out+'/report.json',JSON.stringify(report,null,2));}
-assert.equal(report.length,routes.length*3);
+assert.equal(report.length,routes.length*6);
 assert(report.every(x=>x.errors.length===0&&x.scrollWidth<=x.width&&x.robots?.includes('noindex')&&x.candidate===(x.name!=='home')));
 assert(report.filter(x=>['zip-results','availability'].includes(x.name)).every(x=>x.filters===0&&x.matchRows>0&&x.expanded==='true'&&x.closed==='false'&&x.orderLinks.filter(l=>l.provider).every(l=>l.zip==='45238')));
 assert(report.filter(x=>x.name==='directory').every(x=>x.filters===0));

@@ -65,3 +65,5 @@ critical=['pathMismatch','canonicalChanged','robotsChanged','descriptionChanged'
 assert all(source_checks.values()),'Protected source/route/catalog drift'
 assert counts['comparedPages']==56812,'Incomplete page comparison'
 assert not any(counts[k] for k in critical),'National parity gate failed; inspect report'
+
+# Reference composition verification: city ZIP data rows are partitioned into visible and supporting tables; original data rows and links remain in HTML.
