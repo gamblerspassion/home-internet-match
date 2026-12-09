@@ -1,4 +1,5 @@
 ---
+import '../styles/him-editorial-premium.css';
 import {resultDesignEnabled} from '@lib/him-result-design.mjs';
 import CommerceGraphic from "@components/CommerceGraphic.astro";
 import Base from '@layouts/Base.astro';
@@ -185,7 +186,7 @@ const faqs=[{question:'How do I find internet providers near me?',answer:'Enter 
     {compactDirectory?<details class="directory-support"><summary>Explore the coverage map</summary><CoverageMap height="420px"/></details>:<CoverageMap height="420px"/>}
   </div></section>
 
-{compactDirectory?<section class="section"><div class="container"><div class="directory-compact-band"><h2>Explore our internet partners</h2><p>Already have a provider in mind? Go directly to its plan and coverage guide. We may earn a commission when you sign up.</p><nav class="directory-compact-links" aria-label="Partner plan guides">{partners.map(p=><a href={'/provider/'+p.slug}>{p.logo&&<img src={p.logo} alt="" width="64" height="30" loading="lazy"/>}<span>{p.name}</span><span aria-hidden="true">→</span></a>)}</nav></div></div></section>:<>
+{compactDirectory?<section class="section"><div class="container"><div class="him-premium-editorial"><div class="directory-compact-band him-dark-panel"><h2>Explore our internet partners</h2><p>Already have a provider in mind? Go directly to its plan and coverage guide. We may earn a commission when you sign up.</p><nav class="directory-compact-links" aria-label="Partner plan guides">{partners.map(p=><a href={'/provider/'+p.slug}>{p.logo&&<img src={p.logo} alt="" width="64" height="30" loading="lazy"/>}<span>{p.name}</span><span aria-hidden="true">→</span></a>)}</nav></div></div></div></section>:<>
   <!-- ===== FEATURED PARTNERS — always visible ===== -->
   <section class="section">
     <div class="container">
