@@ -74,9 +74,10 @@ for(const [name,path] of routes)for(const width of [320,390,768,1024,1440,1920])
   for(let n=1;n<=12;n++){
    await grid.evaluate((e,{n,html})=>{e.innerHTML=html;const items=[...e.querySelectorAll(':scope > .provider-card,:scope > .ps-row')];if(!items.length)throw Error('No real card template');e.replaceChildren(...Array.from({length:n},(_,i)=>{const c=items[i%items.length].cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));return c;}));e.dataset.matchCount=String(n);},{n,html:source.html});
    const result=await grid.evaluate(e=>{const b=e.getBoundingClientRect();const rects=[...e.children].map(x=>x.getBoundingClientRect());const rows=[];for(const r of rects){let row=rows.find(x=>Math.abs(x.y-r.top)<2);if(!row){row={y:r.top,left:r.left,right:r.right,count:0,min:r.height,max:r.height};rows.push(row)}row.count++;row.left=Math.min(row.left,r.left);row.right=Math.max(row.right,r.right);row.min=Math.min(row.min,r.height);row.max=Math.max(row.max,r.height);}return {width:b.width,left:b.left,right:b.right,rows};});
-   const capacity=width<700?1:width<1050?2:width<1360?3:4;
+   const capacity=result.width<560?1:result.width<852?2:result.width<1160?3:4;
    assert.deepEqual(result.rows.map(r=>r.count),matchRowSizes(n,capacity),name+' '+width+' '+n+' row balance');
    assert(result.rows.every(r=>Math.abs(r.left-result.left)<2&&Math.abs(r.right-result.right)<2&&r.max-r.min<2),name+' '+width+' '+n+' filled, aligned rows');
+   const priceFits=await grid.evaluate(e=>[...e.querySelectorAll('.ps-price-value:has(.ps-price-unit),.pc-metric:first-child .pc-metric-value:has(.pc-metric-unit) strong')].every(p=>p.scrollWidth<=p.clientWidth+1));assert(priceFits,name+' '+width+' '+n+' price must remain intact');
    if([390,1440].includes(width)&&[1,2,3,5,7,8,12].includes(n))await grid.screenshot({path:out+'/'+name+'-'+width+'-layout-'+n+'.png',animations:'disabled',timeout:120000,style:'.site-header,.sticky-cta{visibility:hidden!important}'});
   }
   await grid.evaluate((e,s)=>{e.innerHTML=s.html;e.dataset.matchCount=s.count},source);
