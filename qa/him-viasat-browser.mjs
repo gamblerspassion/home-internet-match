@@ -30,6 +30,8 @@ try{
       const anchors=await editorial.locator('nav a[href^="#"]').evaluateAll(xs=>xs.filter(a=>!document.getElementById(a.hash.slice(1))).map(a=>a.hash));assert.deepEqual(anchors,[]);
       await editorial.screenshot({path:out+'/'+id+'-'+width+'-editorial.png',animations:'disabled',timeout:120000,style:'.site-header,.sticky-cta{visibility:hidden!important}'});
     }
+    const planGrid=page.locator('.pcs-plans').first();
+    if(await planGrid.count())await planGrid.screenshot({path:out+'/'+id+'-'+width+'-plans.png',animations:'disabled',style:'.site-header,.sticky-cta{visibility:hidden!important}'});
     const exactActions=await page.locator('a[data-signup-provider="viasat"][data-signup-plan]').evaluateAll(xs=>[...new Set(xs.map(a=>a.dataset.signupPlan))]);
     assert.deepEqual(exactActions.sort(),['Essentials','Unleashed','Unleashed Max'].sort());
     await trigger.click();const provider=page.locator('#su-provider');await provider.waitFor({state:'visible',timeout:15000});assert.equal(await provider.inputValue(),'viasat');
