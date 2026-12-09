@@ -1,0 +1,56 @@
+name: HIM redesign isolated publication acceptance
+on:
+  push:
+    branches: [him-result-design-2026-12-09]
+    paths: [.github/workflows/him-redesign-private-publication.yml]
+permissions:
+  contents: read
+jobs:
+  private-publication:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      CI: 'true'
+      HIM_RELEASE_AUTHORIZED: 'false'
+      I4A_RELEASE_AUTHORIZED: 'false'
+      HIM_ORDER_SUBMISSION_ENABLED: 'false'
+      HIM_PRIVATE_PUBLICATION_REHEARSAL: 'false'
+      HIM_RESULT_DESIGN_PREVIEW: 'true'
+      NODE_OPTIONS: --max-old-space-size=4096
+      ASTRO_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - name: Rehearse candidate publication in isolated nondeployable output
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          node scripts/him-private-publication-rehearsal.mjs 2>&1 | tee evidence/private-publication.log
+          test ! -d .him-private-publication-output
+          test ! -d dist
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          const r=JSON.parse(readFileSync('evidence/private-publication/summary.json','utf8'));
+          assert.equal(r.rendered,56812);
+          assert.equal(r.eligible,48731);
+          assert.equal(r.sitemapUrls,48731);
+          assert.equal(r.duplicateTitleGroups,0);
+          assert.equal(r.duplicateDescriptionGroups,0);
+          assert.deepEqual(r.errors,[]);
+          assert.deepEqual(r.missing,[]);
+          assert.deepEqual(r.unexpected,[]);
+          assert.equal(r.privateOnly,true);
+          assert.equal(r.orderSubmissionEnabled,false);
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: him-redesign-private-publication
+          path: evidence/
+          retention-days: 30
