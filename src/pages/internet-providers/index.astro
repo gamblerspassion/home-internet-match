@@ -1,6 +1,7 @@
 ---
 import {nationalDirectoryEnabled} from '@lib/him-national-directory-preview.mjs';
 import Base from '@layouts/Base.astro';
+import '../../styles/him-editorial-premium.css';
 import {resultDesignEnabled} from '@lib/him-result-design.mjs';
 import Breadcrumb from '@components/Breadcrumb.astro';
 import SearchBar from '@components/SearchBar.astro';
@@ -60,8 +61,8 @@ const schema = generateBreadcrumbSchema([
         </div>
       </div><ShoppingGeography /></div>
 
-      {nationalPreview?<div class="him-state-directory">
-        <section class="hd-summary"><span class="hd-kicker">SHOP BY LOCATION</span><h2>Find internet providers in your state</h2><p>Choose a state, then a city or service ZIP. The number of wired partners describes the guide inventory, not availability at every address.</p><dl><div><dt>States and DC</dt><dd>{statePages.length}</dd></div><div><dt>City guides</dt><dd>{statePages.reduce((n,s)=>n+s.cities.length,0).toLocaleString()}</dd></div></dl><nav aria-label="Jump to region">{Object.keys(censusRegions).map(region=><a href={'#region-'+region.toLowerCase()}>{region} →</a>)}</nav></section>
+      {nationalPreview?<div class="him-state-directory him-premium-editorial">
+        <section class="hd-summary him-dark-panel"><span class="hd-kicker">SHOP BY LOCATION</span><h2>Find internet providers in your state</h2><p>Choose a state, then a city or service ZIP. The number of wired partners describes the guide inventory, not availability at every address.</p><dl><div><dt>States and DC</dt><dd>{statePages.length}</dd></div><div><dt>City guides</dt><dd>{statePages.reduce((n,s)=>n+s.cities.length,0).toLocaleString()}</dd></div></dl><nav aria-label="Jump to region">{Object.keys(censusRegions).map(region=><a href={'#region-'+region.toLowerCase()}>{region} →</a>)}</nav></section>
         {Object.entries(censusRegions).map(([region,abbrs])=><section class="hd-region" id={'region-'+region.toLowerCase()}><header><h2>{region}</h2><span>{abbrs.length} {region==='South'?'states and DC':'states'}</span></header><div class="hd-links">{statePages.filter(sp=>abbrs.includes(sp.abbr)).map(sp=><a href={sp.path} data-state-directory={sp.abbr}><span class="hd-abbr">{sp.abbr}</span><div><strong>{sp.name}</strong><small>{sp.cities.length.toLocaleString()} city guides{sp.providers.length>0?' · '+sp.providers.length+' wired partners':''}</small></div><span aria-hidden="true">→</span></a>)}</div></section>)}
         <section class="hd-summary"><h2>Already know your ZIP code?</h2><p>Compare reported internet options for your service ZIP, then check your street address before ordering.</p><SearchBar size="large" placeholder="Enter service ZIP" exactShopping/><div class="hd-next"><a href="/providers/">Compare provider plans →</a><a href="/check-availability/">Check your address →</a></div></section>
       </div>:<>
