@@ -118,10 +118,10 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
   </HimGuideSection>
   </GeographicZipOffers>
   <HimLocalOverview location={cityData.name} path={path} providers={market.providers} region={market.state}/>
-  <h2 class="him-explore-heading">Explore internet in {cityData.name}</h2><p class="him-explore-intro">Choose what you want to know. Compare detailed plans, explore coverage data or find a nearby guide.</p>
+  <h2 class="him-explore-heading">Explore internet in {cityData.name}</h2><nav class="him-topic-nav" aria-label="Local internet topics"><a href="#him-compare">Plan comparison</a><a href="#him-research">Coverage research</a><a href="#him-affordability">Lower-cost internet</a><a href="#him-areas">ZIP &amp; nearby areas</a><a href="#faq">FAQs</a></nav>
 
 
-<HimGuideSection id="him-compare" title="Compare plans & local options" description="Plan tiers, exact prices, coverage comparisons and household needs." number="01">
+<HimGuideSection primary id="him-compare" title="Compare plans & local options" description="Plan tiers, exact prices, coverage comparisons and household needs." number="01">
   <!-- STATS BAR -->
   <div class="card reveal city-market-stats" style="margin-bottom:var(--space-2xl);padding:var(--space-xl);">
     <div class="stats-bar">
@@ -156,7 +156,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
 
   
 </HimGuideSection>
-<HimGuideSection id="him-research" title="Coverage research & buying guide" description="Local network evidence, technology, availability and practical advice." number="02">
+<HimGuideSection primary id="him-research" title="Coverage research & buying guide" description="Local network evidence, technology, availability and practical advice." number="02">
 <!-- ═══════════════════════════════════════════
        STEP 12: EXPANDED EDITORIAL (1,500+ words)
        ═══════════════════════════════════════════ -->
@@ -197,7 +197,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
 
   
 </HimGuideSection>
-<HimGuideSection id="him-affordability" title="Save on home internet" description="Affordable options, assistance programs and help choosing a plan." number="03">
+<HimGuideSection primary id="him-affordability" title="Save on home internet" description="Affordable options, assistance programs and help choosing a plan." number="03">
 <!-- ═══════════════════════════════════════════
        STEP 14: FREE WIFI / LOW-INCOME SECTION
        ═══════════════════════════════════════════ -->
@@ -392,7 +392,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
 
 
 </HimGuideSection>
-  <HimGuideSection id="him-provider-guides" title="Local provider guides" description="Explore individual provider plans and service areas." number="05">
+  <HimGuideSection primary id="him-provider-guides" title="Local provider guides" description="Explore individual provider plans and service areas." number="05">
 {cityProviders.length>0&&<section class="section him-provider-guide-directory"><div class="container"><h2>Provider guides for {market.name}</h2><div class="grid grid-3">{cityProviders.map(c=><a class="card" href={c.path}>{market.providers.find(p=>p.slug===getRouteRecord(c.path).provider)?.name||c.name} in {market.name}</a>)}</div></div></section>}
 </HimGuideSection>
   <!-- FAQ -->
@@ -406,7 +406,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
     ))}
   </div>
 
-  <HimGuideSection id="him-more-zips" title="More ZIP guides" description="Browse related service ZIPs and local shopping pages." number="05">
+  <HimGuideSection primary id="him-more-zips" title="More ZIP guides" description="Browse related service ZIPs and local shopping pages." number="06">
 <!-- ═══════════════════════════════════════════
        RELATED AREAS
        ═══════════════════════════════════════════ -->

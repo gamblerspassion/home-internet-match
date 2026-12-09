@@ -55,15 +55,15 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
   </HimGuideSection>
   </GeographicZipOffers>
   <HimLocalOverview location={name} path={path} providers={market.providers} region={market.state}/>
-  <h2 class="him-explore-heading">Explore internet in {name}</h2><p class="him-explore-intro">Choose a topic for detailed plan comparisons, coverage research and nearby internet guides.</p>
+  <h2 class="him-explore-heading">Explore internet in {name}</h2><nav class="him-topic-nav" aria-label="Local internet topics"><a href="#him-compare">Plan comparison</a><a href="#him-buying">Household guide</a><a href="#him-research">Coverage &amp; local guides</a><a href="#faq">FAQs</a></nav>
 
-<HimGuideSection id="him-compare" title="Compare plans & local options" description="Detailed tiers, pricing, provider comparisons and coverage summaries." number="01">
+<HimGuideSection primary id="him-compare" title="Compare plans & local options" description="Detailed tiers, pricing, provider comparisons and coverage summaries." number="01">
   <div class="card reveal" style="margin-bottom:var(--space-2xl);padding:var(--space-xl)"><div class="stats-bar"><div class="stat-item"><div class="stat-value">{market.providers.length}</div><div class="stat-label">Wired partner options</div></div><div class="stat-item"><div class="stat-value">{speed(summary.highest)}</div><div class="stat-label">Highest listed tier</div></div><div class="stat-item"><div class="stat-value">{price(summary.lowest)}</div><div class="stat-label">Lowest listed rate</div></div><div class="stat-item"><div class="stat-value">{context.fiber.length}</div><div class="stat-label">Fiber options</div></div></div></div>
   {market.providers.length>0?<GeographicMarketComparison context={context}/>:<><section id="compare" class="reveal" style="margin-bottom:var(--space-2xl)"><h2>{name} internet provider comparison</h2><p class="text-secondary">These wireless and satellite networks report service in ZIP {context.r.market}. Prices, capacity and eligibility depend on the service address.</p><div style="overflow-x:auto"><table class="compare-table"><thead><tr><th>Provider</th><th>Connection</th><th>Download at starting rate</th><th>Listed rate</th><th>Terms</th></tr></thead><tbody>{supplemental.map(p=><tr><td><a href={'/provider/'+p.slug+'/'}>{p.name}</a></td><td>{p.slug==='starlink'?'Satellite':'Fixed wireless'}</td><td>{providerTypicalDownload(p)}</td><td>{price(p.startingPrice)}</td><td>{p.startingPriceNote}</td></tr>)}</tbody></table></div></section><section id="plans" class="reveal" style="margin-bottom:var(--space-2xl)"><h2>Choose an internet plan for ZIP {context.r.market}</h2><p>Compare the provider cards above for plan tiers, equipment and order options. Confirm the address before choosing service.</p><a class="btn btn-secondary" href="#local-offer-entry">Compare plans</a></section></>}
 
 
 </HimGuideSection>
-<HimGuideSection id="him-buying" title="Local broadband & household guide" description="Understand local network coverage, household speed needs and budget." number="02">
+<HimGuideSection primary id="him-buying" title="Local broadband & household guide" description="Understand local network coverage, household speed needs and budget." number="02">
   <!-- SPEED GUIDE -->
   <div class="reveal" style="margin-bottom:var(--space-2xl);">
     <h2 style="font-size:var(--text-2xl);margin-bottom:var(--space-md);">Recommended Speeds for {name}, {stateName} Households</h2>

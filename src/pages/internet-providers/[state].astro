@@ -55,15 +55,15 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
   <AdditionalProviderCards zips={market.zipCodes} location={stateName} active={[...market.providers,...supplemental].map(p=>p.slug)}/>
   </HimGuideSection>
   <HimLocalOverview location={name} path={path} providers={market.providers} region={market.state}/>
-  <h2 class="him-explore-heading">Explore internet in {name}</h2><p class="him-explore-intro">Choose a topic for detailed plan comparisons, coverage research and nearby internet guides.</p>
+  <h2 class="him-explore-heading">Explore internet in {name}</h2><nav class="him-topic-nav" aria-label="Local internet topics"><a href="#him-compare">Plan comparison</a><a href="#him-buying">Household guide</a><a href="#him-research">Coverage &amp; local guides</a><a href="#faq">FAQs</a></nav>
 
-<HimGuideSection id="him-compare" title="Compare plans & local options" description="Detailed tiers, pricing, provider comparisons and coverage summaries." number="01">
+<HimGuideSection primary id="him-compare" title="Compare plans & local options" description="Detailed tiers, pricing, provider comparisons and coverage summaries." number="01">
   <div class="card reveal" style="margin-bottom:var(--space-2xl);padding:var(--space-xl)"><div class="stats-bar"><div class="stat-item"><div class="stat-value">{market.providers.length}</div><div class="stat-label">Wired partner options</div></div><div class="stat-item"><div class="stat-value">{speed(summary.highest)}</div><div class="stat-label">Highest listed tier</div></div><div class="stat-item"><div class="stat-value">{price(summary.lowest)}</div><div class="stat-label">Lowest listed rate</div></div><div class="stat-item"><div class="stat-value">{context.fiber.length}</div><div class="stat-label">Fiber options</div></div></div></div>
   <GeographicMarketComparison context={context}/>
 
 
 </HimGuideSection>
-<HimGuideSection id="him-buying" title="Local broadband & household guide" description="Understand local network coverage, household speed needs and budget." number="02">
+<HimGuideSection primary id="him-buying" title="Local broadband & household guide" description="Understand local network coverage, household speed needs and budget." number="02">
   <AreaBroadbandReport path={path} statePath={statePath} stateName={stateName}/>
 
 </HimGuideSection>
