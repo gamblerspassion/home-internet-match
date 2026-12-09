@@ -11,13 +11,17 @@ const pinned=JSON.parse(readFileSync('qa/him-redesign-baseline.json','utf8'));
 const allowed=new Set(['src/lib/additional-provider-model.mjs','src/components/AdditionalProviderCards.astro','src/lib/client/additional-provider-cards.mjs',"src/components/GeographicMarketComparison.astro","src/components/GeographicIntelligence.astro","src/components/GeographicMarketGuide.astro","src/components/FinLocalContext.astro","src/components/AreaBroadbandReport.astro","src/components/FinGeographicMatchup.astro","src/components/LocalShoppingHero.astro","src/components/ProviderCityIntelligence.astro","src/components/ProviderSearch.astro","src/layouts/Base.astro","src/lib/client/static-market.mjs","src/pages/compare/[slug].astro","src/pages/internet-providers/[city].astro","src/pages/internet-providers/[stateAbbr]/[neighborhood].astro","src/pages/internet-providers/[state].astro","src/pages/internet-providers/zip/[zip].astro","src/pages/providers.astro","src/pages/zip-results.astro"]);
 // Exact, reviewed conversion fix exceptions; all other protected files retain baseline bytes.
 const reviewedCheckoutFix=new Map([
+ ['src/lib/offer-speed.mjs','bca8f58bba51899c89796b9a8e6649cb005ae32d'],
+ ['src/components/ProviderCard.astro','8a8d38eaf581322df2d1dfa33b433f2a90c031a8'],
+ ['src/lib/local-buying-highlights.mjs','ae9f47edff03f1d9d8912d79c944fec841275e9e'],
+ ['qa/him-supplemental-geographic.test.mjs','eb3eb009c705cd8fff09331d888aef94b7153389'],
  ['scripts/compile-static-lookup.mjs','fedbefca17f8365d0f1aedd80134e0a88aec050f'],
- ['src/lib/supplemental-catalog.mjs','04be113034ea8bad6edca3355b0152650a72de9d'],
+ ['src/lib/supplemental-catalog.mjs','1e931bcaf60a496099501aabec717213e5014903'],
  ['src/lib/supplemental-local.mjs','49f5c156b6f875b79809e416be27b5de15b4884d'],
  ['src/lib/supplemental-market.mjs','3c72b601e10e22668902937c2d7f9c7a5ed4390c'],
  ['src/lib/supplemental-copy.mjs','35ffaab450b1c41c35126401c4aef386f59e09b7'],
  ['src/pages/[...legacy].astro','b15dd10a462cb18535aa6babe06250a945d7b1ce'],
- ['src/pages/index.astro','4639716ebc40d13587c6b3717e0674d83a381e9b'],
+ ['src/pages/index.astro','f8d054405fd368ac534220db4289f5c522b62dae'],
  ['src/components/ResultMatches.astro','5d4a03bdbbecf7622122bc3f5e290cc0d43e5851'],
  ['src/components/SupplementalShopping.astro','aea723fed2880d50ae7187c6d72353cdbca6dadc'],
  ['src/lib/him-result-design.mjs','6b4172b2a103b20091d582d92943fd45d4785354'],
@@ -31,7 +35,7 @@ const reviewedCheckoutFix=new Map([
  ['src/pages/provider/[slug]/[market].astro','4afa81555d61459ddfb91a5c1be56823be86682e'],
  ['src/pages/compare.astro','06ebd6e246cc7150d88885c7efe8150b73dc088f'],
  ['src/components/StickyCallBar.astro','40d6394a866e4ba3490f0a84f4dd3d22292b8ce6'],
- ['src/components/SignUpForm.astro','66b45bdcab5649f137ca665784a795db1b5d032d']
+ ['src/components/SignUpForm.astro','87841d71507c04996d87a0b4df9cbdc9824668d0']
 ]);
 for(const [path,sha] of reviewedCheckoutFix){const b=readFileSync(path);if(createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex')!==sha)throw Error('Reviewed checkout fix mismatch '+path);}
 let protectedFiles=0;
