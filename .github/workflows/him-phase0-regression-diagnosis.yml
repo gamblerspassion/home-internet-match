@@ -1,0 +1,71 @@
+name: HIM Phase 0 historical regression diagnosis
+on:
+  push:
+    branches: [him-result-design-2026-12-09]
+    paths: [.github/workflows/him-phase0-regression-diagnosis.yml]
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CI: 'true'
+      I4A_RELEASE_AUTHORIZED: 'false'
+      HIM_RELEASE_AUTHORIZED: 'false'
+      HIM_ORDER_SUBMISSION_ENABLED: 'false'
+      HIM_PRIVATE_PUBLICATION_REHEARSAL: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - name: Enumerate recovered city links and ZIP evidence across the national inventory
+        run: |
+          mkdir -p evidence
+          node --input-type=module <<'JS' | tee evidence/phase0-diagnosis.json
+          import {listTemplatePaths,isTemplatePath} from './src/lib/template-market.mjs';
+          import {marketContext} from './src/lib/market-context.mjs';
+          import {routeScope,postalNavigation,postalShoppingUrl} from './src/lib/geographic-scope.mjs';
+          import {preferredGuide} from './src/lib/client/zip-routing.mjs';
+          import {listZipCodes,getZipEvidence} from './src/lib/commercial-market.mjs';
+          import {getSupplementalMarket} from './src/lib/supplemental-market.mjs';
+          import {getSeoDisposition,listIndexablePaths,listRenderablePaths,listProposedRedirects,SITE} from './src/lib/seo-publication.mjs';
+          import {publicationMode,publicationRobots} from './src/lib/him-publication-mode.mjs';
+          const report={origin:SITE,publicationMode:publicationMode(),previewRobots:publicationRobots(true),inventory:{indexable:listIndexablePaths().length,renderable:listRenderablePaths().length,redirects:listProposedRedirects().length},cityLinks:{pages:0,nonTemplate:0,validRecovered:0,unexpected:[]},zip:{checked:0,destinations:{},noWiredEvidence:[],invalid:[]}};
+          const renderable=new Set(listRenderablePaths());
+          for(const path of listTemplatePaths('state')){
+            const c=marketContext(path);report.cityLinks.pages++;
+            for(const l of c.cityLinks){
+              if(isTemplatePath(l.path))continue;
+              report.cityLinks.nonTemplate++;
+              const s=routeScope(l.path),d=getSeoDisposition(l.path);
+              if(s?.origin==='postal-recovery'&&s.family==='city'&&s.state===c.m.state&&s.zips.length&&d?.decision==='NOINDEX_FOLLOW'&&renderable.has(l.path))report.cityLinks.validRecovered++;
+              else report.cityLinks.unexpected.push({source:path,target:l.path,scope:s?.origin,decision:d?.decision});
+            }
+          }
+          for(const zip of listZipCodes()){
+            report.zip.checked++;
+            const n=postalNavigation(zip),p=preferredGuide(n),u=new URL(postalShoppingUrl(zip),SITE);
+            const s=p?routeScope(p):null;
+            const key=s?.family||'fallback';report.zip.destinations[key]=(report.zip.destinations[key]||0)+1;
+            if(u.origin!==SITE||u.searchParams.get('zip')!==zip||(!p&&u.pathname!=='/zip-results/')||(p&&(!s||!s.zips.includes(zip)||s.state!==n.state||!renderable.has(p)||u.pathname!==p+'/')))report.zip.invalid.push({zip,path:p,reason:'destination-or-scope'});
+            if(s?.family==='zip'&&!getZipEvidence(zip).length){
+              const supplemental=getSupplementalMarket([zip]).map(v=>v.slug);
+              report.zip.noWiredEvidence.push({zip,path:p,supplemental,decision:getSeoDisposition(p)?.decision});
+              if(!supplemental.length)report.zip.invalid.push({zip,path:p,reason:'no-wired-or-supplemental-evidence'});
+            }
+          }
+          console.log(JSON.stringify(report,null,2));
+          if(report.cityLinks.unexpected.length||report.zip.invalid.length)process.exitCode=1;
+          JS
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: him-phase0-regression-diagnosis
+          path: evidence/
+          retention-days: 30
