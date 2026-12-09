@@ -1,4 +1,6 @@
 ---
+import {providerBrandStyle} from '@lib/him-provider-brand.mjs';
+import {resultDesignEnabled} from '@lib/him-result-design.mjs';
 import CommerceGraphic from "@components/CommerceGraphic.astro";
 import SearchBar from "@components/SearchBar.astro";
 import Base from '@layouts/Base.astro';
@@ -28,7 +30,7 @@ const faqs = [
   marketProviders={nationalProviders()}
   schema={[generateBreadcrumbSchema([{ name: 'Home', url: 'https://homeinternetmatch.com' }, { name: 'Compare', url: 'https://homeinternetmatch.com/compare' }]), generateFAQSchema(faqs)]}
 >
-  <section class="section" style="padding-top: var(--space-xl);">
+  <section class:list={["section",resultDesignEnabled(Astro.url.pathname)&&"him-comparison-directory"]} style="padding-top: var(--space-xl);">
     <div class="container container--wide">
       <Breadcrumb items={breadcrumbs} />
 
@@ -111,7 +113,7 @@ const faqs = [
             const mxSpeed = getMaxSpeed(p);
             const mnPrice = getMinPrice(p);
             return (
-              <div class="cmw-card" data-idx={idx}>
+              <div class="cmw-card" data-idx={idx} style={providerBrandStyle(p.slug)}>
                 <div class="cmw-card-header">
                   <div style="display:flex;align-items:center;gap:var(--space-sm);">
                     {p.logo ? (
@@ -192,8 +194,8 @@ const faqs = [
       <!-- Popular Head-to-Head Comparisons -->
       <div class="reveal" style="margin-top: var(--space-3xl);">
         <h3 style="margin-bottom: var(--space-lg);">Popular Provider Comparisons</h3>
-        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-md);">
-          {comparisons.map(c=><a href={c.path} class="card" style="padding:var(--space-md);text-decoration:none;display:flex;justify-content:space-between;align-items:center;"><span style="font-weight:600;">{c.name}</span><span>Compare →</span></a>)}
+        <div class="him-matchup-directory" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-md);">
+          {comparisons.map(c=><a href={c.path} class="card" style="padding:var(--space-md);text-decoration:none;display:flex;justify-content:space-between;align-items:center;"><span class="him-matchup-name" style="font-weight:600;">{c.name}</span><span>Compare →</span></a>)}
         </div>
       </div>
 
