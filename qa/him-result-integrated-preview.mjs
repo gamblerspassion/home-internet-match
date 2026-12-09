@@ -66,6 +66,15 @@ for(const [name,path] of routes)for(const width of [320,390,768,1024,1440,1920])
   }
  }
  const composition=await page.evaluate(()=>{const sel=['.local-shop-hero','.him-static-matches','.him-external-options','#best-for','.broadband-snapshot','.him-editorial-research','.him-area-alternatives','.him-coverage-band','#compare','#plans','#about','.him-household-choice','#faq','.him-final-match-cta','.site-footer'];return {height:document.documentElement.scrollHeight,sections:sel.flatMap(selector=>[...document.querySelectorAll(selector)].filter(e=>e.getClientRects().length).map(e=>{const r=e.getBoundingClientRect();return {selector,y:Math.round(r.top+scrollY),height:Math.round(r.height),width:Math.round(r.width),heading:e.querySelector('h2,h3')?.textContent?.trim()||null}}))}});
+ // Section screenshots can scroll the live viewport. Reset before recording site chrome.
+ await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+ await page.waitForFunction(()=>window.scrollY===0);
+ await page.waitForTimeout(150);
+ if([320,390,1440].includes(width)){
+  const header=await page.locator('.site-header').first().boundingBox();
+  assert(header&&header.y>=-1&&header.y<120&&header.height>0,name+' '+width+' site header must occupy top viewport');
+  await page.screenshot({path:out+'/'+name+'-'+width+'-viewport.png',animations:'disabled',timeout:120000});
+ }
  await page.screenshot({path:out+'/'+name+'-'+width+'.png',fullPage:true,animations:'disabled',timeout:120000});
  // Layout fixtures clone the actual rendered card DOM solely for isolated visual QA. No checkout interactions or synthetic production offers.
  if(name==='city'||name==='zip-results'){
