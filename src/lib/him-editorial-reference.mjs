@@ -1,3 +1,4 @@
+import {approvedDesignReleaseEnabled} from './him-approved-design-release.mjs';
 // Deliberately limited, non-production reference rollout. No changes to public eligibility.
 import {resultDesignEnabled} from './him-result-design.mjs';
 import {listTemplatePaths} from './template-market.mjs';
@@ -28,4 +29,4 @@ export const editorialReferences=Object.freeze([...chosen]);
 export const editorialReferenceSelection=Object.freeze({requested:requestedReferences,selected:editorialReferences,unavailable:requestedReferences.filter(p=>!available.has(p)),byFamily:Object.fromEntries(families.map(f=>[f,inventory[f].filter(p=>chosen.has(p))]))});
 const paths=new Set(editorialReferences);
 export const editorialInventory=Object.freeze([...available].sort());
-export function editorialReferenceEnabled(path,env=process.env){return env.HIM_EDITORIAL_REFERENCE_PREVIEW==='true'&&resultDesignEnabled(path,env)&&(env.HIM_EDITORIAL_NATIONWIDE_PREVIEW==='true'?available:paths).has(path.replace(/\/+$/,''));}
+export function editorialReferenceEnabled(path,env=process.env){return (approvedDesignReleaseEnabled(env)||env.HIM_EDITORIAL_REFERENCE_PREVIEW==='true')&&resultDesignEnabled(path,env)&&(approvedDesignReleaseEnabled(env)||env.HIM_EDITORIAL_NATIONWIDE_PREVIEW==='true'?available:paths).has(path.replace(/\/+$/,''));}
