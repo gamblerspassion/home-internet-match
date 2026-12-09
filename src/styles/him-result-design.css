@@ -786,3 +786,12 @@ body#i4a-marketplace[data-him-result-design="candidate"] .him-fight-ring .him-du
  body#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace[data-him-result-design="candidate"] .him-matchup-page .him-fight-ring>.card{grid-template-rows:42px minmax(28px,auto) minmax(21px,auto) 1fr auto!important}
  body#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace[data-him-result-design="candidate"] .him-matchup-page .him-fight-ring{padding-block:8px!important;gap:10px!important}
 }
+
+/* Align equivalent facts, not just the outer card edges. */
+@media(max-width:760px){
+ body#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace[data-him-result-design="candidate"] .him-matchup-page .him-fight-ring>.card{grid-template-rows:42px 38px 24px 1fr auto!important;grid-template-columns:minmax(0,1fr)!important;align-content:stretch!important}
+ body#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace[data-him-result-design="candidate"] .him-matchup-page .him-fight-ring>.card .him-duel-name{display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;min-width:0!important;width:100%!important}
+ body#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace[data-him-result-design="candidate"] .him-matchup-page .him-fight-ring .him-duel-stats{grid-template-rows:repeat(3,minmax(53px,auto))!important;grid-auto-rows:minmax(53px,auto)!important;align-content:start!important;align-self:start!important}
+ body#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace[data-him-result-design="candidate"] .him-matchup-page .him-fight-ring .him-duel-fact{min-height:53px!important;max-height:none!important;padding:3px 2px!important}
+ body#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace[data-him-result-design="candidate"] .him-matchup-page .him-fight-ring .him-duel-label{font-size:10px!important;line-height:1.15!important}
+}
