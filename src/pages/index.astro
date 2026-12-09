@@ -1,7 +1,7 @@
 ---
 import Base from '@layouts/Base.astro';
 import ShoppingGeography from '@components/ShoppingGeography.astro';
-import {supplementalOffers} from '@lib/supplemental-catalog.mjs';
+import {supplementalOffers,sortSupplementalPartners} from '@lib/supplemental-catalog.mjs';
 const supplemental=supplementalOffers();
 import SearchBar from '@components/SearchBar.astro';
 import ProviderCard from '@components/ProviderCard.astro';
@@ -100,7 +100,7 @@ const faqs = [
         <p class="section-subtitle" style="max-width: 550px;">Compare partner plans and prices. Service and offer eligibility vary by address.</p>
       </div>
       <div class="him-home-provider-grid">
-        {[...topProviders,...[...supplemental].sort((a,b)=>Number(a.slug==='starlink')-Number(b.slug==='starlink'))].map((p)=><div class="him-home-provider-item"><ProviderCard marketProvider={p}/></div>)}
+        {[...topProviders,...sortSupplementalPartners(supplemental)].map((p)=><div class="him-home-provider-item"><ProviderCard marketProvider={p}/></div>)}
       </div>
       <p class="him-provider-note">Compare wired, wireless and satellite options. Shop Starlink directly. We may earn a commission on qualifying purchases. <a href="/methodology/">How we compare</a>.</p>
       <div class="text-center" style="margin-top: var(--space-xl);">
