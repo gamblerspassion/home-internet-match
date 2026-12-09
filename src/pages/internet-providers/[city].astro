@@ -1,4 +1,6 @@
 ---
+import HimMarketEditorialReference from "@components/HimMarketEditorialReference.astro";
+import {editorialReferenceEnabled} from "@lib/him-editorial-reference.mjs";
 import {resultDesignEnabled} from '@lib/him-result-design.mjs';
 import ResultMatches from '@components/ResultMatches.astro';
 import Base from '@layouts/Base.astro';
@@ -118,6 +120,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
   </>}
   {!(resultDesignEnabled(Astro.url.pathname)&&market.providers.length+supplemental.length>0)&&<AdditionalProviderCards zips={market.zipCodes} location={cityData.name+", "+stateName} active={[...market.providers,...supplemental].map(p=>p.slug)}/>}
   </GeographicZipOffers>
+{editorialReferenceEnabled(path)?<HimMarketEditorialReference path={path}/>:<>
   {resultDesignEnabled(Astro.url.pathname)&&<GeographicMarketComparison context={comparisonContext} part="highlights"/>}
   <LocalBroadbandSnapshot path={path} providers={market.providers}/>
   {resultDesignEnabled(Astro.url.pathname)&&<GeographicIntelligence path={path} excludeKinds={localResearch.map(f=>f.kind).filter(Boolean)} excludeTopics={localResearch.map(f=>f.topic).filter(Boolean)}/>}
@@ -420,6 +423,8 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
     </details>
   </div>
 
+
+</>}
   <!-- FAQ -->
   <div id="faq" class:list={["reveal",resultDesignEnabled(Astro.url.pathname)&&"him-faq-band"]} style="margin-bottom:var(--space-2xl);">
     <h2 style="margin-bottom:var(--space-xl);">Frequently Asked Questions — {cityData.name}, {stateName} Internet</h2>
