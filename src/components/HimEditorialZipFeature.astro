@@ -1,12 +1,13 @@
 ---
 import HimSupportingDetail from './HimSupportingDetail.astro';
-import {editorialNetworkLeaders} from '@lib/him-editorial-network-leaders.mjs';
+import {editorialNetworkGroups} from '@lib/him-editorial-network-leaders.mjs';
 import {geographicZipEvidence} from '@lib/geographic-zip-evidence.mjs';
 import {technologyName} from '@lib/fin-research.mjs';
 const {scope}=Astro.props;
 const model=geographicZipEvidence(scope);
 const example=model?.primary;
-const leading=editorialNetworkLeaders(example?.network??[]);
+const groups=editorialNetworkGroups(example?.network??[]);
+const leading=groups.map(g=>g.leader);
 const wired=leading.filter(n=>['fiber','cable'].includes(n[3])).sort((a,b)=>b[4]-a[4])[0];
 const speeds=example?['fiber','cable','fixed_wireless','satellite','dsl'].map(t=>example.speed.find(s=>s[2]===t)).filter(Boolean):[];
 const f=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
@@ -17,8 +18,8 @@ const zipHref=model?.rows.find(r=>r.zip===example?.zip)?.url;
  <h3>Internet choices in ZIP {example.zip}</h3>
  <p>{model.rows.length>1?'An example ZIP in this area, not every nearby home.':'Here is what local providers reported for this ZIP.'} The coverage figures help you compare options, but your home must be checked separately.</p>
  <div class="him-editorial-zip-grid"><div class="him-editorial-panel">
- <h4>Which networks cover the most locations?</h4><p class="him-editorial-source">The provider with the largest reported coverage for each connection type in this ZIP.</p>
- {leading.map((n,i)=><div class="him-editorial-bar-row"><div><span><small class="him-editorial-technology">{n[3]==="fixed_wireless"?"Home wireless":technologyName(n[3])}</small>{n[0]}</span><strong>{f(n[4])}%</strong></div><span class="him-editorial-track" aria-hidden="true"><i class:list={[i%2===1&&'teal']} style={`width:${n[4]}%`}></i></span><small>{f(n[5])} of {f(n[6])} locations in the report</small></div>)}
+ <h4>Which networks cover the most locations?</h4><p class="him-editorial-source">The largest reported network for each connection type, with other local networks listed underneath. Even small coverage areas are included.</p>
+ {groups.map(({leader:n,names,type},i)=><div class="him-editorial-bar-row" data-reported-technology={type}><div><span data-reported-name={n[0]}><small class="him-editorial-technology">{n[3]==="fixed_wireless"?"Home wireless":technologyName(n[3])}</small>{n[0]}</span><strong>{f(n[4])}%</strong></div><span class="him-editorial-track" aria-hidden="true"><i class:list={[i%2===1&&'teal']} style={`width:${n[4]}%`}></i></span><small>{f(n[5])} of {f(n[6])} locations in the report</small><div class="him-reported-names" data-reported-name-group={type}>{names.length>1&&<span class="him-reported-names-label">Also reported in this ZIP:</span>}{names.filter(name=>name!==n[0]).map(name=><span class="him-reported-network-name" data-reported-name={name}>{name}</span>)}</div></div>)}
  <p class="him-editorial-source">More than one network may serve the same location. Source: December 2025 FCC reports.</p></div>
  <aside class="him-editorial-note"><span class="him-editorial-eyebrow">Where to start</span><h4>{wired?"One provider worth checking":"Check the plans for your address"}</h4><p>{wired?"This network has the widest reported fiber or cable coverage in this example ZIP.":"No wired network appears in these selected records. Check the other internet options above."}</p>{wired?<><strong class="him-editorial-number">{f(wired[4])}%</strong><p>{wired[0]} reported coverage for {f(wired[5])} of {f(wired[6])} locations. That does not mean the provider serves your home or has a listed offer.</p></>:<><strong class="him-editorial-number">{f(example.network.length)}</strong><p>Network/technology records in this ZIP report. No wired footprint is shown in these selected records.</p></>}<a href="#local-zip-evidence">See the complete coverage details →</a>{zipHref&&<a href={zipHref}>Compare plans for ZIP {example.zip} →</a>}</aside></div>
  {speeds.length>0&&<div class="him-editorial-speed"><HimSupportingDetail enabled={true} title="Explore reported network speeds (not available plan speeds)"><span class="him-editorial-eyebrow">Additional speed research</span><h4>Highest reported download speeds by connection type</h4><p>These figures come from network reports, not the plans shown above. Use the plan’s advertised speed when shopping.</p><div class="him-editorial-speed-grid">{speeds.map(s=><article><span>{technologyName(s[2])}</span><strong>{s[3]>=1000?f(s[3]/1000)+' Gbps':f(s[3])+' Mbps'}</strong><p>{s[0]}{Number.isFinite(s[4])?' · reported upload '+f(s[4])+' Mbps':''}</p></article>)}</div><p class="him-editorial-source">Separate December 2025 speed records, not speed tests or guaranteed retail tiers.</p></HimSupportingDetail></div>}

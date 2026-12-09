@@ -1,6 +1,8 @@
 import {chromium} from 'playwright';
 import {mkdirSync,writeFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
+import {geographicZipEvidence} from '../src/lib/geographic-zip-evidence.mjs';
+import {editorialNetworkGroups} from '../src/lib/him-editorial-network-leaders.mjs';
 import {routeScope} from '../src/lib/geographic-scope.mjs';
 import {technologyPresence} from '../src/lib/him-technology-presence.mjs';
 import {listTemplatePaths} from '../src/lib/template-market.mjs';
@@ -31,6 +33,8 @@ for(const [name,path] of routes)for(const width of [320,390,1440]){
   const actualTypes=await research.locator('.him-technology-presence [data-connection-type]').evaluateAll(xs=>xs.map(x=>x.dataset.connectionType).sort());
   assert.deepEqual(actualTypes,expectedTypes,'Every positively reported technology must be visible, even low coverage');
   if(name==='zip')assert(actualTypes.includes('fiber'),'Amherst fiber below old benchmark must remain visible');
+  const example=geographicZipEvidence(routeScope(path))?.primary;
+  if(example){const expected=editorialNetworkGroups(example.network).map(g=>({type:g.type,names:[...g.names].sort()}));const actual=await research.locator('[data-reported-technology]').evaluateAll(xs=>xs.map(x=>({type:x.dataset.reportedTechnology,names:[...x.querySelectorAll('[data-reported-name]')].map(n=>n.dataset.reportedName).sort()})));assert.deepEqual(actual,expected,'Every positive local reporting name retained, not only the leading network');}
   assert.match(await research.locator('.him-editorial-heading h2').innerText(),/Find the right internet/);
   const speeds=research.locator('.him-editorial-speed details');if(await speeds.count())assert.equal(await speeds.evaluate(e=>e.open),false,'Network ceiling must not be presented as a retail plan');
   if(await highlights.count())await highlights.screenshot({path:out+'/'+name+'-'+width+'-buying-shortcuts.png',animations:'disabled',timeout:120000,style:'.site-header,.sticky-cta{visibility:hidden!important}'});

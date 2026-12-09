@@ -404,3 +404,10 @@ body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .h
 body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-presence-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-presence-chips>span{display:inline-flex;align-items:center;min-height:36px;border:1px solid #c8d8ec;background:#fff;padding:6px 13px;border-radius:7px;color:#10213b;font-weight:700;font-size:14px}
 @media(max-width:760px){body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-editorial-tech-overview{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-editorial-tech-overview>div{padding:12px!important}}
+
+/* Local alternatives remain discoverable without creating another card catalog. */
+body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-editorial-tech-overview strong small{display:block;line-height:1.4;margin-top:4px;white-space:nowrap}
+body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-editorial-bar-row>.him-reported-names{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:baseline;gap:4px 6px;margin:6px 0 2px;font-weight:400;line-height:1.45}
+body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-reported-names:empty{display:none}
+body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-reported-names-label{width:100%;font-size:11px;color:#52647c;font-weight:650}
+body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-reported-network-name{font-size:12px;color:#10213b;background:#f1f5fa;border:1px solid #d7e2ef;border-radius:5px;padding:3px 6px;overflow-wrap:anywhere}

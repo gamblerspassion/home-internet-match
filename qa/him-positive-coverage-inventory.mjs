@@ -2,6 +2,9 @@ import {readFileSync,mkdirSync,writeFileSync} from 'node:fs';
 import {getCommercialProviders,listZipCodes,getZipEvidence} from '../src/lib/commercial-market.mjs';
 import {getSupplementalMarket} from '../src/lib/supplemental-market.mjs';
 import {supplementalOffers} from '../src/lib/supplemental-catalog.mjs';
+import {exactZipEvidence} from '../src/lib/geographic-zip-evidence.mjs';
+import {areaAdditionalModels} from '../src/lib/area-additional-providers.mjs';
+import {normalize} from '../src/lib/additional-provider-model.mjs';
 import {positiveReport} from '../src/lib/him-technology-presence.mjs';
 const data=JSON.parse(readFileSync('src/data/research/provider-zip-research.json','utf8'));
 const known=new Set(listZipCodes());
@@ -24,8 +27,15 @@ for(const slug of slugs){
  }
  results.push(r);
 }
+const alternatives=new Map();const classified={featuredDifferentTechnology:0,alternativeNameMatched:0,rawNameMatchedOnly:0,noExactNameMatch:0};const byProvider={};
+for(const gap of examples){const {zip,slug,network,technology}=gap;const active=[...eligible.get(zip).keys()];let a=alternatives.get(zip);if(!a){a={cards:areaAdditionalModels([zip],active),raw:exactZipEvidence(zip)?.network||[]};alternatives.set(zip,a);}
+ const keys=new Set([normalize(network),normalize(slug)]);if(slug==='tmobile-fiber')keys.add('metronet');if(slug==='verizon-fios')keys.add('verizon');if(slug==='att-fiber')keys.add('att');
+ const matches=n=>keys.has(normalize(n));
+ const disposition=active.includes(slug)?'featuredDifferentTechnology':a.cards.some(c=>matches(c.name)||matches(c.key))?'alternativeNameMatched':a.raw.some(n=>matches(n[0])&&n[3]===technology&&n[5]>0)?'rawNameMatchedOnly':'noExactNameMatch';
+ gap.discoveryDisposition=disposition;classified[disposition]++;const row=byProvider[slug]??={};row[disposition]=(row[disposition]||0)+1;
+}
 mkdirSync('evidence',{recursive:true});
-const summary={zipCount:known.size,results,missingPositiveReportCount:examples.length,limitations:'Positive dated network evidence is not retail program eligibility, current price, installability, or confirmation that the reporting name matches a currently authorized retail product. This audit identifies candidate omissions; it does not alter featured cards, shopping data, checkout or the live site.'};
+const summary={zipCount:known.size,results,missingPositiveReportCount:examples.length,uniqueAffectedZips:new Set(examples.map(x=>x.zip)).size,classified,byProvider,limitations:'Positive dated network evidence is not retail program eligibility, current price, installability, or confirmation that the reporting name matches a currently authorized retail product. Discovery categories use reviewed provider name matching; unmatched aliases may still be present. This audit identifies candidate omissions; it does not alter featured cards, shopping data, checkout or the live site.'};
 writeFileSync('evidence/coverage-presence-summary.json',JSON.stringify(summary,null,2));
 writeFileSync('evidence/positive-report-catalog-gaps.json',JSON.stringify(examples));
 console.log(JSON.stringify(summary,null,2));
