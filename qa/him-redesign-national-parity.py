@@ -67,3 +67,5 @@ assert counts['comparedPages']==56812,'Incomplete page comparison'
 assert not any(counts[k] for k in critical),'National parity gate failed; inspect report'
 
 # Reference composition verification: city ZIP data rows are partitioned into visible and supporting tables; original data rows and links remain in HTML.
+
+# Recheck the approved adaptive cards and compact phone-only presentation against the original production inventory.
