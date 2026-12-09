@@ -68,7 +68,7 @@ export function renderMarket(container,result,{showLocationHeading=true,simpleMa
  const external=all.filter(p=>providerHandoffUrl(p.slug));
  stage.append(make('h2','Your internet matches'),make('p','Options reported in this ZIP. Confirm plans and service at your address.','him-match-note'));
  if(matches.length){
-  const list=make('div',null,'him-match-list ps-offer-group');list.style.setProperty('--him-card-cols',String(matchColumns(matches.length)));
+  const list=make('div',null,'him-match-list ps-offer-group him-match-grid');list.dataset.matchCount=String(matches.length);list.style.setProperty('--him-card-cols',String(matchColumns(matches.length)));
   for(const p of matches)list.append(offerRow(p,result.zip,{planFirst:true,initialOpen:false}));
   stage.append(list);
  }else stage.append(make('p','No direct-order partner match is listed for this ZIP. Other options and address assistance are available below.','him-match-note'));
@@ -77,7 +77,7 @@ export function renderMarket(container,result,{showLocationHeading=true,simpleMa
  if(external.length){
   const other=make('section',null,'him-external-options');
   other.append(make('h2','Additional provider options'),make('p','Orders with these providers are completed on their websites. Service varies by address.','text-secondary'));
-  const list=make('div',null,'ps-offer-group');
+  const list=make('div',null,'ps-offer-group him-match-grid');list.dataset.matchCount=String(external.length);
   for(const p of external)list.append(offerRow(p,result.zip,{planFirst:true,initialOpen:false}));
   other.append(list);container.append(other);
  }

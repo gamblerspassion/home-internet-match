@@ -9,7 +9,7 @@ for(const flags of [{HIM_RELEASE_AUTHORIZED:'true'},{HIM_ORDER_SUBMISSION_ENABLE
 assert(!resultDesignEnabled('/zip-results/',{}));
 });
 
-import {matchColumns} from '../src/lib/result-match-layout.mjs';
+import {matchColumns,matchRowSizes} from '../src/lib/result-match-layout.mjs';
 test('balanced matching grid',()=>{assert.equal(matchColumns(0),1);assert.equal(matchColumns(1),1);assert.equal(matchColumns(4),4);assert.equal(matchColumns(5),3);assert.equal(matchColumns(6),3);assert.equal(matchColumns(8),4);assert.equal(matchColumns(9),3);});
 
 import {editorialNetworkLeaders,editorialNetworkGroups} from '../src/lib/him-editorial-network-leaders.mjs';
@@ -22,3 +22,5 @@ test('all positive reporting names remain discoverable, even a single served loc
 
 import {additionalProviderRows,cardModel} from '../src/lib/additional-provider-model.mjs';
 test('positive reports outside featured inventory get official discovery links without invented offers',()=>{const names=[['Metronet Holdings','fiber'],['Frontier','fiber'],['Texas Windstream, Inc.','fiber'],['AT&T','fiber'],['Optimum','cable'],['Xfinity','fiber']];const network=names.map(([name,t])=>[name,name,0,t,.01,1,10000,'2025-12-31']);const cards=additionalProviderRows({network},[]).map(cardModel);assert.equal(cards.length,6);assert(cards.every(c=>c.discoveryOnly&&c.url.startsWith('https://')&&!c.plans.length&&c.price===null));assert.equal(additionalProviderRows({network},[],['tmobile-fiber','frontier','kinetic','att-fiber','optimum','xfinity']).length,0);});
+
+test('adaptive match rows always fill the layout without reordering or artificial slots',()=>{for(let n=0;n<=100;n++)for(const capacity of [1,2,3,4]){const rows=matchRowSizes(n,capacity);assert.equal(rows.reduce((a,b)=>a+b,0),n);assert(rows.every(r=>r>=1&&r<=capacity));if(rows.length)assert(Math.max(...rows)-Math.min(...rows)<=1);}assert.deepEqual(matchRowSizes(1,4),[1]);assert.deepEqual(matchRowSizes(5,4),[3,2]);assert.deepEqual(matchRowSizes(7,4),[4,3]);assert.deepEqual(matchRowSizes(8,4),[4,4]);assert.deepEqual(matchRowSizes(10,4),[4,3,3]);});
