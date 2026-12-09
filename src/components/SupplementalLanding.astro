@@ -54,7 +54,7 @@ const breadcrumbs=[{name:'Internet Providers',url:'/providers/'},...(p&&local?[{
    {p&&<ul class="shop-benefits">{facts.features.map(f=><li>{f}</li>)}</ul>}
   </div>
   <div class="shop-action card">
-   {(p||lead)&&<><span class="shop-price-label">{p?'Plans from':lead.name+' from'}</span><div class="shop-price">${(p||lead).startingPrice}<span>/mo</span></div><p class="shop-terms">{(p||lead).startingPriceNote}{(p||lead).startingPriceScope==='select-market'?' At eligible addresses.':''}</p></>}
+   {(p||lead)&&<><span class="shop-price-label">{p?'Plans from':lead.name+' from'}</span><div class="shop-price">${(p||lead).startingPrice}<span>/mo</span></div><p class="shop-terms">{(p||lead).slug==='viasat'?'First 12 months, then $69.99/mo. $15/mo equipment lease extra. Essentials requires 24 months.':(p||lead).startingPriceNote}{(p||lead).startingPriceScope==='select-market'?' At eligible addresses.':''}</p></>}
    {p&&<a class="btn btn-cta btn-lg w-full" href={checkout||'#get-connected'} target={checkout?'_blank':undefined} rel={checkout?'sponsored noopener noreferrer':undefined} data-signup-provider={checkout?undefined:p.slug} data-provider-handoff={checkout?p.slug:undefined} data-event={checkout?'provider_checkout_handoff':'provider-signup'} data-event-category="conversion" data-event-label={checkout?'starlink':`signup-${p.slug}`}>Order Now</a>}
    {p&&<small class="shop-disclosure">We may earn compensation on qualifying orders.</small>}
    {p&&<a class="shop-plan-link" href="#plans">View plans &amp; pricing ↓</a>}
