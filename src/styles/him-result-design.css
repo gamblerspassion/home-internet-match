@@ -411,3 +411,5 @@ body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .h
 body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-reported-names:empty{display:none}
 body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-reported-names-label{width:100%;font-size:11px;color:#52647c;font-weight:650}
 body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-reported-network-name{font-size:12px;color:#10213b;background:#f1f5fa;border:1px solid #d7e2ef;border-radius:5px;padding:3px 6px;overflow-wrap:anywhere}
+
+/* Discovery-only links use the existing alternative-provider card style, never the featured checkout. */

@@ -39,3 +39,5 @@ const summary={zipCount:known.size,results,missingPositiveReportCount:examples.l
 writeFileSync('evidence/coverage-presence-summary.json',JSON.stringify(summary,null,2));
 writeFileSync('evidence/positive-report-catalog-gaps.json',JSON.stringify(examples));
 console.log(JSON.stringify(summary,null,2));
+
+// Repeat reconciliation after reviewed provider-reference additions. No commercial inventory changes.
