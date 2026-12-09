@@ -17,7 +17,7 @@ import {listOriginalProviderReferences,originalProviderReference} from '@lib/ori
 import OriginalProviderReference from '@components/OriginalProviderReference.astro';
 export function getStaticPaths(){return [...new Set([...listHistoricalLocationPaths(),...listHistoricalEditorialPaths().map(v=>v.path),...listSupplementalExpansionPaths(),...listOriginalProviderReferences().map(v=>v.path)])].map(path=>({params:{legacy:path.slice(1)},props:{path}}));}
 const {path}=Astro.props;
-const originalReference=originalProviderReference(path);
+const originalReference=path==='/provider/viasat'?null:originalProviderReference(path);
 const expansion=supplementalLocalContext(path);
 const copy=expansion?shoppingCopy(expansion):null;
 const guide=expansion?null:historicalLocationGuide(path);
