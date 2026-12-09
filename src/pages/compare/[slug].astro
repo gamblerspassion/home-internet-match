@@ -1,5 +1,5 @@
 ---
-import {providerBrandStyle} from '@lib/him-provider-brand.mjs';
+import {providerBrandStyle,matchupBrandStyle} from '@lib/him-provider-brand.mjs';
 import {resultDesignEnabled} from '@lib/him-result-design.mjs';
 import Base from '@layouts/Base.astro';
 import Breadcrumb from '@components/Breadcrumb.astro';
@@ -293,7 +293,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
       <div class="reveal" style="margin-bottom: var(--space-3xl);">
         <h2 style="margin-bottom: var(--space-xl);">More Provider Comparisons</h2>
         <div class="grid grid-3 gap-md him-matchup-directory">
-          {related.map(p=><a href={p.path} class="card" style="padding:var(--space-md);text-decoration:none;"><strong>{p.name}</strong><p>Compare plans & offers →</p></a>)}
+          {related.map(p=><a href={p.path} class="card" style={`padding:var(--space-md);text-decoration:none;${matchupBrandStyle(p.path)}`}><strong class="him-matchup-name">{p.name.split(" vs. ").length===2?<><span>{p.name.split(" vs. ")[0]}</span><b> vs. </b><span>{p.name.split(" vs. ")[1]}</span></>:p.name}</strong><p>Compare plans & offers →</p></a>)}
         </div>
       </div>
 
