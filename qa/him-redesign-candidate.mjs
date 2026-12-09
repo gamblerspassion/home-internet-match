@@ -12,7 +12,6 @@ const allowed=new Set(['src/lib/additional-provider-model.mjs','src/components/A
 // Exact, reviewed conversion fix exceptions; all other protected files retain baseline bytes.
 const reviewedCheckoutFix=new Map([
  ['src/pages/internet-providers/index.astro','52dc224b3a703103d47a7385ebd0e3af1c6a0790'],
- ['src/pages/internet-providers/index.astro','6dd29d8e29d51bac2da0d8430065654fcaa118aa'],
  ['src/components/HistoricalEditorialGuide.astro','a9576472f6e72c7041ff63e4d665efcd046ce45a'],
  ['src/components/SupplementalLanding.astro','e9863bb04501678e4aa7c61a4b771339c9222caa'],
  ['src/pages/provider/[slug].astro','98c683df05990181c396d124f4d9b457094122fc'],
