@@ -58,7 +58,7 @@ const facts=provider?[
 ];
 ---
 <div class="him-editorial-v2" data-editorial-reference={family}>
- <nav class="ev2-nav" aria-label="Jump to important information"><a href={provider?'#local-plans':'#static-providers'}>Plans</a>{!provider&&unique.length>0&&<a href="#best-for">Prices</a>}<a href="#local-provider-guide">Coverage</a>{!provider&&compared.length>1&&<a href="#compare">Compare</a>}{(showZipTable||cities.length>0)&&<a href="#local-zip-reports">{state&&!provider?'Cities':'ZIPs'}</a>}<a href="#faq">FAQs</a></nav>
+ <nav class="ev2-nav" aria-label="Jump to important information"><a href={provider?'#local-plans':'#static-providers'}>Plans</a>{!provider&&unique.length>0&&<a href="#best-for">Prices</a>}<a href="#local-provider-guide">Coverage</a>{(provider||compared.length>0)&&<a href="#compare">{provider?'Plan value':'Compare'}</a>}{(showZipTable||cities.length>0)&&<a href="#local-zip-reports">{state&&!provider?'Cities':'ZIPs'}</a>}<a href="#faq">FAQs</a></nav>
  <section id="local-provider-guide" class="ev2-band ev2-facts" aria-label="Local internet summary">
   <span class="ev2-kicker">LOCAL INTERNET RESEARCH</span>
   <h2>{provider?provider.name+' availability in '+label:zip?'Internet availability in '+label:neighborhood?'Internet near '+label:'Internet in '+label+' at a glance'}</h2>
@@ -98,7 +98,7 @@ const facts=provider?[
   {c.independentZipLinks?.length>0&&<details class="ev2-more"><summary>Browse {c.independentZipLinks.length} dedicated ZIP guides</summary><div class="ev2-directory">{c.independentZipLinks.map(v=><a href={v.path}>{v.zip} · {v.name}</a>)}</div></details>}
   <a class="ev2-link" href="/check-availability/">Check your street address →</a>
  </section>}
- {!provider&&<AdditionalProviderCards zips={c.zips} location={label} active={[...wired,...supplemental].map(p=>p.slug)} supporting={true}/>}
+ {!provider&&wired.length+supplemental.length>0&&<AdditionalProviderCards zips={c.zips} location={label} active={[...wired,...supplemental].map(p=>p.slug)} supporting={true}/>}
  {provider&&pd.alternatives.length>0&&<section class="ev2-band ev2-white"><h2>Other reported networks near {label}</h2><p>These providers have reports in some of the same associated ZIPs, not necessarily at the same addresses.</p><div class="ev2-directory">{pd.alternatives.slice(0,8).map(p=>p.path?<a href={p.path}>{p.name} · {p.shared} shared ZIPs</a>:<span>{p.name} · {p.shared} shared ZIPs</span>)}</div></section>}
  <section id="about" class="ev2-band ev2-white"><span class="ev2-kicker">BEFORE YOU ORDER</span><h2>Choose the right internet plan</h2><p>Compare the regular monthly bill, upload needs, equipment, installation and data terms. A faster advertised download tier is not proof of lower latency or better Wi-Fi.</p><div class="ev2-directory"><a href="/cheap-internet/">Lower-cost internet</a><a href="/low-income-internet/">Internet assistance</a>{c.cityParent&&<a href={c.cityParent.path}>{c.cityParent.label} guide</a>}{!state&&<a href={c.statePath}>{c.stateName} internet guide</a>}</div></section>
  {related.length>0&&<section class="ev2-band ev2-facts"><h2>Explore related internet guides</h2><div class="ev2-directory">{related.slice(0,8).map(v=><a href={v.path}>{routeName(v)}</a>)}</div>{related.length>8&&<details class="ev2-more"><summary>Browse {related.length-8} additional related guides</summary><div class="ev2-directory">{related.slice(8).map(v=><a href={v.path}>{routeName(v)}</a>)}</div></details>}</section>}
