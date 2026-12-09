@@ -1,4 +1,5 @@
 ---
+import {offerDownloadBasis} from '@lib/offer-speed.mjs';
 import {providerCitySales} from '@lib/provider-city-sales.mjs';
 const {provider:p,location}=Astro.props;
 const v=providerCitySales(p);
@@ -24,7 +25,7 @@ const priceScope=(s:string)=>s==='regional-example'?'Regional example':s==='sele
   <div class="pcs-heading"><h2>Choose your {p.name} plan</h2><p>Compare speed, price and offer conditions. Confirm service at your address.</p></div>
   {v.plans.length>0?<div class="pcs-grid">{v.plans.map(({offer:o,download,upload,href,signupProvider,signupPlan,handoff})=><article class="pcs-plan">
    <div class="pcs-plan-name">{o.name}</div>
-   <div class="pcs-speed">{download}</div><span class="pcs-speed-label">{o.speedEvidence?'Typical download':'Advertised download'}{upload?` · ${upload} ${o.speedEvidence?'typical ':''}upload`:''}</span>
+   <div class="pcs-speed">{download}</div><span class="pcs-speed-label">{o.speedEvidence?offerDownloadBasis(o):'Advertised download'}{upload?` · ${upload} ${o.speedEvidence?'typical ':''}upload`:''}</span>
    <div class="pcs-plan-price">{knownPrice(o.monthlyPrice)?<>{currency(o.monthlyPrice)}<small>/mo</small></>:<span>Request quote</span>}</div>
    <div class="pcs-price-scope">{priceScope(o.priceScope)} · address eligibility applies</div>
    {knownPrice(o.regularPrice)&&knownPrice(o.monthlyPrice)&&o.regularPrice>o.monthlyPrice&&<p class="pcs-regular">Regular listed rate {currency(o.regularPrice)}/mo</p>}
@@ -32,7 +33,7 @@ const priceScope=(s:string)=>s==='regional-example'?'Regional example':s==='sele
    {o.priceNote&&<p class="pcs-terms">{o.priceNote}</p>}
    {(o.features?.length||o.contract||o.contractTerms||o.dataCap)&&<details class="pcs-details"><summary>Plan features &amp; terms</summary>{o.features?.length>0&&<ul>{o.features.map((f:string)=><li>{f}</li>)}</ul>}{o.contract&&<p>{o.contract}</p>}{o.contractTerms&&<p>{o.contractTerms}</p>}{o.dataCap&&<p>{o.dataCap}</p>}</details>}
   </article>)}</div>:<div class="pcs-plan"><p>Request the plan options available at your address.</p><a class="pcs-action" href={v.href} data-signup-provider={v.signupProvider} data-provider-handoff={v.handoff} target={v.handoff?'_blank':undefined} rel={v.handoff?'sponsored noopener noreferrer':undefined}>Order Now</a></div>}
-  {v.handoff&&<p class="pcs-disclosure">We may earn a commission on qualifying Starlink purchases. Orders are completed on Starlink's website.</p>}
+  <p class="pcs-disclosure">We may earn compensation on qualifying orders.{v.handoff&&' Orders are completed on Starlink’s website.'}</p>
  </section>
  {p.promotions?.length>0&&<section class="pcs-promotions" aria-label="Advertised promotions"><h2>Explore current listed offers</h2>{p.promotions.map((o:any)=><article><h3>{o.headline}</h3><p>{o.conditions}</p></article>)}</section>}
  <section class="pcs-benefits" aria-label="Choosing your internet plan"><h2>Find the right {p.name} plan for your home</h2><div class="pcs-benefit-grid">{v.benefits.map((b:string)=><div><span aria-hidden="true">✓</span>{b}</div>)}</div></section>
