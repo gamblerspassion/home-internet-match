@@ -714,3 +714,11 @@ body#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace[data-him-re
  body#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace[data-him-result-design="candidate"] .him-comparison-directory .cmw-actions .btn-cta{background:var(--him-provider-dark)!important;color:white!important}
  body#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace[data-him-result-design="candidate"] .him-comparison-directory :is(.cmw-nav,.cmw-hint){display:none!important}
 }
+
+/* Directory mini-matchups are equal-sized, two-corner scorecards. */
+body#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace[data-him-result-design="candidate"] .him-matchup-directory>a.card{border:1px solid #d5dfeb!important;border-top:4px solid transparent!important;background:linear-gradient(white,white) padding-box,linear-gradient(90deg,var(--him-a-accent,#153b69) 0 50%,var(--him-b-accent,#153b69) 50% 100%) border-box!important}
+body#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace[data-him-result-design="candidate"] .him-matchup-directory .him-matchup-name{display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:5px;width:100%;align-items:center;text-align:center;min-height:36px}
+body#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace[data-him-result-design="candidate"] .him-matchup-directory .him-matchup-name>span:first-child{color:var(--him-a-dark,#153b69)!important}
+body#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace[data-him-result-design="candidate"] .him-matchup-directory .him-matchup-name>span:last-child{color:var(--him-b-dark,#153b69)!important}
+body#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace[data-him-result-design="candidate"] .him-matchup-directory .him-matchup-name>b{font-size:10px;background:#10213c;color:#fff;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;text-transform:uppercase}
+@media(max-width:460px){body#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace[data-him-result-design="candidate"] .him-matchup-directory{grid-template-columns:minmax(0,1fr)!important}body#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace[data-him-result-design="candidate"] .him-matchup-directory>a.card{min-height:64px!important}}
