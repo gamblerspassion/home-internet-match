@@ -1,6 +1,8 @@
 import {chromium} from 'playwright';
 import {mkdirSync,writeFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
+import {routeScope} from '../src/lib/geographic-scope.mjs';
+import {technologyPresence} from '../src/lib/him-technology-presence.mjs';
 import {listTemplatePaths} from '../src/lib/template-market.mjs';
 const out='evidence/implemented-preview';mkdirSync(out,{recursive:true});
 const browser=await chromium.launch();const report=[];
@@ -24,7 +26,11 @@ for(const [name,path] of routes)for(const width of [320,390,1440]){
   await research.screenshot({path:out+'/'+name+'-'+width+'-research.png',animations:'disabled',timeout:120000,style:'.site-header,.sticky-cta{visibility:hidden!important}'});
   assert.equal(await research.locator('.him-consumer-next').count(),1);
   if(name==='zip')assert.equal(await research.locator('.him-editorial-tech-overview').count(),0,'Single ZIP should not show misleading aggregate threshold counts');
-  if(name==='state'){assert.equal(await research.locator('.him-editorial-tech-overview>div').count(),3);assert.doesNotMatch(await research.locator('.him-editorial-feature-copy').innerText(),/nearby/);}
+  if(name==='state')assert.doesNotMatch(await research.locator('.him-editorial-feature-copy').innerText(),/nearby/);
+  const expectedTypes=technologyPresence(routeScope(path).zips).rows.map(r=>r.type).sort();
+  const actualTypes=await research.locator('.him-technology-presence [data-connection-type]').evaluateAll(xs=>xs.map(x=>x.dataset.connectionType).sort());
+  assert.deepEqual(actualTypes,expectedTypes,'Every positively reported technology must be visible, even low coverage');
+  if(name==='zip')assert(actualTypes.includes('fiber'),'Amherst fiber below old benchmark must remain visible');
   assert.match(await research.locator('.him-editorial-heading h2').innerText(),/Find the right internet/);
   const speeds=research.locator('.him-editorial-speed details');if(await speeds.count())assert.equal(await speeds.evaluate(e=>e.open),false,'Network ceiling must not be presented as a retail plan');
   if(await highlights.count())await highlights.screenshot({path:out+'/'+name+'-'+width+'-buying-shortcuts.png',animations:'disabled',timeout:120000,style:'.site-header,.sticky-cta{visibility:hidden!important}'});

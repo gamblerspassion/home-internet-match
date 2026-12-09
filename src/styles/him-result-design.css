@@ -398,3 +398,9 @@ body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .h
 body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-consumer-highlights .local-buying-summary dd{display:flex;flex-direction:column;flex:1}
 body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-consumer-highlights .local-buying-summary dd>a{margin-top:auto;color:#1556cb!important;padding-top:8px}
 @media(max-width:760px){body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-consumer-next{display:grid;gap:8px;padding:12px;margin:12px 0 18px}body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-consumer-next a{width:100%}}
+
+/* No arbitrary technology exclusions. Compact discovery for all positively reported connections. */
+body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-editorial-tech-overview{grid-template-columns:repeat(auto-fit,minmax(min(100%,142px),1fr))!important}
+body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-presence-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-presence-chips>span{display:inline-flex;align-items:center;min-height:36px;border:1px solid #c8d8ec;background:#fff;padding:6px 13px;border-radius:7px;color:#10213b;font-weight:700;font-size:14px}
+@media(max-width:760px){body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-editorial-tech-overview{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-editorial-tech-overview>div{padding:12px!important}}

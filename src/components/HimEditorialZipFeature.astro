@@ -8,7 +8,7 @@ const model=geographicZipEvidence(scope);
 const example=model?.primary;
 const leading=editorialNetworkLeaders(example?.network??[]);
 const wired=leading.filter(n=>['fiber','cable'].includes(n[3])).sort((a,b)=>b[4]-a[4])[0];
-const speeds=example?['fiber','cable','fixed_wireless'].map(t=>example.speed.find(s=>s[2]===t)).filter(Boolean):[];
+const speeds=example?['fiber','cable','fixed_wireless','satellite','dsl'].map(t=>example.speed.find(s=>s[2]===t)).filter(Boolean):[];
 const f=n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
 const zipHref=model?.rows.find(r=>r.zip===example?.zip)?.url;
 ---
