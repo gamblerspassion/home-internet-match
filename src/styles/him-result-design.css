@@ -413,3 +413,12 @@ body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .h
 body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-reported-network-name{font-size:12px;color:#10213b;background:#f1f5fa;border:1px solid #d7e2ef;border-radius:5px;padding:3px 6px;overflow-wrap:anywhere}
 
 /* Discovery-only links use the existing alternative-provider card style, never the featured checkout. */
+
+/* Reference composition: alternatives are a supporting section after local findings. */
+body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-area-alternatives{margin:24px 0 32px;min-width:0}
+body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]):has([data-geographic-offers] [data-area-offers][hidden]) .him-area-alternatives{display:none!important}
+body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-supporting-alternatives{padding:clamp(16px,3vw,28px);border-block:1px solid #d7e2ef;background:#fff;margin:0!important}
+body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-supporting-alternatives h3{font-size:clamp(23px,2.5vw,32px);font-weight:750;letter-spacing:-.035em;color:#10213b;margin:0 0 8px}
+body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-supporting-alternatives p{font-size:14px;line-height:1.55;color:#43566d;max-width:85ch}
+body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-alternative-preview{font-weight:650;color:#10213b!important;margin:10px 0}
+body#i4a-marketplace[data-him-result-design="candidate"]:not([data-him-home]) .him-supporting-alternatives .additional-provider-grid{padding-block:12px}

@@ -55,11 +55,12 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
   <div id="static-providers" class="reveal" style="margin-bottom:var(--space-2xl)"><div class="local-offers-heading"><h2>{resultDesignEnabled(Astro.url.pathname)?'Your internet matches':'Compare internet plans'}</h2><span>{market.providers.length} wired partner options</span></div><p class="local-offers-note">{context.scope} Offers vary by address.</p><div class="flex flex-col gap-md">{market.providers.map((p:any)=><ProviderCard anchorId={`local-provider-${p.slug}`} marketProvider={p} />)}</div>{market.providers.length===0&&<div class="card"><p>No matching partner options appear in these records. Other providers may serve this address.</p><a href="#get-connected" class="btn btn-cta">Request help</a></div>}</div>
   <SupplementalShopping options={supplemental}/>
   </>}
-  <AdditionalProviderCards zips={market.zipCodes} location={label} active={[...market.providers,...supplemental].map(p=>p.slug)}/>
+  {!(resultDesignEnabled(Astro.url.pathname)&&market.providers.length+supplemental.length>0)&&<AdditionalProviderCards zips={market.zipCodes} location={label} active={[...market.providers,...supplemental].map(p=>p.slug)}/>}
   </GeographicZipOffers>
   {resultDesignEnabled(Astro.url.pathname)&&<GeographicMarketComparison context={context} part="highlights"/>}
   <LocalBroadbandSnapshot path={path} providers={market.providers}/>
   {resultDesignEnabled(Astro.url.pathname)&&<GeographicIntelligence path={path}/>}
+  {resultDesignEnabled(Astro.url.pathname)&&market.providers.length+supplemental.length>0&&<div class="him-area-alternatives"><AdditionalProviderCards zips={market.zipCodes} location={label} active={[...market.providers,...supplemental].map(p=>p.slug)} supporting={true}/></div>}
   <nav class="local-guide-nav" aria-label="On this page"><a href="#local-offer-entry">Providers</a><a href="#compare">Compare</a><a href="#plans">Plans</a><a href="#about">About</a><a href="#faq">FAQ</a></nav>
   <div class="card reveal" style="margin-bottom:var(--space-2xl);padding:var(--space-xl)"><div class="stats-bar"><div class="stat-item"><div class="stat-value">{market.providers.length}</div><div class="stat-label">Wired partner options</div></div><div class="stat-item"><div class="stat-value">{speed(summary.highest)}</div><div class="stat-label">Highest listed tier</div></div><div class="stat-item"><div class="stat-value">{price(summary.lowest)}</div><div class="stat-label">Lowest listed rate</div></div><div class="stat-item"><div class="stat-value">{context.fiber.length}</div><div class="stat-label">Fiber options</div></div></div></div>
   <GeographicMarketComparison context={context} part={resultDesignEnabled(Astro.url.pathname)?'support':'all'}/>

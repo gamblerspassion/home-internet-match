@@ -23,7 +23,8 @@ for(const [name,path] of routes)for(const width of [320,390,1440]){
  await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));await page.waitForFunction(()=>window.scrollY===0);await page.waitForTimeout(150);
  if(['state','city','neighborhood','zip'].includes(name)){
   const highlights=page.locator('#best-for');if(await highlights.count()){assert.equal(await highlights.count(),1);assert(await page.evaluate(()=>Boolean(document.querySelector('#best-for').compareDocumentPosition(document.querySelector('.him-editorial-research'))&Node.DOCUMENT_POSITION_FOLLOWING)));}
-  const research=page.locator('.him-editorial-research').first();await research.waitFor();assert.equal(await research.locator('.him-editorial-heading h2').count(),1);
+  const research=page.locator('.him-editorial-research').first();
+  const alternative=page.locator('.him-area-alternatives .additional-provider-section');if(await alternative.count()){assert.equal(await page.locator('.additional-provider-section').count(),1,'One supporting alternatives section only');assert(await page.evaluate(()=>Boolean(document.querySelector('.him-editorial-research').compareDocumentPosition(document.querySelector('.him-area-alternatives'))&Node.DOCUMENT_POSITION_FOLLOWING)));const details=alternative.locator('details').first();assert.equal(await details.evaluate(e=>e.open),false);assert(await details.locator('.additional-provider-card').count()>0);}await research.waitFor();assert.equal(await research.locator('.him-editorial-heading h2').count(),1);
   // Only the isolated editorial capture suppresses the floating site chrome. Full-page captures remain untouched.
   await research.screenshot({path:out+'/'+name+'-'+width+'-research.png',animations:'disabled',timeout:120000,style:'.site-header,.sticky-cta{visibility:hidden!important}'});
   assert.equal(await research.locator('.him-consumer-next').count(),1);

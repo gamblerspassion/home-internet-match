@@ -115,11 +115,12 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
 
   <SupplementalShopping options={supplemental}/>
   </>}
-  <AdditionalProviderCards zips={market.zipCodes} location={cityData.name+", "+stateName} active={[...market.providers,...supplemental].map(p=>p.slug)}/>
+  {!(resultDesignEnabled(Astro.url.pathname)&&market.providers.length+supplemental.length>0)&&<AdditionalProviderCards zips={market.zipCodes} location={cityData.name+", "+stateName} active={[...market.providers,...supplemental].map(p=>p.slug)}/>}
   </GeographicZipOffers>
   {resultDesignEnabled(Astro.url.pathname)&&<GeographicMarketComparison context={comparisonContext} part="highlights"/>}
   <LocalBroadbandSnapshot path={path} providers={market.providers}/>
   {resultDesignEnabled(Astro.url.pathname)&&<GeographicIntelligence path={path} excludeKinds={localResearch.map(f=>f.kind).filter(Boolean)} excludeTopics={localResearch.map(f=>f.topic).filter(Boolean)}/>}
+  {resultDesignEnabled(Astro.url.pathname)&&market.providers.length+supplemental.length>0&&<div class="him-area-alternatives"><AdditionalProviderCards zips={market.zipCodes} location={cityData.name+", "+stateName} active={[...market.providers,...supplemental].map(p=>p.slug)} supporting={true}/></div>}
   <nav class="local-guide-nav" aria-label="On this page"><a href="#best-for">Buying guide</a><a href="#compare">Compare</a><a href="#plans">Plans</a><a href="#about">About</a><a href="#faq">FAQ</a></nav>
 
   <!-- STATS BAR -->
