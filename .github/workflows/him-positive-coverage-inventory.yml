@@ -1,0 +1,24 @@
+name: HIM positive coverage inventory audit
+on:
+  push:
+    branches: [him-result-design-2026-12-09]
+    paths: [qa/him-positive-coverage-inventory.mjs, .github/workflows/him-positive-coverage-inventory.yml]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - run: node qa/him-positive-coverage-inventory.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: him-positive-coverage-inventory
+          path: evidence/
+          retention-days: 30
