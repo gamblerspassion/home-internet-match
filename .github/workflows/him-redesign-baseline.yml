@@ -1,4 +1,4 @@
-name: HIM redesign baseline
+name: HIM redesign baseline evidence recovery
 on:
   push:
     branches: [him-result-design-2026-12-09]
@@ -21,6 +21,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0
+      - name: Restore exact deployed baseline for evidence capture
+        run: |
+          mkdir -p /tmp/him-redesign-audit
+          cp qa/him-redesign-baseline.json qa/him-redesign-baseline.mjs qa/him-redesign-rendered-baseline.py /tmp/him-redesign-audit/
+          git -c advice.detachedHead=false checkout --detach 263e9c272015b81fbd128fddb9d616b80bcf5c19
+          cp /tmp/him-redesign-audit/* qa/
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -33,9 +40,12 @@ jobs:
           npm run build 2>&1 | tee evidence/build.log
           npm run validate:commercial | tee evidence/commercial.log
           npm run validate:geographic | tee evidence/geographic.log
-          node --test tests/*.test.mjs netlify/tests/*.test.mjs qa/him-publication-mode.test.mjs qa/him-independent-release-preflight.test.mjs 2>&1 | tee evidence/regression.log
-      - name: Record every rendered page
+      - name: Record every rendered page before historical regression gate
         run: python3 qa/him-redesign-rendered-baseline.py
+      - name: Historical regression gate (retain original failures)
+        run: |
+          set -euo pipefail
+          node --test tests/*.test.mjs netlify/tests/*.test.mjs qa/him-publication-mode.test.mjs qa/him-independent-release-preflight.test.mjs 2>&1 | tee evidence/regression.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:

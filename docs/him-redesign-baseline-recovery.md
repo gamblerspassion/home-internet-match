@@ -1,0 +1,3 @@
+# Baseline evidence recovery
+
+The first run (48234493952) verified the source and market freeze, built the site, and passed commercial and geographic validations. 106/127 historical tests passed; 21 failed before application redesign edits, including inherited domain/count/fingerprint expectations and receiver/sticky-CTA assertions. The failure prevented the rendered page inventory step from running. The recovery workflow checks out the exact deployed source (263e9c272015b81fbd128fddb9d616b80bcf5c19), restores the new audit tools, and captures rendered evidence before running the historical regression suite. No test expectations or application source are changed. Every failed test remains subject to investigation before release.
