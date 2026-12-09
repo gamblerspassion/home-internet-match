@@ -1,6 +1,7 @@
 ---
 import {routeScope,postalShoppingUrl} from '@lib/geographic-scope.mjs';
 import {marketContext} from '@lib/market-context.mjs';
+import {neighborhoodShoppingEvidence} from '@lib/him-neighborhood-shopping-evidence.mjs';
 import {listStateShoppingCityPaths} from '@lib/template-market.mjs';
 import {getRouteRecord} from '@lib/geographic-routes.mjs';
 import {localShoppingAdvice} from '@lib/local-shopping-advice.mjs';
@@ -31,6 +32,7 @@ if(!c||!scope)throw Error('Editorial reference requires geographic evidence: '+p
 const family=scope.family,provider=scope.provider?c.m.providers.find(p=>p.slug===scope.provider):null;
 const state=family==='state'||family==='provider-state',zip=family==='zip',neighborhood=family==='neighborhood';
 const label=zip?'ZIP '+c.zips[0]:c.name;
+const neighborhoodEvidence=neighborhood?neighborhoodShoppingEvidence(path):null;
 const wired=c.m.providers,supplemental=provider?[]:getSupplementalMarket(c.zips);
 const highlights=localBuyingHighlights(wired);
 const fastestOffer=wired.flatMap(p=>p.offers.filter(o=>!o.speedEvidence&&Number.isFinite(o.downloadMbps)&&o.downloadMbps>0).map(o=>({slug:p.slug,provider:p.name,offer:o}))).sort((a,b)=>b.offer.downloadMbps-a.offer.downloadMbps||(a.offer.monthlyPrice??Infinity)-(b.offer.monthlyPrice??Infinity))[0]??null;
@@ -84,8 +86,9 @@ const facts=provider?[
  <section id="local-provider-guide" class="ev2-band ev2-facts" aria-label="Local internet summary">
   <span class="ev2-kicker">LOCAL INTERNET RESEARCH</span>
   <h2>{provider?provider.name+' availability in '+label:zip?'Internet availability in '+label:neighborhood?'Internet near '+label :'Internet in '+label+' at a glance'}</h2>
-  {provider?<p>Our December 2025 FCC research matches this provider’s reporting identities in {fmt(pd.covered.length)} of {fmt(c.zips.length)} associated ZIP areas. Confirm the exact service address before ordering.</p>:neighborhood?<p>{label}{c.cityParent?' is associated with '+c.cityParent.label:''}. The service evidence below describes ZIP {c.zips.length===1?'area':'areas'} {c.zips.join(', ')}, not a measured neighborhood boundary. Check your actual service ZIP.</p>:<p>{c.intro}</p>}
-  <dl class="ev2-metrics">{facts.map(f=><div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
+  {provider?<p>Our December 2025 FCC research matches this provider’s reporting identities in {fmt(pd.covered.length)} of {fmt(c.zips.length)} associated ZIP areas. Confirm the exact service address before ordering.</p>:neighborhood?<p>{label}{neighborhoodEvidence.parent?' is associated with '+neighborhoodEvidence.parent.name:''}. This guide uses the {neighborhoodEvidence.rows.length===1?'associated postal area':'associated postal areas'} below. FCC reports are for those ZIP areas, not measured neighborhood boundaries or individual addresses.</p>:<p>{c.intro}</p>}
+  {neighborhoodEvidence&&<div class="ev2-neighborhood-choice" data-neighborhood-scope={neighborhoodEvidence.kind}><h3>{neighborhoodEvidence.rows.length===1?'Start with your service ZIP':'Which ZIP is your service address in?'}</h3><div class="ev2-postal-options">{neighborhoodEvidence.rows.map(row=><article data-evidence-zip={row.zip}><div><strong>ZIP {row.zip}</strong><small>{row.postalName}, {neighborhoodEvidence.state}</small></div><p>{row.wired.length} reported wired {row.wired.length===1?'partner':'partners'} · {row.fiber} with fiber reports{row.supplemental.length>0?' · '+row.supplemental.length+' additional wireless/satellite options':''}</p><a class="ev2-button" href={row.href}>Compare this ZIP</a><a class="ev2-link" href={row.lookup}>Check my address →</a></article>)}</div>{neighborhoodEvidence.parent&&<p class="ev2-note"><a href={neighborhoodEvidence.parent.path}>Explore {neighborhoodEvidence.parent.name} internet options</a> for the wider city guide.</p>}<p class="ev2-note">If your postal code differs, <a href="/zip-results/">search your actual ZIP</a>. Nearby homes and apartment buildings may have different service.</p></div>}
+  {!neighborhoodEvidence&&<dl class="ev2-metrics">{facts.map(f=><div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>}
   {provider&&pd.strongest&&<p class="ev2-note">{pd.strongest.name} reported {fmt(pd.strongest.locations)} of {fmt(pd.strongest.denominator)} source locations in <a href={postalShoppingUrl(pd.strongest.zip)}>ZIP {pd.strongest.zip}</a>. This is a ZIP-area footprint, not a citywide percentage.</p>}
   <a class="ev2-link" href="/check-availability/">Check my service address →</a>
  </section>
@@ -163,4 +166,15 @@ const facts=provider?[
 .him-editorial-v2 .ev2-table :is(th,td)::before{content:none!important}
 .him-editorial-v2 .ev2-table th{font-weight:750}
 @media(max-width:600px){.him-editorial-v2 .ev2-table :is(th,td){font-size:12px!important;line-height:1.35!important;padding:8px 5px!important}.him-editorial-v2 .ev2-table small{font-size:11px!important;line-height:1.35!important}}
+
+.ev2-neighborhood-choice{display:grid;gap:9px;min-width:0}
+.ev2-neighborhood-choice h3{margin:0;font-size:18px}
+.ev2-postal-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px}
+.ev2-postal-options article{display:grid;gap:6px;padding:11px;border:1px solid #b5c9de;border-radius:9px;background:white;min-width:0}
+.ev2-postal-options article>div{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px}
+.ev2-postal-options article>div strong{font-size:18px;color:#174b84}
+.ev2-postal-options article>div small{font-size:12px;color:#43566c}
+.ev2-postal-options article>p{font-size:13px}
+.ev2-postal-options article>.ev2-link{min-height:44px;justify-content:center}
+@media(max-width:600px){.ev2-postal-options{grid-template-columns:minmax(0,1fr)}.ev2-postal-options article{grid-template-columns:1fr 1fr}.ev2-postal-options article>div,.ev2-postal-options article>p{grid-column:1/-1}.ev2-postal-options article>.ev2-button,.ev2-postal-options article>.ev2-link{font-size:12px;text-align:center}}
 </style>
