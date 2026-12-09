@@ -133,3 +133,28 @@ body#i4a-marketplace .him-premium-editorial .him-dark-panel .np-search :is(input
  body#i4a-marketplace .him-premium-editorial :is(.ev2-bars,.se-bars,.np-bars)>div>strong{font-size:17px}
  body#i4a-marketplace .him-premium-editorial .hp-dual-facts>div{padding:8px}
 }
+
+/* White logo surfaces remain readable on dark directory panels. */
+body#i4a-marketplace .him-premium-editorial .him-dark-panel .directory-compact-links a{
+ background:#fff;border-color:#d3dce1;color:#173843!important;
+}
+body#i4a-marketplace .him-premium-editorial .him-dark-panel .directory-compact-links a:hover{
+ background:#ecfaf5;border-color:#65c8b8;
+}
+body#i4a-marketplace .him-premium-editorial .him-dark-panel .np-search a{
+ color:#164c56!important;
+}
+body#i4a-marketplace .him-premium-editorial .him-dark-panel .hd-summary nav a{
+ color:#d9f8f2!important;
+}
+body#i4a-marketplace .him-premium-editorial :is(.ev2-band,.se-band,.np-band,.hd-region,.hd-summary) :is(a,button,summary):focus-visible{
+ outline:3px solid #15c9a8;outline-offset:3px;
+}
+/* Retain the original contrast research but avoid repeated oversized padding. */
+body#i4a-marketplace .him-premium-editorial .ev2-buying article>span{font-weight:650;color:#334657}
+body#i4a-marketplace .him-premium-editorial .hp-provider-contrast h3{margin-top:0}
+body#i4a-marketplace .him-premium-editorial .him-dark-panel .ev2-postal-options article>p{font-size:13px}
+@media(max-width:360px){
+ body#i4a-marketplace .him-premium-editorial .ev2-buying article>strong{font-size:19px;white-space:normal;overflow-wrap:normal}
+ body#i4a-marketplace .him-premium-editorial .hp-dual-facts strong{font-size:22px}
+}
