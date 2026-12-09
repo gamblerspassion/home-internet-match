@@ -36,9 +36,10 @@ try{
   const unresolvedAdded=added.filter(l=>!known.has(norm(l.path)));
   const afterPaths=new Set(after.links.map(l=>l.path));
   const lostGeographicDestinations=removed.filter(l=>geography(l.path)&&known.has(l.path)&&!afterPaths.has(l.path));
+  const lostZipQualifiedDestinations=removed.filter(l=>new URLSearchParams(l.query).has('zip')&&known.has(l.path));
   const newRows=new Set(after.rows.map(r=>JSON.stringify(r)));
   const changedRows=before.rows.filter(r=>!newRows.has(JSON.stringify(r)));
-  report.push({path,before:{links:prior.size,rows:before.rows.length,headings:before.headings},after:{links:next.size,rows:after.rows.length,headings:after.headings},removed,added,unresolvedAdded,lostGeographicDestinations,changedRows});
+  report.push({path,before:{links:prior.size,rows:before.rows.length,headings:before.headings},after:{links:next.size,rows:after.rows.length,headings:after.headings},removed,added,unresolvedAdded,lostGeographicDestinations,lostZipQualifiedDestinations,changedRows});
   console.log('EDITORIAL_CONTENT',JSON.stringify({path,removed:removed.length,added:added.length,lostGeographicDestinations:lostGeographicDestinations.length,unresolvedAdded:unresolvedAdded.length,changedRows:changedRows.length}));
  }
 }finally{
@@ -47,5 +48,6 @@ try{
 }
 assert(report.every(r=>r.unresolvedAdded.length===0),'New internal destinations must resolve. See content delta.');
 assert(report.every(r=>r.lostGeographicDestinations.length===0),'Previously linked geographic destinations must remain accessible. See content delta.');
+assert(report.every(r=>r.lostZipQualifiedDestinations.length===0),'Previously linked exact ZIP destinations must remain accessible. See content delta.');
 // Changed table structure is not a proof of evidence loss. Require editorial review of changed rows
 // and removed contextual links before any reference expansion or production promotion.
