@@ -12,7 +12,7 @@ test('all supplemental state and city offers retain exact source terms and typic
   const providers=[...c.wired,...c.options];assert.equal(new Set(providers.map(p=>p.slug)).size,providers.length,path);
   const rows=comparisonRows(providers);assert.deepEqual(rows.map(r=>r.provider),providers,path);
   for(const r of rows){const p=r.provider;if(r.entry){assert(p.offers.includes(r.entry),path);assert.equal(r.entry.monthlyPrice,p.startingPrice,path);assert.equal(r.entry.priceNote,p.startingPriceNote,path);assert.equal(r.entry.priceScope,p.startingPriceScope,path);}
-   for(const o of p.offers){counts.offers++;if(o.speedEvidence){counts.typical++;assert.equal(offerDownloadBasis(o),'Typical download');assert(offerDownloadLabel(o));}if(p.slug==='starlink'){counts.starlink++;assert(providerHandoffUrl(p.slug)?.startsWith('https://starlink.com/'));}}
+   for(const o of p.offers){counts.offers++;if(o.speedEvidence){counts.typical++;assert.equal(offerDownloadBasis(o),o.speedEvidence.kind==='network-baseline'?'Network baseline':'Typical download');assert(offerDownloadLabel(o));}if(p.slug==='starlink'){counts.starlink++;assert(providerHandoffUrl(p.slug)?.startsWith('https://starlink.com/'));}}
   }
  }
  assert(counts.city>0&&counts.state>0&&counts.typical>0&&counts.starlink>0);console.log('SUPPLEMENTAL_GEOGRAPHIC_COUNTS',JSON.stringify(counts));
