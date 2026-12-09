@@ -1,3 +1,4 @@
+import {viasatEvidenceInventory} from './viasat-zip-evidence.mjs';
 import { resolve } from 'node:path';
 // Build-time, dated network research only. Never import into checkout or browser bundles.
 import {readFileSync} from 'node:fs';
@@ -9,11 +10,19 @@ const routes=load('editorial-route-examples.json');
 const identityData=JSON.parse(gunzipSync(readFileSync(resolve(process.cwd(),'src/data/research/provider-reporting-identities.json.gz'))));
 if(identityData.period!=='2025-12-31')throw Error('Provider reporting identity period mismatch');
 export const PERIOD='December 2025';
+// Use the direct FCC identity and denominator, never the old modeled satellite estimates.
+let viasatResearch;
+function researchFor(slug){
+ if(slug!=='viasat')return Object.hasOwn(providers,slug)?providers[slug]:null;
+ return viasatResearch??=Object.fromEntries([...viasatEvidenceInventory()].map(([zip,e])=>[zip,{satellite:['Viasat Inc',100*e.locations/e.denominator,e.locations,e.denominator]}]));
+}
+function identityFor(slug,zip,technology){return slug==='viasat'?(technology==='satellite'&&viasatEvidenceInventory().has(zip)?'0004963088':null):identityData.rows[slug]?.[zip]?.[technology];}
 const identityNotes={
  'verizon-fios':'These are Verizon fiber reporting identities, not verified Fios retail product records. Verizon fixed wireless is excluded.',
  'tmobile-5g':'These are T-Mobile fixed wireless network reports, not confirmation of 5G radio technology, home internet capacity or a retail tier. Fiber records are excluded.',
  'att-air':'AT&T fixed wireless reporting is separate from AT&T fiber. The report is not confirmation of Internet Air eligibility.',
  'tmobile-fiber':'The source identifies Metronet fiber; confirm the current retail fiber brand at the address. T-Mobile fixed wireless is excluded.',
+ 'viasat':'Direct Viasat Inc satellite reporting, FRN 0004963088; reported service is not retail address eligibility, speed or capacity.',
  'starlink':'Satellite reporting does not establish equipment, capacity, speeds or current offer eligibility at an address.'
 };
 const clean=zips=>[...new Set(Array.isArray(zips)?zips:[])].filter(z=>typeof z==='string'&&/^\d{5}$/.test(z));
@@ -28,7 +37,7 @@ export function editorialExamples(zips,{path='',statewide=false,excludeKinds=[],
  return out;
 }
 export function providerResearch(zips,slug,{statewide=false}={}){
- const scope=clean(zips),data=Object.hasOwn(providers,slug)?providers[slug]:null;
+ const scope=clean(zips),data=researchFor(slug);
  if(!data)return null;
  const local=scope.filter(z=>Object.hasOwn(data,z));if(!local.length)return null;
  const tech=new Map();for(const z of local)for(const [t,n] of Object.entries(data[z])){const a=tech.get(t)||[];a.push({zip:z,network:n});tech.set(t,a);}
@@ -37,15 +46,15 @@ export function providerResearch(zips,slug,{statewide=false}={}){
 }
 
 /** Exact reporting-identity ZIP membership; never a retail service or checkout authorization. */
-export function providerReportedZips(slug){return Object.hasOwn(providers,slug)?Object.keys(providers[slug]):[];}
+export function providerReportedZips(slug){return Object.keys(researchFor(slug)||{});}
 
 /** Only compare the same reporting identity and technology, not merely the same retail brand. */
 export function providerCoverageContrasts(zips,slug){
- const scope=clean(zips),data=Object.hasOwn(providers,slug)?providers[slug]:null;
+ const scope=clean(zips),data=researchFor(slug);
  if(!data)return null;
  const matched=scope.filter(z=>Object.hasOwn(data,z)),groups=new Map();
  for(const zip of matched)for(const [technology,network] of Object.entries(data[zip])){
-  const id=identityData.rows[slug]?.[zip]?.[technology];
+  const id=identityFor(slug,zip,technology);
   if(!id||network[3]<=0||network[2]<0||network[2]>network[3]||!Number.isFinite(network[1]))continue;
   const key=technology+'|'+id,group=groups.get(key)||{technology,identity:id,low:null,high:null};
   const point={zip,network};if(!group.low||network[1]<group.low.network[1]||(network[1]===group.low.network[1]&&zip<group.low.zip))group.low=point;
@@ -56,4 +65,4 @@ export function providerCoverageContrasts(zips,slug){
 }
 
 /** Full matched dated local reporting table. No service/retail guarantee. */
-export function providerLocalReports(zips,slug){const local=Object.hasOwn(providers,slug)?providers[slug]:null;if(!local)return [];return clean(zips).flatMap(zip=>Object.entries(local[zip]||{}).filter(([tech,n])=>identityData.rows[slug]?.[zip]?.[tech]&&Number.isFinite(n[1])&&Number.isFinite(n[2])&&Number.isFinite(n[3])&&n[3]>0&&n[2]>=0&&n[2]<=n[3]&&n[1]>=0&&n[1]<=100).map(([technology,n])=>({zip,technology,name:n[0],percent:n[1],locations:n[2],denominator:n[3]})));}
+export function providerLocalReports(zips,slug){const local=researchFor(slug);if(!local)return [];return clean(zips).flatMap(zip=>Object.entries(local[zip]||{}).filter(([tech,n])=>identityFor(slug,zip,tech)&&Number.isFinite(n[1])&&Number.isFinite(n[2])&&Number.isFinite(n[3])&&n[3]>0&&n[2]>=0&&n[2]<=n[3]&&n[1]>=0&&n[1]<=100).map(([technology,n])=>({zip,technology,name:n[0],percent:n[1],locations:n[2],denominator:n[3]})));}
