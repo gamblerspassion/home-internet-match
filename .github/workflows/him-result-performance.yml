@@ -1,0 +1,49 @@
+name: HIM built preview mobile performance
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mobile-performance:
+    if: github.ref_name == 'him-result-design-2026-12-09'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      CI: 'true'
+      HIM_RELEASE_AUTHORIZED: 'false'
+      I4A_RELEASE_AUTHORIZED: 'false'
+      HIM_ORDER_SUBMISSION_ENABLED: 'false'
+      HIM_PRIVATE_PUBLICATION_REHEARSAL: 'false'
+      HIM_RESULT_DESIGN_PREVIEW: 'true'
+      ASTRO_TELEMETRY_DISABLED: '1'
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - run: npm install --no-save --package-lock=false --no-audit --no-fund playwright lighthouse@12 chrome-launcher@1
+      - run: npx playwright install --with-deps chromium
+      - name: Measure built mobile result pages
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          npm run preview -- --host 127.0.0.1 --port 4173 > evidence/performance-server.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 90); do
+            if curl --fail --silent --max-time 5 http://127.0.0.1:4173/ -o /dev/null; then break; fi
+            if ! kill -0 "$pid" 2>/dev/null; then cat evidence/performance-server.log; exit 1; fi
+            sleep 2
+          done
+          node qa/him-result-performance.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: him-mobile-performance-evidence
+          path: evidence/
+          retention-days: 30
