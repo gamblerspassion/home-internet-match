@@ -27,7 +27,8 @@ def normalized_number(v):return f'{v:,}' if isinstance(v,int) else str(v)
 def capture():
     root=Path('dist')
     files=sorted(root.rglob('*.html'))
-    assert len(files)==56812,len(files)
+    source=json.loads((base/'source-inventory.json').read_text())
+    assert len(files)==source['renderable'],len(files)
     assert 'Disallow: /' in (root/'robots.txt').read_text()
     assert 'X-Robots-Tag: noindex, nofollow' in (root/'_headers').read_text()
     assert not list(root.glob('sitemap*.xml')) and not (root/'_redirects').exists()
@@ -68,6 +69,14 @@ def capture():
                     counts['zipFacts']+=1
                     row=ziprows.get(z['zip']);actual=[] if row is None else cells(row)
                     if len(actual)!=3 or not all(norm(v) in norm(actual[1]) for v in z['providers']) or norm(str(len(z['providers']))+' wired') not in norm(actual[1]) or actual[2].strip()!=str(z['fiber']):err('zipFact',{'path':path,'zip':z['zip'],'actual':actual})
+            if e and e.get('viasat') and mode=='candidate':
+                v=e['viasat']; counts['viasatPages']+=1
+                metrics=[norm(txt(x)) for x in d.xpath('//*[@data-supplemental-editorial]//dl[@class="se-metrics"]/div')]
+                if norm('ZIP areas with Viasat FCC reports'+normalized_number(v['count'])) not in metrics:err('viasatCoverageFact',{'path':path,'expected':v['count'],'metrics':metrics})
+                for plan in v['plans']:
+                    actions=d.xpath('//a[@data-signup-provider="viasat" and @data-signup-plan=$p]',p=plan['name'])
+                    if not actions:err('viasatPlanAction',{'path':path,'plan':plan['name']})
+                    else:counts['viasatPlanActions']+=1
             if marker:
                 nav=(original or supplemental)[0].xpath('./nav//a[starts-with(@href,"#")]')
                 ids=set(d.xpath('//@id'))
@@ -116,7 +125,8 @@ def compare():
     report={'counts':dict(counts),'errors':dict(errors),'examples':examples,'baseline':json.loads((bdir/'capture-report.json').read_text()),'candidate':json.loads((cdir/'capture-report.json').read_text())}
     (base/'comparison-report.json').write_text(json.dumps(report,indent=2))
     print('NATIONAL_EDITORIAL_PARITY',json.dumps(report))
-    assert counts['pages']==56812
+    assert counts['pages']==len(known)
+    assert report['baseline']['counts']['pages']==report['candidate']['counts']['pages']==len(known)
     assert not errors,'Full rendered editorial parity failed'
 if mode in ('baseline','candidate'):capture()
 elif mode=='compare':compare()
