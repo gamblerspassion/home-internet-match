@@ -105,7 +105,7 @@ const schemas = [
       <!-- Provider Speed Context -->
       <div class="card reveal" style="margin-top: var(--space-xl); padding: var(--space-xl);">
         <h2 style="font-size: var(--text-xl); margin-bottom: var(--space-lg);">Compare Your {provider.name} Plan</h2>
-        <p style="color: var(--text-secondary); margin-bottom: var(--space-lg);">Compare your result with the broadband label or bill for your address. The figures below are legacy catalog references, not verified current quotes. Maximum download, upload and starting price may refer to different plans.</p>
+        <p style="color: var(--text-secondary); margin-bottom: var(--space-lg);">Compare your result with the broadband label or bill for your address. The figures below come from our commercial plan catalog, not an address-specific quote. Maximum download, upload and starting price may refer to different plans.</p>
         <div class="grid grid-3" style="gap: var(--space-md);">
           <div style="padding: var(--space-md); border-radius: var(--radius-md); background: rgba(0, 213, 132, 0.05); border: 1px solid rgba(0, 213, 132, 0.15);">
             <div style="font-size: var(--text-xs); color: var(--text-tertiary); text-transform: uppercase;">Listed Max Download</div>
@@ -135,10 +135,10 @@ const schemas = [
             <tbody>
               {provider.plans.map(plan => (
                 <tr style="border-bottom: 1px solid var(--border);">
-                  <td style="padding: var(--space-sm);">{plan.name}</td>
+                  <td style="padding: var(--space-sm);">{plan.name}{plan.priceNote&&<small style="display:block;color:var(--text-secondary);">{plan.priceNote}</small>}</td>
                   <td style="text-align: right; padding: var(--space-sm); font-weight: 600;">{formatSpeed(plan.speed)}</td>
                   <td style="text-align: right; padding: var(--space-sm);">{formatSpeed(plan.uploadSpeed)}</td>
-                  <td style="text-align: right; padding: var(--space-sm);">{formatPrice(plan.promoPrice || plan.price)}/mo</td>
+                  <td style="text-align: right; padding: var(--space-sm);">{(plan.promoPrice??plan.price)!=null?formatPrice(plan.promoPrice??plan.price)+'/mo':'Explore plans'}</td>
                 </tr>
               ))}
             </tbody>
