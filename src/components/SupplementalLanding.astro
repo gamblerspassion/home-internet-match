@@ -1,4 +1,6 @@
 ---
+import {providerBrandStyle} from '@lib/him-provider-brand.mjs';
+import {resultDesignEnabled} from '@lib/him-result-design.mjs';
 import ProviderCityIntelligence from './ProviderCityIntelligence.astro';
 import LocalOfferDetails from './LocalOfferDetails.astro';
 import NearbyShoppingAreas from './NearbyShoppingAreas.astro';
@@ -23,6 +25,9 @@ const {context:c}=Astro.props;
 const p=c.provider,local=!!c.location,isState=['state','provider-state'].includes(c.family),compare=c.family==='comparison',deals=c.family==='deals-provider';
 const {heading,hero,lead,localAdvice,faqs,facts,options}=shoppingCopy(c);
 const providerCity=c.family==='provider-city';
+const brandedPreview=resultDesignEnabled(Astro.url.pathname);
+const duel=compare&&brandedPreview&&options.length===2;
+const brandStyle=duel?options.map((o:any,i:number)=>providerBrandStyle(o.slug).replaceAll('--him-provider-',i?'--him-b-':'--him-a-')).join(';'):p?providerBrandStyle(p.slug):'';
 const namedAreas=c.family==='city'?neighborhoodLinks(c.path):[];
 const label=c.location||'your home',checkout=providerHandoffUrl(p?.slug);
 const fmt=n=>Number(n).toLocaleString('en-US');
@@ -34,7 +39,7 @@ const chosen=c.scope?.providerCounts.find(v=>v.slug===p?.slug);
 const independentZipLinks=c.family==='state'?listStateTemplatePaths(c.st,'zip').map(path=>({path,...getRouteRecord(path)})):[];
 const breadcrumbs=[{name:'Internet Providers',url:'/providers/'},...(p&&local?[{name:p.name,url:nationalPath(p.slug)}]:[]),...(local&&!isState?[{name:c.stateName,url:c.statePath+'/'}]:[]),{name:local?label:p?p.name:compare?'Compare providers':'Internet plans'}];
 ---
-<section class:list={["section","supplemental-landing",p&&"finish-supplemental-product"]} style="padding-top:var(--space-xl)"><div class="container">
+<section class:list={["section","supplemental-landing",p&&"finish-supplemental-product",duel&&"him-legacy-matchup",p&&"him-branded-provider"]} style={`padding-top:var(--space-xl);${brandStyle}`}><div class="container">
  <Breadcrumb items={breadcrumbs}/>
  {providerCity?<ProviderCitySales provider={p} location={label}/>:<>
  <div class="card shop-hero" aria-label="Find home internet">
@@ -53,6 +58,7 @@ const breadcrumbs=[{name:'Internet Providers',url:'/providers/'},...(p&&local?[{
    {!p&&<><strong>Find plans for your home</strong><SearchBar placeholder="ZIP code or city"/></>}
   </div>
  </div>
+ {duel&&<div class="him-compact-duel" aria-label="Compare the two providers">{options.map(o=><article style={providerBrandStyle(o.slug)}>{o.logo&&<img src={o.logo} alt={o.name+" logo"} width="140" height="52"/>}<h2>{o.name}</h2><p>{tech(o.slug)}</p><strong>${o.startingPrice}/mo</strong><small>{providerTypicalDownload(o)} · starting rate</small></article>)}</div>}
  <nav class="shop-jump" aria-label="On this page"><a href="#plans">Plans &amp; pricing</a>{local&&<a href="#local-options">Local options</a>}<a href="#equipment">Equipment &amp; setup</a><a href="#faq">FAQs</a></nav>
  <GeographicZipOffers zips={c.family==='city'?c.displayedZips.map((v:any)=>v.zip):[]} name={c.name||''} state={c.st||''} stateName={c.stateName||''}>
  <section id="plans" class="shop-section"><h2>{p?`${p.name} plans${local?' in '+label:''}`:`Compare internet plans${local?' in '+label:''}`}</h2>
