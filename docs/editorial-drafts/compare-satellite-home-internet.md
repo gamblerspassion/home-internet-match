@@ -8,7 +8,7 @@ tags: ["satellite internet","Viasat","Starlink"]
 featured: false
 ---
 
-Satellite internet is worth investigating when a physical internet line cannot reach your house. Rather than choosing the largest advertised speed, compare the complete monthly bill, the equipment you need, and whether the provider can install service at your address.
+Need internet where fiber or cable cannot reach your house? Viasat offers satellite plans starting at $39.99/mo for 12 months, with advertised burst speeds up to 150 Mbps on Essentials and up to 200 Mbps on Unleashed Max. Equipment costs $15/mo extra. [Compare Viasat plans and request service](/provider/viasat/) or [check internet options near your home](/check-availability/). Rates and eligibility vary by address.
 
 Home Internet Match may earn compensation on qualifying orders. Compensation can influence featured placement; it does not establish which network performs best.
 
@@ -35,6 +35,8 @@ Add the published $15 monthly equipment lease to the introductory service price.
 | Unleashed Max | $124.99 | $1,499.88 | $194.99 |
 
 Over the full 24-month Essentials agreement, those published rates plus equipment total $1,679.76 before other charges, assuming the quoted rates remain unchanged. Ask about early termination before committing.
+
+**Ready to get connected?** [Choose a Viasat plan and request installation](/provider/viasat/). Confirm the address-specific rate and terms before finalizing.
 
 ## Satellite equipment and response time: Viasat versus Starlink
 
