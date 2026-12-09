@@ -19,7 +19,7 @@ const pair=example?[example.low,example.high].map(z=>matchup.rows.find(r=>r.zip=
 const fmt=(v:number)=>v.toLocaleString('en-US',{maximumFractionDigits:2});
 const slugName=(slug:string)=>supplementalProvider(slug)?.name||slug;
 const techName=(t:string)=>t==='fixed_wireless'?'Fixed wireless':t.charAt(0).toUpperCase()+t.slice(1);
-const facts=[{value:fmt(n.associatedZips),label:'Associated ZIP areas'},...(matched?[{value:fmt(matched.count),label:'ZIP areas with '+p.name+' modeled reports'}]:[{value:fmt(n.providerCounts.filter(v=>v.count>0).length),label:'Featured wireless / satellite networks with reports'}]),{value:fmt(n.evidenceZips),label:'ZIP areas with modeled evidence'}];
+const facts=[{value:fmt(n.associatedZips),label:'Associated ZIP areas'},...(matched?[{value:fmt(matched.count),label:'ZIP areas with '+p.name+(p.slug==='viasat'?' FCC reports':' modeled reports')}]:[{value:fmt(n.providerCounts.filter(v=>v.count>0).length),label:'Featured wireless / satellite networks with reports'}]),{value:fmt(n.evidenceZips),label:'ZIP areas with modeled evidence'}];
 const displayed=c.displayedZips||[];
 const first=displayed.slice(0,4),rest=displayed.slice(4);
 ---
@@ -28,7 +28,7 @@ const first=displayed.slice(0,4),rest=displayed.slice(4);
  <section id="local-options" class="se-band se-facts him-dark-panel">{scope.family==='provider-city'&&<span id="local-provider-guide" aria-hidden="true" style="scroll-margin-top:90px"></span>}
   <span class="se-kicker">LOCAL INTERNET RESEARCH</span>
   <h2>{p?p.name+' availability in '+label:'Internet options in '+label}</h2>
-  <p>Our modeled ZIP-area network evidence describes reported network presence, not guaranteed service at your address. Check the exact service location before choosing a plan.</p>
+  <p>{p?.slug==='viasat'?'Direct FCC satellite reporting, December 2025, describes reported network presence, not guaranteed service at your address.':'Our modeled ZIP-area network evidence describes reported network presence, not guaranteed service at your address.'} Check the exact service location before choosing a plan.</p>
   <dl class="se-metrics">{facts.map(f=><div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
   {localAdvice.length>0&&<div class="se-advice">{[...new Set(localAdvice)].map(t=><p>{t}</p>)}</div>}
   {!p&&n.directViasatZips>0&&<p class="se-note"><a href="/provider/viasat/">Viasat</a> has direct FCC satellite reports in {fmt(n.directViasatZips)} associated ZIP areas (December 2025). These are separate from the modeled network counts above.</p>}
