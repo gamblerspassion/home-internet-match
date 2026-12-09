@@ -188,3 +188,11 @@ body#i4a-marketplace .him-premium-editorial .hp-provider-contrast .hp-dual-facts
 @media(max-width:360px){
  body#i4a-marketplace .him-premium-editorial .hp-monthly-value .hp-price-number{font-size:22px}
 }
+
+/* Technology colors are stable across every research chart; labels remain explicit. */
+body#i4a-marketplace .him-premium-editorial .him-dark-panel [data-tech="fiber"]>i>b{background:#6ce3cd}
+body#i4a-marketplace .him-premium-editorial .him-dark-panel [data-tech="cable"]>i>b{background:#a6baff}
+body#i4a-marketplace .him-premium-editorial .him-dark-panel :is([data-tech="home-wireless"],[data-tech="fixed-wireless"])>i>b{background:#f4bd76}
+body#i4a-marketplace .him-premium-editorial .him-dark-panel [data-tech="satellite"]>i>b{background:#c9b2f4}
+body#i4a-marketplace .him-premium-editorial .him-dark-panel [data-tech="dsl"]>i>b{background:#b6c2d0}
+body#i4a-marketplace .him-premium-editorial .hp-feature-number>span{max-width:29ch}
