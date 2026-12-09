@@ -1,4 +1,5 @@
 ---
+import {providerBrandStyle} from '@lib/him-provider-brand.mjs';
 import CommerceGraphic from "@components/CommerceGraphic.astro";
 import PartnerOfferNotice from '@components/PartnerOfferNotice.astro';
 import Base from '@layouts/Base.astro';
@@ -376,7 +377,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
   @media(max-width:600px){.provider-hero{padding:14px!important}.provider-hero>.flex{gap:10px;display:grid;grid-template-columns:minmax(0,43%) minmax(0,1fr)}.provider-hero .brand-logo-wrap{width:100%;height:64px;border-radius:8px}.provider-hero .brand-logo-wrap img{width:100%;height:100%;padding:4px;object-fit:contain}.provider-hero h1{font-size:clamp(1.35rem,5vw,1.75rem)!important}.provider-hero .provider-hero-actions{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.provider-hero .provider-hero-actions .btn{min-height:44px;min-width:0;white-space:normal;font-size:13px;padding:8px 6px}.provider-hero .stats-bar{margin-top:12px!important;gap:8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-inline:0;margin-bottom:0;padding:10px 0}.provider-hero .stat-item{min-width:0;padding:4px}.provider-hero .stat-value{font-size:clamp(1.1rem,4.5vw,1.5rem)!important;overflow-wrap:anywhere}.provider-hero .stat-label{font-size:11px}}
 </style>
 
-  <section class="section provider-editorial-page" style="padding-top: var(--space-xl);">
+  <section class="section provider-editorial-page him-branded-provider" style={`padding-top:var(--space-xl);${providerBrandStyle(provider.slug)}`}>
     <div class="container">
       
 
