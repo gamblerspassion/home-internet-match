@@ -1339,6 +1339,7 @@ const allProviderNames:Record<string,string>=Object.fromEntries([...national,...
 
 <script>
 import {lookupZip} from '@lib/client/static-market.mjs';
+import {offerDownloadLabel,offerDownloadBasis,offerUploadLabel} from '@lib/offer-speed.mjs';
 import {serviceLocationForZip,clearServiceLocation,selectSignupZip,readServiceLocation} from '@lib/client/service-location.mjs';
 import {findExactPlan,checkMarketSelection} from '@lib/client/checkout-selection.mjs';
 import {providerHandoffUrl} from '@lib/provider-handoff.mjs';
@@ -1948,7 +1949,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function applyPlanOption(opt: HTMLOptionElement, pl: PartnerPlan) {
     for(const key of ['speed','speedLabel','speedBasis','uploadLabel','uploadSpeed','price','regularPrice','priceNote','contract','dataCap','features']) delete opt.dataset[key];
     opt.dataset.speed = String(pl.speed??0);
-    if(pl.speedEvidence){const e=pl.speedEvidence;opt.dataset.speedLabel=e.kind==='typical-range'?`${e.minMbps}–${e.maxMbps} Mbps`:`Up to ${e.maxMbps}+ Mbps`;opt.dataset.speedBasis='Typical download';if(e.uploadMinMbps&&e.uploadMaxMbps)opt.dataset.uploadLabel=`${e.uploadMinMbps}–${e.uploadMaxMbps} Mbps`;}
+    if(pl.speedEvidence){const e=pl.speedEvidence;opt.dataset.speedLabel=offerDownloadLabel(pl);opt.dataset.speedBasis=offerDownloadBasis(pl);if(e.uploadMinMbps&&e.uploadMaxMbps)opt.dataset.uploadLabel=`${e.uploadMinMbps}–${e.uploadMaxMbps} Mbps`;}
     if(pl.uploadSpeed!=null)opt.dataset.uploadSpeed=String(pl.uploadSpeed);
     if(pl.price!=null)opt.dataset.price=String(pl.price);
     if(pl.regularPrice!=null)opt.dataset.regularPrice=String(pl.regularPrice);
