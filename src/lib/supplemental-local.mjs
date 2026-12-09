@@ -4,6 +4,7 @@ import {gunzipSync} from 'node:zlib';
 import {resolve} from 'node:path';
 import {getAssociatedMarket,getStateMarket,getZipEvidence,getCommercialGeography} from './commercial-market.mjs';
 import {supplementalProvider,supplementalOffers} from './supplemental-catalog.mjs';
+import {viasatZipEvidence} from './viasat-zip-evidence.mjs';
 import {getSupplementalMask} from './supplemental-market.mjs';
 function read(name){const f=JSON.parse(readFileSync(resolve('src/data/commercial',name),'utf8'));if(f.schema!==2)throw Error('Invalid supplemental evidence');return JSON.parse(gunzipSync(Buffer.from(f.data??f.parts.map(p=>JSON.parse(readFileSync(resolve('src/data/commercial',p),'utf8')).data).join(''),'base64')));}
 const data=read('supplemental-local-city-v2.json'), zdata=read('supplemental-local-zcta-v2.json');
@@ -38,7 +39,8 @@ export function supplementalGeography(path){
  return {path:p,family,name,st,zips:[...zips],population,mask,slug,isState,statePath,generalPath};
 }
 export function supplementalLocalContext(path){
- const p=normalize(path),family=paths[p];if(!family)return null;const seg=p.split('/').slice(1), slug=seg[0]==='provider'||seg[0]==='deals'?seg[1]:null;
+ const p=normalize(path);if(p==='/provider/viasat'){const provider=supplementalProvider('viasat');const stateLinks=expansionStateDirectory().map(v=>({...v,zipCount:(getCommercialGeography('state',v.state)?.zips||[]).filter(z=>viasatZipEvidence(z)).length})).filter(v=>v.zipCount>0);return {path:p,family:'historical-provider',provider,options:[provider],title:'Viasat Internet Plans & Pricing — From $39.99/mo',stateLinks};}
+ const family=paths[p];if(!family)return null;const seg=p.split('/').slice(1), slug=seg[0]==='provider'||seg[0]==='deals'?seg[1]:null;
  const provider=slug?supplementalProvider(slug):null;
  if(family==='historical-provider'||family==='deals-provider')return {path:p,family,provider,options:[provider],title:provider.name+(family==='deals-provider'?' deals and plan terms':' internet plans and availability'),stateLinks:supplementalNationalSummary(slug)};
  if(family==='comparison'){const options=seg[1].split('-vs-').map(supplementalProvider);if(options.some(x=>!x))throw Error('Invalid supplemental comparison '+p);return {path:p,family,options,title:options.map(x=>x.name).join(' vs ')+' — plans, cost and availability'};}
@@ -46,7 +48,7 @@ export function supplementalLocalContext(path){
  const {name,st,zips,population,mask,isState,statePath,generalPath}=geography;
  const stateName=states[st][0];const location=isState?name:`${name}, ${stateName}`;
  const scope=isState?stateStats(st):stats(zips);
- const options=provider?[provider]:supplementalOffers(mask);const wired=isState?stateMarket(st).providers:getAssociatedMarket(name,st,zips).providers;
+ const options=provider?[provider]:supplementalOffers(mask|(zips.some(z=>viasatZipEvidence(z))?16:0));const wired=isState?stateMarket(st).providers:getAssociatedMarket(name,st,zips).providers;
  const i=provider?SUPPLEMENTAL_SLUGS.indexOf(provider.slug):-1;
  const displayedZips=isState?[]:[...zips].sort((a,b)=>Number(Boolean(rows[b]?.[i+1]?.[0]))-Number(Boolean(rows[a]?.[i+1]?.[0]))||a.localeCompare(b)).map(z=>({zip:z,evidence:supplementalZipEvidence(z),partners:getZipEvidence(z)}));
  const children=isState?expansionCityLinks(st,provider?.slug??null):expansionLinksForMarket(generalPath);
