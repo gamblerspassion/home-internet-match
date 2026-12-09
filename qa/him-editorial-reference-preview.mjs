@@ -1,7 +1,7 @@
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
 import {mkdirSync,writeFileSync} from 'node:fs';
-import {editorialReferences,editorialReferenceEnabled} from '../src/lib/him-editorial-reference.mjs';
+import {editorialReferences,editorialReferenceEnabled,editorialReferenceSelection} from '../src/lib/him-editorial-reference.mjs';
 import {marketContext} from '../src/lib/market-context.mjs';
 const out='evidence/editorial-reference';mkdirSync(out,{recursive:true});
 const origin='http://127.0.0.1:4173';
@@ -9,7 +9,9 @@ const env={HIM_EDITORIAL_REFERENCE_PREVIEW:'true',HIM_RESULT_DESIGN_PREVIEW:'tru
 assert(editorialReferences.every(p=>editorialReferenceEnabled(p,env)));
 assert(!editorialReferenceEnabled(editorialReferences[0],{...env,HIM_RELEASE_AUTHORIZED:'true'}));
 assert(!editorialReferenceEnabled(editorialReferences[0],{HIM_RESULT_DESIGN_PREVIEW:'true'}));
-assert(!editorialReferenceEnabled('/internet-providers/ohio',env));
+assert(!editorialReferenceEnabled('/',env));
+console.log('EDITORIAL_SELECTION',JSON.stringify(editorialReferenceSelection));
+for(const [family,paths] of Object.entries(editorialReferenceSelection.byFamily))assert(paths.length>=2,'Missing family '+family);
 const browser=await chromium.launch();const report=[];const failures=[];
 try{
  for(const path of editorialReferences){
@@ -39,5 +41,5 @@ try{
    finally{row.errors=errors;report.push(row);console.log('EDITORIAL_REFERENCE',JSON.stringify(row));await context.close();}
   }
  }
-}finally{await browser.close();writeFileSync(out+'/report.json',JSON.stringify({references:editorialReferences,report,failures},null,2));}
+}finally{await browser.close();writeFileSync(out+'/report.json',JSON.stringify({selection:editorialReferenceSelection,references:editorialReferences,report,failures},null,2));}
 assert.equal(failures.length,0,JSON.stringify(failures.map(f=>({path:f.path,width:f.width,error:f.failure}))));
