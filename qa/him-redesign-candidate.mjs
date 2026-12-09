@@ -11,6 +11,7 @@ const pinned=JSON.parse(readFileSync('qa/him-redesign-baseline.json','utf8'));
 const allowed=new Set(['src/lib/additional-provider-model.mjs','src/components/AdditionalProviderCards.astro','src/lib/client/additional-provider-cards.mjs',"src/components/GeographicMarketComparison.astro","src/components/GeographicIntelligence.astro","src/components/GeographicMarketGuide.astro","src/components/FinLocalContext.astro","src/components/AreaBroadbandReport.astro","src/components/FinGeographicMatchup.astro","src/components/LocalShoppingHero.astro","src/components/ProviderCityIntelligence.astro","src/components/ProviderSearch.astro","src/layouts/Base.astro","src/lib/client/static-market.mjs","src/pages/compare/[slug].astro","src/pages/internet-providers/[city].astro","src/pages/internet-providers/[stateAbbr]/[neighborhood].astro","src/pages/internet-providers/[state].astro","src/pages/internet-providers/zip/[zip].astro","src/pages/providers.astro","src/pages/zip-results.astro"]);
 // Exact, reviewed conversion fix exceptions; all other protected files retain baseline bytes.
 const reviewedCheckoutFix=new Map([
+ ['src/pages/internet-providers/index.astro','6dd29d8e29d51bac2da0d8430065654fcaa118aa'],
  ['src/components/HistoricalEditorialGuide.astro','a9576472f6e72c7041ff63e4d665efcd046ce45a'],
  ['src/components/SupplementalLanding.astro','e9863bb04501678e4aa7c61a4b771339c9222caa'],
  ['src/pages/provider/[slug].astro','98c683df05990181c396d124f4d9b457094122fc'],
