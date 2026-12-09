@@ -13,7 +13,7 @@ before_routes=gzjson(baseline/'route-ledger.json.gz')
 after_routes=gzjson(candidate/'route-ledger.json.gz')
 source_checks={k:before_source[k]==after_source[k] for k in ['routeCount','counts','zipCount','catalogHash','handoffs']}
 source_checks['routeLedgerExact']=before_routes==after_routes
-source_checks['protectedFileCount']=after_source['verifiedFiles']==before_source['verifiedFiles']-21
+source_checks['protectedFileCount']=after_source['verifiedFiles']==before_source['verifiedFiles']-23 # 21 design paths plus 2 exact fingerprint-pinned checkout fixes
 def iter_rows(p):
     with gzip.open(p,'rt',encoding='utf8') as f:
         for line in f:yield json.loads(line)
