@@ -8,7 +8,7 @@ tags: ["rural internet","coverage","installation"]
 featured: false
 ---
 
-Rural internet shopping is an address problem before it is a speed problem. A fiber line running down the road or a provider name appearing in your ZIP does not establish that a technician can connect your home. Follow the checks below in order, so you can distinguish a service you can order today from a network that might reach you later.
+Looking for internet at a rural address? [Compare reported providers and shop plans in your ZIP](/check-availability/). If wired service cannot reach the house, [explore Viasat satellite plans](/provider/viasat/) with published introductory rates from $39.99/mo plus equipment, or check fixed wireless options. Rural internet shopping is an address problem before it is a speed problem. A fiber line running down the road or a provider name appearing in your ZIP does not establish that a technician can connect your home. Follow the checks below in order, so you can distinguish a service you can order today from a network that might reach you later.
 
 ## Begin with the property, not the county
 
