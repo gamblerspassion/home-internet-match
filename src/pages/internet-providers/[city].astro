@@ -1,4 +1,5 @@
 ---
+import {resultDesignEnabled} from '@lib/him-result-design.mjs';
 import Base from '@layouts/Base.astro';
 import GeographicZipOffers from '@components/GeographicZipOffers.astro';
 import LocalShoppingHero from '@components/LocalShoppingHero.astro';
@@ -98,7 +99,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
 
   <GeographicZipOffers zips={market.zipCodes} name={cityData.name} state={market.state} stateName={stateName}>
   <div id="static-providers" class="reveal" style="margin-bottom:var(--space-2xl);">
-    <div class="local-offers-heading"><h2>Compare internet plans</h2><span>{providers.length} wired partner options</span></div>
+    <div class="local-offers-heading"><h2>{resultDesignEnabled(Astro.url.pathname)?'Your internet matches':'Compare internet plans'}</h2><span>{providers.length} wired partner options</span></div>
     <p class="local-offers-note">Reported local service areas. Offers vary by address.</p>
     {!providers.length&&<p class="text-secondary">No wired partner plan is listed for the associated ZIP areas. Compare the wireless and satellite choices below and check your address.</p>}
     <div class="flex flex-col gap-md">

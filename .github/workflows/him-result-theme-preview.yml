@@ -1,8 +1,8 @@
-name: HIM result design foundation preview
+name: HIM integrated result preview
 on:
   push:
     branches: [him-result-design-2026-12-09]
-    paths: [src/styles/him-result-design.css, qa/him-result-theme-preview.mjs, .github/workflows/him-result-theme-preview.yml]
+    paths: [src/styles/him-result-design.css, qa/him-result-integrated-preview.mjs, .github/workflows/him-result-theme-preview.yml]
 permissions:
   contents: read
 jobs:
@@ -13,6 +13,7 @@ jobs:
       CI: 'true'
       I4A_RELEASE_AUTHORIZED: 'false'
       HIM_RELEASE_AUTHORIZED: 'false'
+      HIM_RESULT_DESIGN_PREVIEW: 'true'
       HIM_ORDER_SUBMISSION_ENABLED: 'false'
       HIM_PRIVATE_PUBLICATION_REHEARSAL: 'false'
       ASTRO_TELEMETRY_DISABLED: '1'
@@ -25,10 +26,11 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci --no-audit --no-fund
+      - run: node --test qa/him-result-design-scope.test.mjs
       - run: npm run prebuild
       - run: npm install --no-save --package-lock=false --no-audit --no-fund playwright
       - run: npx playwright install --with-deps chromium
-      - name: Render real Astro pages with candidate theme
+      - name: Render integrated Astro result pages
         run: |
           set -euo pipefail
           mkdir -p evidence
@@ -40,10 +42,10 @@ jobs:
             if ! kill -0 "$pid" 2>/dev/null; then cat evidence/server.log; exit 1; fi
             sleep 2
           done
-          node qa/him-result-theme-preview.mjs
+          node qa/him-result-integrated-preview.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: him-result-theme-foundation-evidence
+          name: him-result-integrated-preview-evidence
           path: evidence/
           retention-days: 14

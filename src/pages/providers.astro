@@ -1,4 +1,5 @@
 ---
+import {resultDesignEnabled} from '@lib/him-result-design.mjs';
 import CommerceGraphic from "@components/CommerceGraphic.astro";
 import Base from '@layouts/Base.astro';
 import {listOriginalProviderReferences} from '@lib/original-provider-reference.mjs';
@@ -89,7 +90,7 @@ const faqs=[{question:'How do I find internet providers near me?',answer:'Enter 
       </div>
 
       <!-- Filters -->
-      <div id="filters-bar" class="flex items-center justify-between flex-wrap gap-md" style="margin-bottom: var(--space-lg);">
+      {!resultDesignEnabled(Astro.url.pathname)&&<div id="filters-bar" class="flex items-center justify-between flex-wrap gap-md" style="margin-bottom: var(--space-lg);">
         <div class="filter-bar">
           <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
           {filters.map(type => <button type="button" class="filter-btn" data-filter={type} aria-pressed="false">{getTypeLabel(type)}</button>)}
@@ -103,12 +104,12 @@ const faqs=[{question:'How do I find internet providers near me?',answer:'Enter 
             <option value="footprint">Reported ZIP areas</option>
           </select>
         </div>
-      </div>
+      </div>}
 
       <!-- Provider List (server-rendered, all providers) -->
       <div id="provider-list-container">
         <div id="results-header" style="margin-bottom: var(--space-lg); padding-bottom: var(--space-lg); border-bottom: 2px solid var(--border);">
-          <h2 style="font-size: var(--text-2xl); margin-bottom: var(--space-sm);">Compare provider plans</h2>
+          <h2 style="font-size: var(--text-2xl); margin-bottom: var(--space-sm);">{resultDesignEnabled(Astro.url.pathname)?'Explore our featured internet providers':'Compare provider plans'}</h2>
           <p class="text-secondary">Browse wired, wireless and satellite plans. Search your ZIP to narrow the list. We may earn a commission on qualifying Starlink purchases.</p>
         </div>
         <p id="directory-count" role="status">{allProviders.length+supplemental.length} providers with published shopping guides</p>

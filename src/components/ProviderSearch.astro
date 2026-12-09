@@ -397,7 +397,7 @@ const initialMarket=autoSearch&&zip?getZipMarket(zip):null;
    const scratch = document.createElement('div');
    container.setAttribute('aria-busy','true');
    const loading=document.createElement('p');loading.className='him-results-loading';loading.setAttribute('role','status');loading.textContent='Finding internet options…';container.replaceChildren(loading);
-   const result = await searchInto(scratch, query,{navigationMode:mode==='address'?'address':mode==='zip-results'?'exact-shopping':'shopping',showLocationHeading:mode!=='zip-results'&&mode!=='geographic'});
+   const result = await searchInto(scratch, query,{navigationMode:mode==='address'?'address':mode==='zip-results'?'exact-shopping':'shopping',showLocationHeading:mode!=='zip-results'&&mode!=='geographic',simpleMatches:document.body.dataset.himResultDesign==='candidate'});
    if (current !== sequence) return;
    container.replaceChildren(...scratch.childNodes);
    container.removeAttribute('aria-busy');
