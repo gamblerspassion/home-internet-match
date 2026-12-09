@@ -1,4 +1,6 @@
 ---
+import HimMarketEditorialReference from "@components/HimMarketEditorialReference.astro";
+import {editorialReferenceEnabled} from "@lib/him-editorial-reference.mjs";
 import {providerBrandStyle} from '@lib/him-provider-brand.mjs';
 import {providerHandoffUrl} from '@lib/provider-handoff.mjs';
 import ProviderCityIntelligence from '@components/ProviderCityIntelligence.astro';
@@ -41,9 +43,12 @@ const entry=comparisonRows([p])[0].entry;
 <div class="finish-local-facts"><div class="stats-bar"><div class="stat-item"><div class="stat-value">{price(p.startingPrice)}</div><div class="stat-label">{priceScopeLabel(entry?.priceScope)} where eligible{entry&&<> · {speed(entry.downloadMbps)}</>}</div></div><div class="stat-item"><div class="stat-value">{speed(c.summary.highest)}</div><div class="stat-label">Highest advertised tier</div></div><div class="stat-item"><div class="stat-value">{c.zipRows.filter(z=>z.providers.some(v=>v.slug===p.slug)).length}</div><div class="stat-label">ZIP areas with provider reports</div></div></div><nav class="flex flex-wrap gap-sm" aria-label="On this page" style="margin-bottom:var(--space-md)"><a href="#local-plans">Plans</a><a href="#local-markets">Find your ZIP</a><a href="#compare">Compare</a><a href="#about">Coverage and buying guide</a><a href="#faq">FAQs</a></nav></div>
 <section id="local-markets" class="card" style="margin-block:var(--space-xl)"><h2>Check {p.name} near your service address</h2><p>Compare the exact ZIP before choosing a plan. The listed ZIPs have reported service from {p.name}, but the network may not reach your home.</p>{examples.length>0&&<div class="flex flex-wrap gap-sm">{examples.map(z=><a class="btn btn-secondary btn-sm" href={z.href}>Compare ZIP {z.zip}</a>)}</div>}<div style="margin-top:var(--space-md)"><SearchBar placeholder="Enter service ZIP" actionLabel="Search Plans" exactShopping/></div><p><a href="/check-availability/">Check availability at your street address</a></p></section>
 </>}
+{editorialReferenceEnabled(path)?<HimMarketEditorialReference path={path}/>:<>
 {!providerCity&&<GeographicMarketComparison context={c}/>}
 {providerCity&&<ProviderCityIntelligence provider={p} path={path} zips={c.zips} location={location}/>}
 <GeographicMarketGuide context={c}/>
+
+</>}
 <div id="faq" class="reveal"><h2>{p.name} in {location}: frequently asked questions</h2>{faqs.map(f=><details class="faq-item"><summary class="faq-question">{f.question}</summary><div class="faq-answer"><div class="faq-answer-inner">{f.answer}</div></div></details>)}</div>
 <div class="card" style="margin-top:var(--space-xl)"><h2>Request {p.name} service</h2><p>Confirm your address, available plan, actual charges and installation timing before placing an order.</p><a class="btn btn-cta" href={handoff||"#get-connected"} target={handoff?"_blank":undefined} rel={handoff?"sponsored noopener noreferrer":undefined} data-signup-provider={handoff?undefined:p.slug} data-provider-handoff={handoff?p.slug:undefined}>Order Now</a></div>
 </div></section></Base>
