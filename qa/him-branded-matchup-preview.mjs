@@ -19,11 +19,15 @@ const inspect=async(path,width,kind,slug,shots)=>{
  try{
   await page.setViewportSize({width,height:900});const res=await page.goto(origin+path.replace(/\/$/,'')+'/',{waitUntil:'load',timeout:90000});assert.equal(res.status(),200);
   await page.evaluate(()=>document.fonts.ready);
+  await page.waitForTimeout(900);
   await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
   assert.equal(await page.locator('body').getAttribute('data-him-result-design'),'candidate');
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
   if(kind==='pair'){
    row.layout=await page.locator('.him-fight-ring').evaluate(r=>{const cards=[...r.children].map(c=>{const b=c.getBoundingClientRect();return {x:b.x,y:b.y,w:b.width,h:b.height,border:getComputedStyle(c).borderTopColor,overflow:c.scrollWidth>c.clientWidth+1}});return {cards,ringWidth:r.getBoundingClientRect().width,ringHeight:r.getBoundingClientRect().height,vs:getComputedStyle(r,'::after').content};});
+   if(shots)await page.locator('.him-fight-ring').screenshot({path:out+'/'+path.split('/').filter(Boolean).at(-1)+'-'+width+'-ring.png',animations:'disabled',style:'.site-header,.sticky-cta{visibility:hidden!important}'});
+   row.statVisibility=await page.locator('.him-fight-ring .stat-item').evaluateAll(xs=>xs.map(x=>{const r=x.getBoundingClientRect(),p=x.parentElement.getBoundingClientRect();const c=getComputedStyle(x);return {text:x.innerText,opacity:c.opacity,visibility:c.visibility,width:r.width,parentWidth:p.width,overflow:x.scrollWidth>x.clientWidth+2};}));
+   assert.equal(row.statVisibility.length,6);assert(row.statVisibility.every(v=>v.opacity==='1'&&v.visibility==='visible'&&v.width>=v.parentWidth-2&&!v.overflow),'Statistics must be fully visible and readable');
    const [a,b]=row.layout.cards;
    assert(a&&b&&row.layout.cards.length===2);assert(Math.abs(a.w-b.w)<2&&Math.abs(a.h-b.h)<2&&Math.abs(a.y-b.y)<2,'Unequal matchup corners');
    assert(a.x<b.x&&a.x+a.w<=b.x+1,'Matchup must be side by side');assert(!a.overflow&&!b.overflow);
@@ -31,7 +35,6 @@ const inspect=async(path,width,kind,slug,shots)=>{
    if(width<=390)assert(row.layout.ringHeight<=390,'Mobile matchup excessive height '+row.layout.ringHeight);
    const tables=await page.locator('.him-matchup-page table.compare-table').evaluateAll(ts=>ts.map(t=>({width:t.getBoundingClientRect().width,parent:t.parentElement.clientWidth,scroll:t.scrollWidth})));
    assert(tables.every(t=>t.width<=t.parent+2&&t.scroll<=t.width+2),'Comparison table overflows');
-   if(shots)await page.locator('.him-fight-ring').screenshot({path:out+'/'+path.split('/').filter(Boolean).at(-1)+'-'+width+'-ring.png',style:'.site-header,.sticky-cta{visibility:hidden!important}'});
   }else if(kind==='alternate'){
    const ring=page.locator('.him-compact-duel');await ring.waitFor();
    row.layout=await ring.evaluate(e=>({height:e.getBoundingClientRect().height,cards:[...e.children].map(c=>{const b=c.getBoundingClientRect();return {x:b.x,y:b.y,w:b.width,h:b.height,overflow:c.scrollWidth>c.clientWidth+1}})}));
