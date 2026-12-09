@@ -31,7 +31,7 @@ const mobileHotspotProviders = allProviders.filter(p => p.types.includes('5g') |
 const wirelessTypes = [
   { name: '5G Home Internet', icon: '📱', desc: 'Uses 5G cellular towers to deliver home internet without wires. A home gateway receives the cellular signal. Setup and available speeds depend on the product and address.', providers: fiveGProviders, pros: ['No installation required', 'No contracts with most providers', 'Expanding rapidly'], cons: ['Speed varies by location', 'Performance depends on tower distance', 'May have deprioritization'] },
   { name: 'Fixed Wireless', icon: '📶', desc: 'A radio antenna on your roof communicates with a nearby tower to deliver broadband without cables. Compare the plan and equipment available at your address. Popular in suburban and rural areas where cable and fiber aren\'t available.', providers: fixedWirelessProviders, pros: ['Available in underserved areas', 'Fast installation', 'Competitive speeds'], cons: ['Requires line-of-sight to tower', 'Weather can affect signal', 'May need outdoor equipment'] },
-  { name: 'Satellite Internet', icon: '🛰️', desc: 'Beams internet from satellites in orbit directly to a dish at your home. Availability varies by service location. Starlink uses low-Earth-orbit satellites.', providers: satelliteProviders, pros: ['May serve remote areas', 'No ground infrastructure needed', 'Multiple residential plans'], cons: ['Higher latency than wired', 'Can be affected by weather', 'May have data limits'] },
+  { name: 'Satellite Internet', icon: '🛰️', desc: 'Beams internet from satellites in orbit directly to a dish at your home. Availability varies by service location. Viasat uses geostationary satellite service; Starlink uses low-Earth-orbit satellites. Compare installation, data policies and monthly charges.', providers: satelliteProviders, pros: ['May serve remote areas', 'No ground infrastructure needed', 'Multiple residential plans'], cons: ['Higher latency than wired', 'Can be affected by weather', 'May have data limits'] },
 ];
 
 const comparisonData = [
@@ -39,16 +39,16 @@ const comparisonData = [
   { type: 'Cable', wireless: false, speed: 'Compare cable tiers', latency: 'Varies by network', reliability: 'Varies by connection', install: 'Professional required', contract: 'Varies', best: 'Most households' },
   { type: '5G Home', wireless: true, speed: 'Varies by plan and signal', latency: 'Varies by network', reliability: 'Varies by connection', install: 'Self-install (plug in)', contract: 'Usually none', best: 'Renters, no-contract seekers' },
   { type: 'Fixed Wireless', wireless: true, speed: 'Varies by plan and signal', latency: 'Varies by network', reliability: 'Varies by connection', install: 'Antenna installation', contract: 'Varies', best: 'Rural & suburban areas' },
-  { type: 'Satellite', wireless: true, speed: 'Varies by plan and location', latency: 'Varies by network', reliability: 'Varies by connection', install: 'Dish installation', contract: 'Usually none', best: 'Remote & rural areas' },
+  { type: 'Satellite', wireless: true, speed: 'Varies by plan and location', latency: 'Varies by network', reliability: 'Varies by connection', install: 'Dish installation', contract: 'Varies by plan', best: 'Remote & rural areas' },
   { type: 'DSL', wireless: false, speed: 'Varies by line', latency: 'Varies by network', reliability: 'Varies by connection', install: 'Professional/self', contract: 'Varies', best: 'Budget-conscious users' },
 ];
 
 const faqs = [
   { question: 'What is wireless home internet?', answer: 'Wireless home internet delivers broadband without physical cables to your home. This includes 5G home internet (uses cellular towers), fixed wireless (uses radio towers), and satellite internet (uses orbiting satellites). These technologies are increasingly popular alternatives to traditional cable and fiber connections.' },
   { question: 'Is wireless internet as fast as cable or fiber?', answer: 'Wireless performance depends on the network, signal and plan. Compare typical speeds, upload rates and latency for your address with the wired plans you can order.' },
-  { question: 'What is the best wireless internet provider?', answer: `The best choice depends on your address, network capacity, equipment requirements and budget. Compare T-Mobile Home Internet, AT&T Internet Air and Starlink where available.` },
+  { question: 'What is the best wireless internet provider?', answer: `The best choice depends on your address, network capacity, equipment requirements and budget. Compare Viasat, AT&T Internet Air, T-Mobile Home Internet and Starlink where available.` },
   { question: 'Can I use wireless internet for gaming?', answer: 'For gaming, compare latency, packet loss and stability during busy hours. Fiber may be a good choice for frequent online gaming; test wireless or satellite at your home before switching.' },
-  { question: 'Do I need a contract for wireless internet?', answer: 'T-Mobile Home Internet and AT&T Internet Air advertise no annual contract. Check current Starlink service and hardware terms directly. Promotional conditions and equipment obligations can vary.' },
+  { question: 'Do I need a contract for wireless internet?', answer: 'T-Mobile Home Internet and AT&T Internet Air advertise no annual contract. Viasat Essentials requires a 24-month agreement; Unleashed and Unleashed Max have no long-term contract. Check current Starlink service and hardware terms directly. Promotional conditions and equipment obligations can vary.' },
   { question: 'Is wireless internet good for working from home?', answer: `Wireless can work well for remote work. Check upload performance, signal strength and connection stability during your usual working hours, including any VPN requirements.` },
   { question: 'What is the difference between 5G home internet and mobile hotspot?', answer: '5G home internet uses a dedicated indoor gateway plugged into a wall outlet — it\'s designed for whole-home coverage with unlimited data. Mobile hotspots use a portable device with limited data. Home 5G offers much faster speeds and is meant to replace wired broadband.' },
   { question: 'Can I get wireless internet in a rural area?', answer: `Fixed wireless and satellite may be useful in rural areas. Check your exact address and equipment requirements before choosing a plan.` },
@@ -64,7 +64,7 @@ const schemas = [
 ---
 <Base
   title="Wireless Home Internet — 5G & Fixed Wireless (2026)"
-  description="Compare T-Mobile Home Internet, AT&T Internet Air and Starlink home internet. Check published plans and availability at your address."
+  description="Compare Viasat, AT&T Internet Air, T-Mobile Home Internet and Starlink home internet. Check published plans and availability at your address."
   schema={schemas}
   supplementalProviders={supplemental}
 >
