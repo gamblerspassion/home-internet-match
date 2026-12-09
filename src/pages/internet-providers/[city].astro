@@ -131,7 +131,61 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
       <p style="color:var(--text-secondary);font-size:var(--text-sm);margin-bottom:var(--space-lg);">
         {zipCoverageSummary.length} of {cityData.zipCodes.length} ZIP codes in {cityData.name} have associated ZIP records. Click any ZIP for detailed plans and pricing.
       </p>
-      <details open={!resultDesignEnabled(Astro.url.pathname)} class="him-editorial-table" data-him-research-disclosure={resultDesignEnabled(Astro.url.pathname)?true:undefined}><summary>View all listed partner coverage rows</summary><div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+      {resultDesignEnabled(Astro.url.pathname)?<><div class="him-coverage-preview"><div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+        <table class="compare-table i4a-mobile-data" style="min-width:500px;">
+          <thead>
+            <tr>
+              <th>ZIP Code</th>
+              <th>Reported providers</th>
+              <th>Partner count</th>
+              <th>Fiber</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {zipCoverageSummary.slice(0, 4).map(z => {
+              const fiberCount = z.providers.filter(p => p.fiber).length;
+              const nhLabel = z.providers.map(p=>p.name).join(', ');
+              return (
+                <tr>
+                  <td data-label="ZIP code"><a href={zipLink(z.zip)} style="font-weight:700;color:var(--brand-blue);">{z.zip}</a></td>
+                  <td data-label="Reported providers" style="font-size:var(--text-sm);color:var(--text-secondary);">{nhLabel || '—'}</td>
+                  <td data-label="Partner count">{z.providers.length} provider{z.providers.length !== 1 ? 's' : ''}</td>
+                  <td data-label="Fiber">{fiberCount > 0 ? <span style="color:var(--brand-green);font-weight:600;">&#10003; {fiberCount} fiber</span> : <span style="color:var(--text-tertiary);">—</span>}</td>
+                  <td data-label="Options"><a href={zipLink(z.zip)} style="font-size:var(--text-sm);color:var(--brand-blue);">View plans &rarr;</a></td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div></div>{zipCoverageSummary.length>4&&<details class="him-editorial-table" data-him-research-disclosure><summary>See more ZIP coverage comparisons</summary><div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
+        <table class="compare-table i4a-mobile-data" style="min-width:500px;">
+          <thead>
+            <tr>
+              <th>ZIP Code</th>
+              <th>Reported providers</th>
+              <th>Partner count</th>
+              <th>Fiber</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {zipCoverageSummary.slice(4, 20).map(z => {
+              const fiberCount = z.providers.filter(p => p.fiber).length;
+              const nhLabel = z.providers.map(p=>p.name).join(', ');
+              return (
+                <tr>
+                  <td data-label="ZIP code"><a href={zipLink(z.zip)} style="font-weight:700;color:var(--brand-blue);">{z.zip}</a></td>
+                  <td data-label="Reported providers" style="font-size:var(--text-sm);color:var(--text-secondary);">{nhLabel || '—'}</td>
+                  <td data-label="Partner count">{z.providers.length} provider{z.providers.length !== 1 ? 's' : ''}</td>
+                  <td data-label="Fiber">{fiberCount > 0 ? <span style="color:var(--brand-green);font-weight:600;">&#10003; {fiberCount} fiber</span> : <span style="color:var(--text-tertiary);">—</span>}</td>
+                  <td data-label="Options"><a href={zipLink(z.zip)} style="font-size:var(--text-sm);color:var(--brand-blue);">View plans &rarr;</a></td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div></details>}</>:      <details open={!resultDesignEnabled(Astro.url.pathname)} class="him-editorial-table" data-him-research-disclosure={resultDesignEnabled(Astro.url.pathname)?true:undefined}><summary>View all listed partner coverage rows</summary><div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
         <table class="compare-table i4a-mobile-data" style="min-width:500px;">
           <thead>
             <tr>
@@ -158,7 +212,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
             })}
           </tbody>
         </table>
-      </div></details>
+      </div></details>}
     </div>
   )}
 
@@ -270,26 +324,6 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
       </div>
       <div style="margin-top:var(--space-lg);text-align:center;">
         <a href="/cheap-internet" class="btn btn-primary">View All Cheap Internet Options →</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- CTA BLOCK -->
-  <div class="reveal" style="margin-bottom:var(--space-2xl);">
-    <div class="card" style="padding:var(--space-2xl);background:#dae5fa;border:1px solid rgba(0,82,255,0.2);">
-      <h2 style="text-align:center;margin-bottom:var(--space-xs);">Not Sure Which Provider Is Best in {cityData.name}, {stateName}?</h2>
-      <p style="color:var(--text-secondary);margin-bottom:var(--space-xl);max-width:500px;margin-inline:auto;text-align:center;">Request help comparing partner options and confirming service at your address.</p>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--space-lg);align-items:start;">
-        <div style="text-align:center;">
-          <p style="font-weight:700;font-size:var(--text-md);margin-bottom:var(--space-sm);">Sign Up Online</p>
-          <a href="#get-connected" class="btn btn-cta btn-lg" style="width:100%;">Get Connected Now</a>
-          
-        </div>
-        <div style="text-align:center;">
-          <p style="font-weight:700;font-size:var(--text-md);margin-bottom:var(--space-sm);">Compare Plans</p>
-          <a href="/compare" class="btn btn-secondary btn-lg" style="width:100%;">Compare All Providers</a>
-          <p style="font-size:var(--text-xs);color:var(--text-tertiary);margin-top:var(--space-xs);">Side-by-side plan comparison</p>
-        </div>
       </div>
     </div>
   </div>
@@ -423,6 +457,26 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
   </div>
 
   </HimSupportingDetail>
+  <!-- CTA BLOCK -->
+  <div class="reveal" style="margin-bottom:var(--space-2xl);">
+    <div class:list={["card",resultDesignEnabled(Astro.url.pathname)&&"him-final-match-cta"]} style="padding:var(--space-2xl);background:#dae5fa;border:1px solid rgba(0,82,255,0.2);">
+      <h2 style="text-align:center;margin-bottom:var(--space-xs);">Not Sure Which Provider Is Best in {cityData.name}, {stateName}?</h2>
+      <p style="color:var(--text-secondary);margin-bottom:var(--space-xl);max-width:500px;margin-inline:auto;text-align:center;">Request help comparing partner options and confirming service at your address.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--space-lg);align-items:start;">
+        <div style="text-align:center;">
+          <p style="font-weight:700;font-size:var(--text-md);margin-bottom:var(--space-sm);">Sign Up Online</p>
+          <a href="#get-connected" class="btn btn-cta btn-lg" style="width:100%;">Get Connected Now</a>
+          
+        </div>
+        <div style="text-align:center;">
+          <p style="font-weight:700;font-size:var(--text-md);margin-bottom:var(--space-sm);">Compare Plans</p>
+          <a href="/compare" class="btn btn-secondary btn-lg" style="width:100%;">Compare All Providers</a>
+          <p style="font-size:var(--text-xs);color:var(--text-tertiary);margin-top:var(--space-xs);">Side-by-side plan comparison</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ═══════════════════════════════════════════
        STEP 15: EDITORIAL DISCLAIMER + METHODOLOGY
        ═══════════════════════════════════════════ -->
