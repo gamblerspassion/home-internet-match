@@ -4,8 +4,8 @@ const label=z=>'ZIP '+z;
 const area=n=>n===1?'ZIP area':'ZIP areas';
 const names=rows=>[...new Set(rows.map(p=>p.name).filter(Boolean))].join(', ');
 export function geographicBuyingDecision({family,zips,zipRows,providerName=null}){
- const total=zips.length;
- if(!total||new Set(zips).size!==total||zipRows.length!==total||new Set(zipRows.map(r=>r.zip)).size!==total||zipRows.some(r=>!zips.includes(r.zip)))throw Error('Invalid local buying scope');
+ const total=zips.length,postalSet=new Set(zips);
+ if(!total||postalSet.size!==total||zipRows.length!==total||new Set(zipRows.map(r=>r.zip)).size!==total||zipRows.some(r=>!postalSet.has(r.zip)))throw Error('Invalid local buying scope');
  const ranked=[...zipRows].sort((a,b)=>b.providers.length-a.providers.length||a.zip.localeCompare(b.zip));
  const positive=ranked.filter(r=>r.providers.length>0),multiple=positive.filter(r=>r.providers.length>1);
  const fiber=positive.filter(r=>r.providers.some(p=>p.fiber)),cable=positive.filter(r=>r.providers.some(p=>p.cable));
