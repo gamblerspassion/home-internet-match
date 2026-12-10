@@ -6,7 +6,7 @@ export function offerMonthlyPrice(o){const v=o&&Object.hasOwn(o,'monthlyPrice')?
 export function offerSpeedRank(o){const e=o?.speedEvidence;const v=e?.burstMbps??e?.advertisedMaxMbps??e?.maxMbps??o?.downloadMbps??o?.speed;return typeof v==='number'&&Number.isFinite(v)&&v>0?v:0;}
 export function compareAdvertisedOffers(a,b){return (offerMonthlyPrice(a)??Infinity)-(offerMonthlyPrice(b)??Infinity)||offerSpeedRank(b)-offerSpeedRank(a);}
 export function lowestAdvertisedOffer(offers=[],date=new Date().toISOString().slice(0,10)){return offers.filter(o=>offerMonthlyPrice(o)!==null&&!o.historicalPrice&&(!o.offerExpiration||o.offerExpiration>=date)).sort(compareAdvertisedOffers)[0]??null;}
-export function pricedOffer(p){return lowestAdvertisedOffer(p?.offers??p?.plans??[]);}
+export function pricedOffer(p){return headlinePriceOffer(p?.offers??p?.plans??[]);}
 export function cardDownloadLabel(o){if(!o)return '';const label=offerDownloadLabel(o);return !o.speedEvidence&&offerSpeedRank(o)>0?'Up to '+label:label==='See listed tiers'?(o.name||'High-Speed Internet'):label;}
 export function providerTypicalDownload(p){const o=pricedOffer(p);return `${offerDownloadLabel(o)}${o?.speedEvidence?.kind==='network-baseline'?' burst speed':o?.speedEvidence?.kind==='address-variable'?'':o?.speedEvidence?' typical':''}`;}
 export function offerUploadLabel(o){const e=o?.speedEvidence;if(e?.uploadMinMbps&&e?.uploadMaxMbps)return `${e.uploadMinMbps}–${e.uploadMaxMbps} Mbps`;return formatDownloadMbps(o?.uploadMbps??o?.uploadSpeed);}
@@ -21,6 +21,6 @@ export function providerCardMetrics(p){
  const numeric=max>0&&!copper;
  const hasBurst=offers.some(o=>o.speedEvidence?.kind==='network-baseline');
  const hasTypical=offers.some(o=>o.speedEvidence?.kind?.startsWith('typical'));
- const speedLabel=copper?'High-Speed Internet':numeric?'Up to '+formatDownloadMbps(max)+(offers.some(o=>o.speedEvidence?.kind==='typical-up-to'&&offerSpeedRank(o)===max)?'+':''):(offers[0]?.name||'Home Internet');
+ const speedLabel=copper?'High-Speed Internet':numeric?'Up to '+(offers.some(o=>o.speedEvidence?.kind==='typical-up-to'&&offerSpeedRank(o)===max)?formatDownloadMbps(max).replace(' Mbps','+ Mbps').replace(' Gbps','+ Gbps'):formatDownloadMbps(max)):(offers[0]?.name||'Home Internet');
  return {priced,price:offerMonthlyPrice(priced),speedMbps:numeric?max:0,speedLabel,speedBasis:copper?'Home internet':numeric?hasBurst?'Maximum burst speed':hasTypical?'Published typical speeds':'Advertised speeds':'Home internet'};
 }
