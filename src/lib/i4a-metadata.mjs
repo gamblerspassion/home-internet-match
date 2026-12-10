@@ -8,6 +8,7 @@ import {supplementalLocalContext,getSupplementalExpansionFamily,expansionStateDi
 import {historicalEditorialGuide} from './historical-editorial-guides.mjs';
 import {historicalLocationGuide} from './historical-location-guides.mjs';
 import {getSeoDisposition,normalizePath} from './seo-publication.mjs';
+import {editorialMigrationActive,readSuccessorMetadata} from './him-article-migration.mjs';
 import {supplementalOffers} from './supplemental-catalog.mjs';
 import {getSupplementalMarket} from './supplemental-market.mjs';
 import {metroNetLegacyPlans} from './metronet-legacy.mjs';
@@ -124,7 +125,7 @@ Object.assign(staticPages,{
  '/internet-monopoly-report':['How Much Internet Choice Do Americans Really Have?','See how internet provider choice differs across local broadband markets. Explore reported network competition and find local plans.'],
  '/bill-shock':['Internet Bill Shock? See How to Compare Your Rate','Understand introductory pricing, recurring charges and plan terms. Compare your current internet bill with advertised rates.'],
  '/resources':['Internet Buying Guide — Get More Speed for Less','Use internet shopping tools, speed tests, bill comparisons and guides to choose your next plan with confidence.'],
- '/blog':['Internet Deals, Speed Tips & Money-Saving Guides','Find practical internet shopping advice, provider comparisons, Wi-Fi tips and ways to get more speed for your money.'],
+ '/blog':['Internet Shopping Guides — Compare Plans, Prices & Providers','Shop smarter with internet buying guides, provider comparisons, monthly cost worksheets, speed advice and installation checklists.'],
  '/provider/metronet':[`MetroNet Internet Plans — Legacy Rates From $${metroNetLegacyPlans[0].monthlyPrice}/mo`,`Compare MetroNet’s legacy fiber plans: ${metroNetLegacyPlans.map(p=>`${speed(p.downloadMbps)} for ${dollars(p.monthlyPrice)}`).join(', ')}. Shop current T-Mobile Fiber offers.`],
  '/internet-types/fiber':[`Fiber Internet Plans — 1 Gig From ${dollars(gig.monthlyPrice)}`,'Compare fiber internet speeds, prices and connection benefits. See how gigabit and multi-gig fiber stack up against other options.'],
  '/internet-types/cable':['Cable Internet — Compare Gigabit Plans & Prices','See cable internet speed tiers, monthly rates and how cable compares with fiber. Find an internet plan for your household.'],
@@ -133,6 +134,8 @@ Object.assign(staticPages,{
  '/internet-types/satellite':['Satellite Internet — Get Connected Beyond Cable','Explore satellite internet for homes with limited wired options. Compare speeds, plan rates and equipment considerations.'],
  '/internet-types/fixed-wireless':['Fixed Wireless Internet — Another Way to Get Online','Learn how fixed wireless connects your home and compare published plans, speeds and costs with wired alternatives.']
 });
+// Keep inherited title mappings intact; independent articles supply their own titles.
+if(editorialMigrationActive){for(const p of readSuccessorMetadata())blog.set(p.path,meta(p.title,p.description));}
 export function internet4AllMetadata(input,fallback={}){
  const path=normalizePath(input), family=getSeoDisposition(path)?.family, slug=path.split('/').at(-1);
  if(staticPages[path])return meta(...staticPages[path]);if(blog.has(path))return blog.get(path);if(path.startsWith('/blog/category/')&&categories[slug])return meta(...categories[slug]);
