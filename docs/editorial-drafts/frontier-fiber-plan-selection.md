@@ -23,7 +23,7 @@ We may earn compensation on qualifying orders, which may influence featured plac
 | Fiber 5 Gig | $104.99 | $25 |
 | Fiber 7 Gig | $124.99 | $20 |
 
-Rates in our commercial catalog reviewed December 10, 2026 include a qualifying $10 AutoPay discount. Taxes, fees and equipment charges may apply. Not all tiers are available at every address. Confirm the payment method, applicable price guarantee and regular rate in the order quote.
+Rates include a qualifying $10 AutoPay discount. Taxes, fees and equipment charges may apply. Not all tiers are available at every address. Confirm the payment method, applicable price guarantee and regular rate in the order quote.
 
 ## Where the biggest upgrade decision happens
 
@@ -35,7 +35,7 @@ For multi-gig plans, verify the gateway's Ethernet ports and device network adap
 
 ## Check whether you qualify for the free-service promotion
 
-Our partner catalog includes a two-month service promotion for qualifying new fiber accounts, including certain copper-to-fiber upgrades. Eligibility depends on the address and qualifying account. Do not assume that credits are included in the listed prices or guaranteed for every order. Confirm the current promotion and qualifying price-guarantee period before accepting service.
+Frontier offers a two-month service promotion for qualifying new fiber accounts, including certain copper-to-fiber upgrades. Eligibility depends on the address and qualifying account. Do not assume that credits are included in the listed prices or guaranteed for every order. Confirm the current promotion and qualifying price-guarantee period before accepting service.
 
 Frontier's advertised plans have no annual service commitment, but certain gift-card promotions may carry a prorated early termination fee during the first year. Credit-card AutoPay, non-AutoPay billing and printed statements can also affect the bill. Ask for the exact terms of your order.
 
