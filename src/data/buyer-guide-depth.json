@@ -26,8 +26,8 @@
     "slug": "low-income",
     "sections": [
       {
-        "heading": "Separate the plan from the benefit",
-        "body": "Compare the ordinary monthly price, then check the household’s eligibility for Lifeline and provider-specific discount programs. A low advertised price is not the same as an assistance benefit."
+        "heading": "Compare the plan and assistance separately",
+        "body": "Lifeline provides eligible households up to $9.25 per month toward qualifying internet or bundled service. Eligibility can be based on participation in qualifying assistance programs or household income at or below 135% of federal poverty guidelines. Compare ordinary plan prices first and confirm eligibility with Lifeline and the participating provider."
       },
       {
         "heading": "Calculate the first bill",
@@ -95,8 +95,8 @@
     "slug": "streaming",
     "sections": [
       {
-        "heading": "Count the streams you watch together",
-        "body": "Add simultaneous TVs, tablets and other activities rather than shopping for the largest speed label. A household streaming on several devices needs more headroom than one television."
+        "heading": "Choose speed around simultaneous streams",
+        "body": "Netflix recommends 5 Mbps for Full HD and 15 Mbps for 4K per stream. Four simultaneous 4K streams would use about 60 Mbps before other household activity. Compare entry-level plans with enough extra capacity for browsing, downloads and video calls."
       },
       {
         "heading": "Check data and video terms",
@@ -164,8 +164,8 @@
     "slug": "work-from-home",
     "sections": [
       {
-        "heading": "Start with work applications",
-        "body": "Consider concurrent video meetings, remote desktops, cloud backups and file uploads. Ask for the actual available upload tier, not just the download headline."
+        "heading": "Compare upload capacity for meetings",
+        "body": "Zoom recommends approximately 3.8 Mbps upload and 3 Mbps download for 1080p video. Multiple simultaneous meetings, file transfers and cloud backups increase the total demand. Compare the actual upload tier and test your workspace before choosing a faster plan."
       },
       {
         "heading": "Test where you work",
