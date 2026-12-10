@@ -1,6 +1,6 @@
 ---
-title: "Internet Under $50: How to Find a Plan That Stays Affordable"
-description: "Compare home internet options against a $50 monthly budget, including equipment, discounts and regular pricing after promotions."
+title: "A $50 Internet Budget: How Much Is Left After Fees?"
+description: "Compare advertised internet rates under $50 and calculate the room left for equipment, fees and recurring charges after promotions expire."
 date: 2026-12-09
 author: "Home Internet Match Team"
 category: "deals"
