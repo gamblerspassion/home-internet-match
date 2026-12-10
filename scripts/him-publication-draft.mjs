@@ -18,7 +18,7 @@ export function audit({pages,eligibility,origin=ORIGIN,preview=true,legacyArticl
  const wanted=new Map(eligibility.map(x=>[canon(origin,x.path),x]));
  if(wanted.size!==eligibility.length)throw Error('Duplicate eligibility path');
  // Exact predecessor links should never remain in a rendered internal navigation path.
- const oldArticleHref=legacyArticleSlugs.length?new RegExp('href=["\'](?:'+origin.replace(/[.*+?^${}()|[\]\\]/g,'\\ const seen=new Set(),errors=[],entries=[],counts=')+')?(/blog/(?:'+legacyArticleSlugs.join('|')+')/?)(?:[?#][^"\']*)?["\']','i'):null;
+ const oldArticleHref=legacyArticleSlugs.length?new RegExp("href=[\"'](?:"+origin.replaceAll(".","\\.")+")?(/blog/(?:"+legacyArticleSlugs.join("|")+")/?)(?:[?#][^\"']*)?[\"']","i"):null;
  const seen=new Set(),errors=[],entries=[],counts={rendered:0,eligible:0,excluded:0,redirects:0,notFound:0},titles=new Map(),descriptions=new Map();
  for(const {path,html} of pages){
   counts.rendered++;
