@@ -85,3 +85,16 @@ body#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketp
 body#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace:is([data-him-home],[data-him-result-design="candidate"]) .him-card-v27 .him-card-speed .him-card-nonnumeric{font-size:18px!important;letter-spacing:-.025em!important}
 body#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace:is([data-him-home],[data-him-result-design="candidate"]) .him-card-v27 .him-card-rate sup{font-size:.55em!important;letter-spacing:-.035em!important}
 body#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace:is([data-him-home],[data-him-result-design="candidate"]) .him-card-v27 .him-card-rate :is(.pc-metric-unit,.ps-price-unit){font-size:12px!important;font-weight:700!important;letter-spacing:0!important}
+
+/* Balanced 13-program homepage, keeping original catalog order. */
+@media(min-width:1120px){
+body#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace[data-him-home] .him-home-provider-grid[data-match-count="13"][data-wired-count="9"]{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;gap:12px!important;align-items:stretch!important}
+body#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace[data-him-home] .him-home-provider-grid[data-match-count="13"][data-wired-count="9"]>.him-home-provider-item:nth-child(-n+9){grid-column:span 4!important;min-width:0!important}
+body#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace[data-him-home] .him-home-provider-grid[data-match-count="13"][data-wired-count="9"]>.him-home-provider-item:nth-child(n+10){grid-column:span 3!important;min-width:0!important}
+}
+@media(min-width:761px) and (max-width:1119px){
+body#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace[data-him-home] .him-home-provider-grid[data-match-count="13"]{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important}
+body#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace[data-him-home] .him-home-provider-grid[data-match-count="13"]>.him-home-provider-item{grid-column:span 2!important;min-width:0!important}
+body#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace[data-him-home] .him-home-provider-grid[data-match-count="13"]>.him-home-provider-item:last-child{grid-column:2/span 2!important}
+}
+@media(max-width:760px){body#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace#i4a-marketplace[data-him-home] .him-home-provider-grid[data-match-count="13"]{grid-template-columns:minmax(0,1fr)!important}}

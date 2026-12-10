@@ -2,6 +2,7 @@
 import type { Provider } from '@lib/providers';
 import {offerDownloadLabel,offerDownloadBasis,offerUploadLabel,lowestAdvertisedOffer,offerMonthlyPrice,offerSpeedRank,cardDownloadLabel,providerCardMetrics,compactCardContract} from '@lib/offer-speed.mjs';
 import {providerHandoffUrl} from '@lib/provider-handoff.mjs';
+import {localProviderLogo} from '@lib/provider-branding.mjs';
 import {toOriginalProvider,advertisedPrice} from '@lib/market-view.mjs';
 import { formatPrice, formatSpeed, getMinPrice, getMaxSpeed, getSpeedValue, getSpeedUnit, getTypeLabel, isCallForPricing } from '@lib/providers';
 
@@ -18,6 +19,7 @@ interface Props {
 const { provider:legacyProvider, marketProvider, rank, badge, anchorId, showPlans = false, coverageStatus } = Astro.props;
 const provider:any=marketProvider?toOriginalProvider(marketProvider):legacyProvider;
 if(!provider)throw Error('Provider card requires a provider');
+const cardLogo=localProviderLogo(provider.slug,provider.logo);
 const metrics=providerCardMetrics(marketProvider??provider);
 const pricedPlan = metrics.priced;
 const minPrice = metrics.price;
@@ -48,8 +50,8 @@ const badgeLabels: Record<string, string> = {
   <!-- Column 1: Logo -->
   <div class="pc-col-logo him-card-head">
     <a href={`/provider/${provider.slug}`} class="pc-logo-link" aria-label={`${provider.name} details`}>
-      {provider.logo ? (
-        <img src={provider.logo} alt={`${provider.name} logo`} width="160" height="80" loading="lazy" decoding="async" />
+      {cardLogo ? (
+        <img src={cardLogo} alt={`${provider.name} logo`} width="160" height="80" loading="lazy" decoding="async" />
       ) : (
         <div class="pc-logo-fallback">{provider.name.charAt(0)}</div>
       )}
@@ -61,7 +63,7 @@ const badgeLabels: Record<string, string> = {
   </div>
 
   <!-- Column 2: Info -->
-  <div class="pc-col-info" data-him-logo-present={provider.logo?"true":undefined}>
+  <div class="pc-col-info" data-him-logo-present={cardLogo?"true":undefined}>
     <a href={`/provider/${provider.slug}`} class="pc-name">{provider.name}</a>
     {coverageStatus === 'confirmed' && (
       <span class="pc-coverage-confirmed">Reported in ZIP</span>
@@ -155,8 +157,8 @@ const badgeLabels: Record<string, string> = {
   <div class="pc-modal" role="dialog" aria-modal="true" aria-label={`${provider.name} plans`}>
     <div class="pc-modal-header">
       <div style="display:flex;align-items:center;gap:12px;">
-        {provider.logo ? (
-          <img src={provider.logo} alt={`${provider.name} internet provider logo`} width="40" height="40" loading="lazy" decoding="async" style="object-fit:contain;" />
+        {cardLogo ? (
+          <img src={cardLogo} alt={`${provider.name} internet provider logo`} width="40" height="40" loading="lazy" decoding="async" style="object-fit:contain;" />
         ) : (
           <span style="font-weight:800;font-size:var(--text-xl);color:var(--brand-blue);">{provider.name.charAt(0)}</span>
         )}

@@ -10,7 +10,7 @@ const brands=Object.freeze({
  'verizon-fios':['verizon','verizon.com','Verizon Fios'], spectrum:['spectrum','spectrum.com','Spectrum'],
  optimum:['optimum','optimum.com','Optimum'], xfinity:['xfinity','xfinity.com','Xfinity'],
  'tmobile-5g':['tmobile-5g','t-mobile.com','T-Mobile Home Internet'],
- 'att-air':['att-air','att.com','AT&T Internet Air'], starlink:['starlink','starlink.com','Starlink'],
+ 'att-air':['att-air','att.com','AT&T Internet Air'], viasat:['viasat','viasat.com','Viasat'], starlink:['starlink','starlink.com','Starlink'],
 });
 const aliases=Object.freeze({att:'att-fiber',tmobile:'tmobile-fiber',metronet:'tmobile-fiber','t-mobile-fiber':'tmobile-fiber',verizon:'verizon-fios','att-internet-air':'att-air'});
 const byPath=new Map();for(const [slug,[art]] of Object.entries(brands)){for(const ext of ['png','webp'])byPath.set(`/${art}-logo.${ext}`,slug);}
