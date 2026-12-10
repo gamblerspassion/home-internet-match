@@ -429,139 +429,163 @@
   "switching": {
     "spectrum-alternatives": {
       "title": "Alternatives to Spectrum",
-      "intro": "Compare your current service with other home internet options at the same address.",
+      "intro": "Ready to leave Spectrum? Compare fiber, cable and 5G home internet at your address. Find a better monthly rate, faster uploads or a plan that fits your household.",
       "tips": [
-        "Compare upload capacity, gateway costs and your current cable plan terms.",
-        "Confirm the new service and installation before canceling your existing connection.",
-        "Review cancellation, final billing, equipment return and any email or bundle changes directly with your current provider."
+        "Use your current Spectrum internet-only bill as the price to beat.",
+        "Compare fiber upload speeds and available new-customer offers.",
+        "Arrange your replacement installation before returning Spectrum equipment."
       ],
       "links": [
         {
-          "path": "/compare",
-          "label": "Compare providers"
+          "path": "/bill-analyzer/",
+          "label": "Compare your current internet bill"
         },
         {
-          "path": "/deals",
-          "label": "Explore internet offers"
+          "path": "/deals/",
+          "label": "Shop new customer offers"
         },
         {
-          "path": "/movers",
-          "label": "Moving and installation"
+          "path": "/compare/",
+          "label": "Compare providers side by side"
+        },
+        {
+          "path": "/movers/",
+          "label": "Plan your installation"
         }
       ]
     },
     "xfinity-alternatives": {
       "title": "Alternatives to Xfinity",
-      "intro": "Compare your current service with other home internet options at the same address.",
+      "intro": "Shop alternatives to Xfinity if your bill has increased, your upload speed is too slow or you want a different connection. Compare fiber, cable and wireless plans at your address.",
       "tips": [
-        "Check whether your current plan has equipment, data or contract conditions.",
-        "Confirm the new service and installation before canceling your existing connection.",
-        "Review cancellation, final billing, equipment return and any email or bundle changes directly with your current provider."
+        "Separate internet charges from gateway rental, data and bundled services.",
+        "Compare the total cost of a new plan, including any equipment or mobile discounts.",
+        "Get your replacement service working before ending Xfinity."
       ],
       "links": [
         {
-          "path": "/compare",
-          "label": "Compare providers"
+          "path": "/bill-analyzer/",
+          "label": "Compare your current internet bill"
         },
         {
-          "path": "/deals",
-          "label": "Explore internet offers"
+          "path": "/deals/",
+          "label": "Shop new customer offers"
         },
         {
-          "path": "/movers",
-          "label": "Moving and installation"
+          "path": "/compare/",
+          "label": "Compare providers side by side"
+        },
+        {
+          "path": "/movers/",
+          "label": "Plan your installation"
         }
       ]
     },
     "comcast-alternatives": {
       "title": "Alternatives to Comcast / Xfinity",
-      "intro": "Compare your current service with other home internet options at the same address.",
+      "intro": "Switch from Comcast's Xfinity residential internet to a different network. Compare replacement plans by speed, monthly bill and installation requirements.",
       "tips": [
-        "Review your current Xfinity bill and the effect of changing bundled services.",
-        "Confirm the new service and installation before canceling your existing connection.",
-        "Review cancellation, final billing, equipment return and any email or bundle changes directly with your current provider."
+        "Use your Xfinity internet-only charges to calculate potential savings.",
+        "Check whether changing internet affects your television, voice or mobile bundle.",
+        "Set up the replacement connection before closing the Comcast account."
       ],
       "links": [
         {
-          "path": "/compare",
-          "label": "Compare providers"
+          "path": "/bill-analyzer/",
+          "label": "Compare your current internet bill"
         },
         {
-          "path": "/deals",
-          "label": "Explore internet offers"
+          "path": "/deals/",
+          "label": "Shop new customer offers"
         },
         {
-          "path": "/movers",
-          "label": "Moving and installation"
+          "path": "/compare/",
+          "label": "Compare providers side by side"
+        },
+        {
+          "path": "/movers/",
+          "label": "Plan your installation"
         }
       ]
     },
     "att-alternatives": {
       "title": "Alternatives to AT&T",
-      "intro": "Compare your current service with other home internet options at the same address.",
+      "intro": "Compare alternatives to AT&T Fiber, older AT&T internet and Internet Air. Find a replacement that improves the cost or performance of the service you have today.",
       "tips": [
-        "Identify whether your existing plan is fiber, copper or Internet Air before comparing.",
-        "Confirm the new service and installation before canceling your existing connection.",
-        "Review cancellation, final billing, equipment return and any email or bundle changes directly with your current provider."
+        "Identify whether your current AT&T plan uses fiber, copper or a cellular gateway.",
+        "Match download and upload requirements to the replacement plan.",
+        "Check existing wireless discounts and schedule your new installation."
       ],
       "links": [
         {
-          "path": "/compare",
-          "label": "Compare providers"
+          "path": "/bill-analyzer/",
+          "label": "Compare your current internet bill"
         },
         {
-          "path": "/deals",
-          "label": "Explore internet offers"
+          "path": "/deals/",
+          "label": "Shop new customer offers"
         },
         {
-          "path": "/movers",
-          "label": "Moving and installation"
+          "path": "/compare/",
+          "label": "Compare providers side by side"
+        },
+        {
+          "path": "/movers/",
+          "label": "Plan your installation"
         }
       ]
     },
     "cox-alternatives": {
       "title": "Alternatives to Cox",
-      "intro": "Compare your current service with other home internet options at the same address.",
+      "intro": "Looking for a lower bill or an alternative to Cox cable internet? Compare fiber, other cable networks and wireless home internet at your service address.",
       "tips": [
-        "Check the data allowance, equipment and contract terms on your own bill.",
-        "Confirm the new service and installation before canceling your existing connection.",
-        "Review cancellation, final billing, equipment return and any email or bundle changes directly with your current provider."
+        "Review internet, equipment and data-related charges on your Cox bill.",
+        "Compare fiber or wireless options based on the total monthly cost.",
+        "Test your new service before canceling Cox and returning equipment."
       ],
       "links": [
         {
-          "path": "/compare",
-          "label": "Compare providers"
+          "path": "/bill-analyzer/",
+          "label": "Compare your current internet bill"
         },
         {
-          "path": "/deals",
-          "label": "Explore internet offers"
+          "path": "/deals/",
+          "label": "Shop new customer offers"
         },
         {
-          "path": "/movers",
-          "label": "Moving and installation"
+          "path": "/compare/",
+          "label": "Compare providers side by side"
+        },
+        {
+          "path": "/movers/",
+          "label": "Plan your installation"
         }
       ]
     },
     "frontier-alternatives": {
       "title": "Alternatives to Frontier",
-      "intro": "Compare your current service with other home internet options at the same address.",
+      "intro": "Compare internet alternatives to Frontier. Replace a slow DSL connection or shop competing fiber, cable and wireless plans for a better fit at your home.",
       "tips": [
-        "Check whether your current connection is fiber or copper and review promotion terms.",
-        "Confirm the new service and installation before canceling your existing connection.",
-        "Review cancellation, final billing, equipment return and any email or bundle changes directly with your current provider."
+        "Check whether your current Frontier connection is DSL or fiber.",
+        "Compare speed, upload capacity and the ongoing rate of the replacement.",
+        "Book installation before canceling your existing connection."
       ],
       "links": [
         {
-          "path": "/compare",
-          "label": "Compare providers"
+          "path": "/bill-analyzer/",
+          "label": "Compare your current internet bill"
         },
         {
-          "path": "/deals",
-          "label": "Explore internet offers"
+          "path": "/deals/",
+          "label": "Shop new customer offers"
         },
         {
-          "path": "/movers",
-          "label": "Moving and installation"
+          "path": "/compare/",
+          "label": "Compare providers side by side"
+        },
+        {
+          "path": "/movers/",
+          "label": "Plan your installation"
         }
       ]
     }
@@ -653,7 +677,7 @@
     },
     "switch": {
       "title": "Switch Internet Providers",
-      "intro": "Shop a new home internet plan and arrange installation before ending your old service.",
+      "intro": "Paying too much or ready for faster internet? Compare new customer offers for your address, choose your replacement plan and arrange installation before canceling your old service.",
       "tips": [
         "Compare your current total bill with the new plan and its ongoing rate.",
         "Confirm address eligibility and book installation before canceling.",
@@ -661,16 +685,36 @@
       ],
       "links": [
         {
-          "path": "/compare",
-          "label": "Compare providers"
+          "path": "/bill-analyzer/",
+          "label": "See potential monthly savings"
         },
         {
-          "path": "/deals",
-          "label": "Explore internet offers"
+          "path": "/switch/spectrum-alternatives/",
+          "label": "Alternatives to Spectrum"
         },
         {
-          "path": "/movers",
-          "label": "Moving and installation"
+          "path": "/switch/xfinity-alternatives/",
+          "label": "Alternatives to Xfinity"
+        },
+        {
+          "path": "/switch/att-alternatives/",
+          "label": "Alternatives to AT&T"
+        },
+        {
+          "path": "/switch/cox-alternatives/",
+          "label": "Alternatives to Cox"
+        },
+        {
+          "path": "/switch/frontier-alternatives/",
+          "label": "Alternatives to Frontier"
+        },
+        {
+          "path": "/deals/",
+          "label": "Shop internet deals"
+        },
+        {
+          "path": "/compare/",
+          "label": "Compare internet providers"
         }
       ]
     }
