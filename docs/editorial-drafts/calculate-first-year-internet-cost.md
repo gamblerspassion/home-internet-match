@@ -1,6 +1,6 @@
 ---
-title: "What Will Your Internet Actually Cost in Year One?"
-description: "Calculate the first-year internet bill from promotional and regular rates, equipment, installation and one-time credits."
+title: "Internet Cost Worksheet: Calculate Your First Year and Payback"
+description: "Add promotional and regular rates, equipment and one-time charges. Use worked examples to calculate first-year costs and when switching pays off."
 date: 2026-12-09
 author: "Home Internet Match Team"
 category: "tips"
