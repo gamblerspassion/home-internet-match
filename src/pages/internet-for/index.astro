@@ -9,8 +9,8 @@ const year = new Date().getFullYear();
 
 const guides = [
   { slug: 'seniors', title: 'Best Internet for Seniors', description: 'Compare straightforward plans, support and contract terms.', speed: '25–100 Mbps', budget: 'Compare local prices' },
-  { slug: 'low-income', title: 'Internet for Low-Income Households', description: 'Explore Lifeline and qualifying provider assistance; free service is not guaranteed.', speed: '25–100 Mbps', budget: 'Compare local prices' },
-  { slug: 'rural', title: 'Best Internet for Rural Areas', description: 'Satellite, fixed wireless, 5G, and DSL options for remote and underserved areas.', speed: '25–300 Mbps', budget: 'Compare local prices' },
+  { slug: 'low-income', title: 'Internet for Low-Income Households', description: 'Explore Lifeline and qualifying provider assistance; compare low-cost plans and eligibility-based benefits.', speed: '25–100 Mbps', budget: 'Compare local prices' },
+  { slug: 'rural', title: 'Best Internet for Rural Areas', description: 'Shop Viasat, 5G home internet, satellite and wired alternatives for rural homes.', speed: '25–300 Mbps', budget: 'Compare local prices' },
   { slug: 'gaming', title: 'Best Internet for Gaming', description: 'Compare latency, upload speeds and data terms for gaming.', speed: '100–1000 Mbps', budget: 'Compare local prices' },
   { slug: 'streaming', title: 'Best Internet for Streaming', description: 'Choose enough bandwidth for simultaneous streaming and check data terms.', speed: '25–300 Mbps', budget: 'Compare local prices' },
   { slug: 'apartments', title: 'Best Internet for Apartments', description: 'Check building access, installation options and contract terms for renters.', speed: '100–500 Mbps', budget: 'Compare local prices' },
@@ -18,7 +18,7 @@ const guides = [
   { slug: 'work-from-home', title: 'Best Internet for Working from Home', description: 'Fast upload speeds, low latency, and reliable connections for remote workers.', speed: '100–500 Mbps', budget: 'Compare local prices' },
   { slug: 'small-business', title: 'Best Internet for Small Business', description: 'Learn about service agreements, static IPs and business support.', speed: '200–1000 Mbps', budget: 'Compare local prices' },
   { slug: 'large-households', title: 'Best Internet for Large Households', description: 'Compare bandwidth, data limits and Wi-Fi equipment for many devices.', speed: '300–1000+ Mbps', budget: 'Compare local prices' },
-  { slug: 'smart-home', title: 'Best Internet for Smart Homes', description: 'Reliable always-on connectivity for cameras, locks, thermostats, and IoT devices.', speed: '200–500 Mbps', budget: 'Compare local prices' },
+  { slug: 'smart-home', title: 'Best Internet for Smart Homes', description: 'Compare upload speeds and Wi-Fi coverage for cameras, doorbells and connected devices.', speed: '200–500 Mbps', budget: 'Compare local prices' },
 ];
 
 const schemas = [
@@ -30,7 +30,7 @@ const schemas = [
 ---
 <Base
   title="Home Internet for Every Household — Find Your Options"
-  description="Internet plans for every household — apartments, rural homes, renters, seniors, gamers, and students. Find providers available at your address right now."
+  description="Compare home internet plans for apartments, rural homes, seniors, students, gaming, streaming and remote work. Shop plans in your ZIP."
   schema={schemas}
 >
   <section class="section" style="padding-top: var(--space-xl);">
@@ -42,9 +42,9 @@ const schemas = [
           Find Internet for <span class="gradient-text">Your Needs</span>
         </h1>
         <p class="hero-subtitle" style="max-width: 660px; margin-inline: auto;">
-          Choose your household needs below to compare suitable speed tiers and plan considerations.
+          Shop for the way your household actually uses internet. Compare monthly prices, speed and installation options, then choose a plan for your home.
         </p>
-      <a href="/zip-results/" class="btn btn-cta" data-shop-internet>Shop Internet</a></div><aside class="finish-hero-aside"><strong>Not sure which speed?</strong><p>Answer five questions about your household.</p><a href="/quiz/">Find your speed →</a></aside></div>
+      <div class="commerce-search"><SearchBar placeholder="Enter service ZIP" actionLabel="Search Plans" exactShopping/></div></div><aside class="finish-hero-aside"><strong>Not sure which speed?</strong><p>Answer five questions about your household.</p><a href="/quiz/">Find your speed →</a></aside></div>
 
       <div class="grid grid-3" style="gap: var(--space-lg); margin-bottom: var(--space-3xl);">
         {guides.map(guide => (
@@ -52,8 +52,8 @@ const schemas = [
             <h2 style="font-size: var(--text-lg); margin-bottom: var(--space-sm);">{guide.title}</h2>
             <p class="text-secondary" style="font-size: var(--text-sm); margin-bottom: var(--space-md);">{guide.description}</p>
             <div class="flex gap-lg" style="font-size: var(--text-xs); color: var(--text-tertiary);">
-              <span>Suggested: {guide.speed}</span>
-              <span>{guide.budget}</span>
+              <span>Compare speed options</span>
+              <span>{guide.budget}</span><span>Shop plans →</span>
             </div>
           </a>
         ))}
@@ -61,8 +61,8 @@ const schemas = [
 
       <div class="text-center reveal" style="margin-bottom: var(--space-3xl);">
         <p style="font-size: var(--text-lg); margin-bottom: var(--space-md);">Not sure what you need?</p>
-        <a href="#get-connected" class="btn btn-cta" style="font-size: var(--text-lg);">
-          Get Help Choosing
+        <a href="/check-availability/" class="btn btn-cta" style="font-size: var(--text-lg);">
+          Find My Internet Plans
         </a>
       </div>
 
@@ -78,5 +78,5 @@ const schemas = [
       </div>
     </div>
   </section>
-  <StickyCallBar text="Personalized advice — sign up for free help" />
+  <StickyCallBar text="Shop internet for your household" />
 </Base>
