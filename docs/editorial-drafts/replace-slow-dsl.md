@@ -1,6 +1,6 @@
 ---
-title: "Replace Slow DSL: Shop Fiber, Cable and Wireless Alternatives"
-description: "Find faster internet alternatives to DSL and request an installation without interrupting your existing service."
+title: "Slow DSL: How Much Time Would a Faster Connection Save?"
+description: "Compare download times at DSL, fiber and cable speeds, choose an available upgrade and preserve your phone service and connectivity when switching."
 date: 2026-12-10
 author: "Home Internet Match Team"
 category: "technology"
