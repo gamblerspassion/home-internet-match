@@ -1,4 +1,5 @@
 ---
+import {buyingGuidance} from '@lib/him-provider-buying-guidance.mjs';
 import {providerArticleLinks} from '@lib/him-article-related.mjs';
 import HimSupplementalEditorialReference from './HimSupplementalEditorialReference.astro';
 import {supplementalEditorialEnabled} from '@lib/him-supplemental-editorial-reference.mjs';
@@ -27,6 +28,7 @@ import {productCopy,shoppingCopy} from '@lib/supplemental-copy.mjs';
 const {context:c}=Astro.props;
 const p=c.provider,local=!!c.location,isState=['state','provider-state'].includes(c.family),compare=c.family==='comparison',deals=c.family==='deals-provider';
 const {heading,hero,lead,localAdvice,faqs,facts,options}=shoppingCopy(c);
+const nationalGuidance=!local&&!deals&&!compare&&p?buyingGuidance(p.slug):null;
 const providerCity=c.family==='provider-city';
 const brandedPreview=resultDesignEnabled(Astro.url.pathname);
 const editorialPreview=local&&supplementalEditorialEnabled(c.path);
@@ -94,6 +96,7 @@ const breadcrumbs=[{name:'Internet Providers',url:'/providers/'},...(p&&local?[{
  {c.family==='state'&&<StateNeighborhoodDirectory path={c.path} location={label}/>}
  {namedAreas.length>0&&<section class="shop-section"><h2>Neighborhood internet guides in {label}</h2><p>Explore named areas with shared ZIP evidence. Check your actual service address.</p><details class="shop-details"><summary>Browse {namedAreas.length} neighborhood guides</summary><div class="shop-directory">{namedAreas.map(n=><a class="card shop-directory-link" href={n.path+'/'}>{n.name}</a>)}</div></details></section>}
  {!local&&<NationalProviderEvidence providers={options.map(o=>({slug:o.slug,name:o.name}))}/>}
+ {nationalGuidance&&<section class="shop-section"><h2>{nationalGuidance.title}</h2><p>{nationalGuidance.body}</p><details class="faq-item"><summary>{nationalGuidance.question}</summary><p>{nationalGuidance.answer}</p></details><a href="#plans">Compare plan options →</a></section>}
  <section id="equipment" class="shop-section"><h2>{p?`Why choose ${p.name}?`:'Which connection works for your home?'}</h2>
   <div class="shop-feature-grid">{(p?[p]:options).map(o=>{const f=productCopy[o.slug];return <article class="card shop-feature"><div class="shop-kicker">{tech(o.slug)}</div><h3>{f.benefit}</h3><p>{f.intro}</p><ul class="shop-benefits">{f.features.map(t=><li>{t}</li>)}</ul><p><strong>Good fit:</strong> {f.fit}.</p>{!p&&<a href={nationalPath(o.slug)}>Explore {o.name} →</a>}</article>})}</div>
   {p?<><h3>{p.name} equipment and installation</h3><p>{facts.equipment}</p><p>{facts.setup}</p><h3>Streaming, gaming and working from home</h3><p>{facts.work}</p>{deals&&<><h3>How to save on your monthly bill</h3><p>{facts.plans} Compare the total monthly bill and any one-time equipment charges before you switch.</p></>}</>:<><h3>Equipment and setup</h3>{options.map(o=><p><strong>{o.name}:</strong> {productCopy[o.slug].setup}</p>)}</>}
