@@ -1,6 +1,6 @@
 ---
-title: "Fiber Internet Near You: Find Plans From $19.99/mo"
-description: "Check fiber availability by ZIP, compare providers and request installation at your home."
+title: "Fiber on Your Street but Not at Your Home? What to Check"
+description: "Understand the difference between reported fiber coverage and an address-level order. Check building access, construction and the cost of speed upgrades."
 date: 2026-12-10
 author: "Home Internet Match Team"
 category: "guides"
