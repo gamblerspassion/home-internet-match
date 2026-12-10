@@ -20,7 +20,7 @@ Home Internet Match may earn compensation on qualifying orders; featured placeme
 | Premier 500 | $40 | Internet 500 | $50 |
 | Internet Gig | $60 | Internet 1 Gig | $60 |
 
-These are selected new-customer catalog rates reviewed December 10, 2026. They are not necessarily offered at the same address. Spectrum's selected rates are typically first-year promotions. AT&T's selected introductory rates last 12 months with applicable discounts. Taxes, fees and equipment may be additional. Compare actual quotes and regular rates before deciding.
+New-customer promotional rates vary by address. Spectrum's selected rates are typically first-year promotions. AT&T's selected introductory rates last 12 months with applicable discounts. Taxes, fees and equipment may be additional. Compare actual quotes and regular rates before deciding.
 
 At the listed gigabit rates, the headline price is the same. The better fit depends on the actual connection, upload tier, equipment and ongoing bill.
 
