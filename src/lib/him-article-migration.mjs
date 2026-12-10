@@ -41,3 +41,4 @@ export function readSuccessorMetadata(){
  });
 }
 export function localArticleRedirects(){return editorialMigrationActive?editorialRedirects.slice():[];}
+export function publicationLocalRedirects(){return [{from:'/provider-programs',to:'/low-income-internet/',status:301},...localArticleRedirects()];}
