@@ -1,6 +1,6 @@
 ---
-title: "Satellite Internet: Compare Viasat and Starlink Before You Order"
-description: "Compare Viasat plans, first-year equipment costs, data terms and installation with Starlink. Find the satellite option that fits your property."
+title: "Viasat vs. Starlink: Compare Equipment and Two-Year Costs"
+description: "Compare satellite internet plan prices, equipment, renewal costs and high-speed data terms before choosing service for your home."
 date: 2026-12-09
 author: "Home Internet Match Team"
 category: "technology"
