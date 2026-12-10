@@ -10,3 +10,17 @@ export function pricedOffer(p){return lowestAdvertisedOffer(p?.offers??p?.plans?
 export function cardDownloadLabel(o){if(!o)return '';const label=offerDownloadLabel(o);return !o.speedEvidence&&offerSpeedRank(o)>0?'Up to '+label:label==='See listed tiers'?(o.name||'High-Speed Internet'):label;}
 export function providerTypicalDownload(p){const o=pricedOffer(p);return `${offerDownloadLabel(o)}${o?.speedEvidence?.kind==='network-baseline'?' burst speed':o?.speedEvidence?.kind==='address-variable'?'':o?.speedEvidence?' typical':''}`;}
 export function offerUploadLabel(o){const e=o?.speedEvidence;if(e?.uploadMinMbps&&e?.uploadMaxMbps)return `${e.uploadMinMbps}–${e.uploadMaxMbps} Mbps`;return formatDownloadMbps(o?.uploadMbps??o?.uploadSpeed);}
+
+/** FIN production contract: independent advertised maximum and starting price. */
+export function headlinePriceOffer(offers=[]){const standard=offers.filter(o=>!['select-market','regional-example'].includes(o.priceScope)&&!o.marketSpecificPromotion);return lowestAdvertisedOffer(standard)??lowestAdvertisedOffer(offers);}
+export function providerCardMetrics(p){
+ const offers=p?.offers??p?.plans??[],priced=headlinePriceOffer(offers);
+ const types=p?.technologies??p?.types??[];
+ const copper=types.length===1&&['dsl','copper','dsl/copper'].includes(String(types[0]).toLowerCase());
+ const max=Math.max(0,...offers.map(offerSpeedRank));
+ const numeric=max>0&&!copper;
+ const hasBurst=offers.some(o=>o.speedEvidence?.kind==='network-baseline');
+ const hasTypical=offers.some(o=>o.speedEvidence?.kind?.startsWith('typical'));
+ const speedLabel=copper?'High-Speed Internet':numeric?'Up to '+formatDownloadMbps(max)+(offers.some(o=>o.speedEvidence?.kind==='typical-up-to'&&offerSpeedRank(o)===max)?'+':''):(offers[0]?.name||'Home Internet');
+ return {priced,price:offerMonthlyPrice(priced),speedMbps:numeric?max:0,speedLabel,speedBasis:copper?'Home internet':numeric?hasBurst?'Maximum burst speed':hasTypical?'Published typical speeds':'Advertised speeds':'Home internet'};
+}
