@@ -1,6 +1,6 @@
 ---
-title: "Slow Internet or Weak Wi-Fi? Test Before You Upgrade"
-description: "Determine whether you need a faster internet plan or better Wi-Fi coverage, then compare available replacement plans."
+title: "Is Your Router or Internet Plan Slowing You Down?"
+description: "Compare wired and wireless speed test results to identify coverage or subscription bottlenecks before spending more on internet."
 date: 2026-12-10
 author: "Home Internet Match Team"
 category: "tips"
