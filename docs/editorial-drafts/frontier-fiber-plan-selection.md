@@ -43,4 +43,22 @@ Frontier's advertised plans have no annual service commitment, but certain gift-
 
 A Frontier name on your current bill does not establish that fiber reaches your house. Request the fiber product specifically and ask whether installation requires a new drop or equipment. Keep an existing working connection until the replacement is ready, if possible.
 
+## Compare the cost of multi-gigabit service against the workload
+
+At the published rates above, moving from Fiber 1 Gig to Fiber 2 Gig adds $180 per year, moving from 2 Gig to 5 Gig adds $300, and moving from 5 Gig to 7 Gig adds $240. A household that rarely saturates the 1 Gig connection should not assume the highest tier will noticeably improve ordinary browsing or streaming.
+
+For a home with several workstations transferring large datasets, the shared capacity of a multi-gig connection may be valuable even if individual devices have slower network ports. Check the actual upload tier and whether the gateway and home network support the intended workload. Compare the required hardware cost with the recurring premium before ordering.
+
+## Calculate promotions and payment conditions separately
+
+A hypothetical two-month credit on a $44.99 service rate would reduce a twelve-month service subtotal from $539.88 to $449.90 if both full service credits applied. That is an illustration of the arithmetic, not a promise that a particular Frontier tier or account qualifies. Check the credit timing, eligible service charges, account requirements and whether the promotion is still available.
+
+If the qualifying payment method changes the monthly rate by $10, that difference alone adds $120 over twelve months. Check any other billing fees and whether a gift-card promotion carries a commitment that matters if you move. Ask for the written order terms before comparing the total against another provider.
+
+## Prepare for a copper-to-fiber upgrade
+
+Ask whether the existing service will be replaced in place or whether the new fiber connection requires a separate installation. Confirm the appointment, outside-line work, equipment location and what happens to any existing phone service. If you rely on a landline, alarm or other monitored device, check the relevant service and device requirements before changing the account.
+
+Compare [fiber alternatives](/internet-types/fiber/) if Frontier Fiber is not orderable yet, and use the [moving and installation guide](/movers/) to coordinate the transition. Retain the order confirmation and check the first bill for the agreed rate and applicable credits.
+
 [Check Frontier Fiber availability and request installation](/provider/frontier/) or [shop all local providers](/check-availability/).
