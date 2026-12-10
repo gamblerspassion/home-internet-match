@@ -10,31 +10,6 @@ featured: false
 
 Two internet plans can advertise the same monthly rate and produce very different first-year bills. The way to compare them is to add every charge over the same 12-month period instead of judging the initial monthly number.
 
-## Account for different payment schedules
-
-Suppose an offer includes a $100 reward after activation. The reward can reduce the effective cost if received and used, but it does not change what the provider charges each month. A $50 monthly service bill still requires $50 each month before any additional charges. An advertised effective cost of $41.67 per month over twelve months after the reward is not the same as a $41.67 bill.
-
-Compare the cash needed for the first statement, the ongoing monthly rate, and the final net cost separately. Include deposits, installation fees and optional services as applicable. A refundable deposit is a cash-flow requirement but should not be counted as a permanent expense if it is returned in full.
-
-## Calculate the break-even point for a replacement
-
-Assume your current bill is $80 per month and the replacement has a confirmed recurring total of $60. If installation and overlapping service cost $90, it takes 4.5 months to recover those costs. Over twelve months the saving is $150, assuming the rates do not change.
-
-| Expected time with replacement | Net saving in this example |
-|---|---:|
-| Three months | −$30 |
-| Six months | $30 |
-| Twelve months | $150 |
-| Twenty-four months | $390 |
-
-This calculation is particularly useful if you expect to move before the end of a promotional period. Include any termination charge or discount that disappears when a bundled service is canceled.
-
-## Fill in the worksheet with your own quote
-
-Use separate columns for monthly service, mandatory equipment, optional equipment, installation, activation, taxes and other charges. Record the date each rate changes. If an AutoPay discount depends on a particular payment method, enter the rate you actually qualify for. Record conditional rewards separately until their requirements are clear.
-
-Review the provider's broadband facts label and save the order details. Compare your first statement with the quote, then make a note of the expected promotion end date so you can review available plans before your bill changes.
-
 [Compare local internet offers](/check-availability/) first, then use the worksheet below to choose the plan with the better total cost.
 
 ## Build a cost worksheet
@@ -64,6 +39,31 @@ The figures are illustrative. They are not advertised plans.
 Viasat Essentials' published introductory service rate is $39.99 per month for the first 12 months, with a $15 equipment lease. That is $659.88 over the first year before taxes, other fees and nonstandard installation. Its listed service rate after the promotion is $69.99, bringing the monthly service and equipment subtotal to $84.99.
 
 The plan requires a 24-month agreement, so compare the full commitment too: at these published rates, the two-year subtotal is $1,679.76 before other charges. These are select-market starting rates researched December 9, 2026; verify the [official offer terms](https://www.viasat.com/satellite-internet/plans/) and the actual quote for your address.
+
+## Account for different payment schedules
+
+Suppose an offer includes a $100 reward after activation. The reward can reduce the effective cost if received and used, but it does not change what the provider charges each month. A $50 monthly service bill still requires $50 each month before any additional charges. An advertised effective cost of $41.67 per month over twelve months after the reward is not the same as a $41.67 bill.
+
+Compare the cash needed for the first statement, the ongoing monthly rate, and the final net cost separately. Include deposits, installation fees and optional services as applicable. A refundable deposit is a cash-flow requirement but should not be counted as a permanent expense if it is returned in full.
+
+## Calculate the break-even point for a replacement
+
+Assume your current bill is $80 per month and the replacement has a confirmed recurring total of $60. If installation and overlapping service cost $90, it takes 4.5 months to recover those costs. Over twelve months the saving is $150, assuming the rates do not change.
+
+| Expected time with replacement | Net saving in this example |
+|---|---:|
+| Three months | −$30 |
+| Six months | $30 |
+| Twelve months | $150 |
+| Twenty-four months | $390 |
+
+This calculation is particularly useful if you expect to move before the end of a promotional period. Include any termination charge or discount that disappears when a bundled service is canceled.
+
+## Fill in the worksheet with your own quote
+
+Use separate columns for monthly service, mandatory equipment, optional equipment, installation, activation, taxes and other charges. Record the date each rate changes. If an AutoPay discount depends on a particular payment method, enter the rate you actually qualify for. Record conditional rewards separately until their requirements are clear.
+
+Review the provider's broadband facts label and save the order details. Compare your first statement with the quote, then make a note of the expected promotion end date so you can review available plans before your bill changes.
 
 ## Check what happens if your circumstances change
 
