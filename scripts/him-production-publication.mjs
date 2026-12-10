@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {SITE,listSeoDispositions,listRenderablePaths,getSeoDisposition,listProposedRedirects} from '../src/lib/seo-publication.mjs';
 import {audit,walkPages,planParts} from './him-publication-draft.mjs';
 import {writeLocalRedirects} from './him-local-redirects.mjs';
-import {localArticleRedirects} from '../src/lib/him-article-migration.mjs';
+import {localArticleRedirects,editorialMigrationActive,predecessorSlugs} from '../src/lib/him-article-migration.mjs';
 export function writeProductionPublication({root,evidence,mode}){
  assert(['production','private-rehearsal'].includes(mode));mkdirSync(evidence,{recursive:true});
  // Remove inherited sitemap artifacts; publish only the verified independent inventory.
@@ -13,7 +13,7 @@ export function writeProductionPublication({root,evidence,mode}){
  const eligibility=listSeoDispositions().filter(r=>r.decision==='INDEX').map(({path,family})=>({path,family}));
  const expected=new Set(listRenderablePaths()),seen=new Set();
  function* pages(){for(const row of walkPages(root)){seen.add(row.path);yield row;}}
- const report=audit({pages:pages(),eligibility,origin:SITE,preview:false});
+ const report=audit({pages:pages(),eligibility,origin:SITE,preview:false,legacyArticleSlugs:editorialMigrationActive?predecessorSlugs:[]});
  const missing=[...expected].filter(p=>!seen.has(p)),unexpected=[...seen].filter(p=>!expected.has(p));
  const summary={...report.counts,errors:report.errors,missing,unexpected,duplicateTitleGroups:report.duplicateTitles.length,duplicateDescriptionGroups:report.duplicateDescriptions.length,privateOnly:mode==='private-rehearsal'};
  writeFileSync(join(evidence,'rendered-audit.json'),JSON.stringify(summary,null,2));
