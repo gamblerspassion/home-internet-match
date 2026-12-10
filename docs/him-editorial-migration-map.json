@@ -1,0 +1,194 @@
+{
+  "schema": 1,
+  "activation": "staged",
+  "sourceCollection": "src/content/blog",
+  "draftDirectory": "docs/editorial-drafts",
+  "redirectStatus": 301,
+  "entries": [
+    {
+      "from": "/blog/att-internet-review/",
+      "to": "/blog/att-fiber-speed-tier-cost/",
+      "title": "AT&T Fiber From $35/mo: Which Speed Tier Is Worth Ordering?"
+    },
+    {
+      "from": "/blog/best-internet-bundles/",
+      "to": "/blog/internet-mobile-bundle-cost/",
+      "title": "Internet and Mobile Deals: Can You Lower Both Bills?"
+    },
+    {
+      "from": "/blog/best-internet-deals/",
+      "to": "/blog/compare-internet-promotions/",
+      "title": "Internet Promotions: Which Offers Are Actually Worth It?"
+    },
+    {
+      "from": "/blog/best-internet-for-gaming/",
+      "to": "/blog/internet-for-low-lag-gaming/",
+      "title": "Gaming Internet: Compare Fiber Plans for Lower-Lag Play"
+    },
+    {
+      "from": "/blog/best-internet-for-streaming/",
+      "to": "/blog/streaming-bandwidth-budget/",
+      "title": "Internet for Streaming: Shop the Right Speed for 4K TV"
+    },
+    {
+      "from": "/blog/best-internet-for-working-from-home/",
+      "to": "/blog/home-office-internet-reliability/",
+      "title": "Internet for Working From Home: Shop Plans With Reliable Upload"
+    },
+    {
+      "from": "/blog/cable-tv-alternatives/",
+      "to": "/blog/reduce-monthly-internet-cost/",
+      "title": "Internet Bill Too High? Find a Lower Monthly Rate"
+    },
+    {
+      "from": "/blog/cheap-internet-plans/",
+      "to": "/blog/internet-plans-under-50/",
+      "title": "Internet Under $50: How to Find a Plan That Stays Affordable"
+    },
+    {
+      "from": "/blog/cheapest-internet-providers/",
+      "to": "/blog/internet-plans-under-50/",
+      "title": "Internet Under $50: How to Find a Plan That Stays Affordable"
+    },
+    {
+      "from": "/blog/cutting-the-cord/",
+      "to": "/blog/reduce-monthly-internet-cost/",
+      "title": "Internet Bill Too High? Find a Lower Monthly Rate"
+    },
+    {
+      "from": "/blog/dsl-internet-guide/",
+      "to": "/blog/replace-slow-dsl/",
+      "title": "Replace Slow DSL: Shop Fiber, Cable and Wireless Alternatives"
+    },
+    {
+      "from": "/blog/earthlink-internet-review/",
+      "to": "/blog/earthlink-network-and-billing/",
+      "title": "Considering EarthLink? Compare Local Fiber and Wireless Alternatives"
+    },
+    {
+      "from": "/blog/fiber-installation-checklist-2027/",
+      "to": "/blog/prepare-for-fiber-installation/",
+      "title": "Ready for Fiber? Order Your Plan and Prepare for Installation"
+    },
+    {
+      "from": "/blog/fiber-internet-availability/",
+      "to": "/blog/check-fiber-at-your-address/",
+      "title": "Fiber Internet Near You: Find Plans From $19.99/mo"
+    },
+    {
+      "from": "/blog/fiber-vs-cable-internet/",
+      "to": "/blog/fiber-or-cable-for-your-household/",
+      "title": "Fiber vs. Cable Internet: Compare Plans Before You Switch"
+    },
+    {
+      "from": "/blog/frontier-internet-review/",
+      "to": "/blog/frontier-fiber-plan-selection/",
+      "title": "Frontier Fiber From $29.99/mo: Compare Speeds Before You Order"
+    },
+    {
+      "from": "/blog/how-much-internet-speed-do-you-need/",
+      "to": "/blog/calculate-household-internet-speed/",
+      "title": "100 Mbps, 300 Mbps or Gigabit? Choose Your Internet Plan"
+    },
+    {
+      "from": "/blog/how-to-choose-internet-provider/",
+      "to": "/blog/internet-shopping-checklist/",
+      "title": "Shopping for Home Internet? Five Checks Before You Order"
+    },
+    {
+      "from": "/blog/how-to-lower-internet-bill/",
+      "to": "/blog/reduce-monthly-internet-cost/",
+      "title": "Internet Bill Too High? Find a Lower Monthly Rate"
+    },
+    {
+      "from": "/blog/internet-for-apartments/",
+      "to": "/blog/apartment-internet-address-check/",
+      "title": "Apartment Internet Plans: Find the Best Fit for Your Unit"
+    },
+    {
+      "from": "/blog/internet-for-rural-areas/",
+      "to": "/blog/rural-internet-address-options/",
+      "title": "Rural Internet: Find Service Beyond the End of the Cable Line"
+    },
+    {
+      "from": "/blog/internet-for-seniors/",
+      "to": "/blog/internet-assistance-eligibility/",
+      "title": "Affordable Internet for Low-Income Households: Check Plans and Assistance"
+    },
+    {
+      "from": "/blog/internet-plan-price-checklist-2027/",
+      "to": "/blog/calculate-first-year-internet-cost/",
+      "title": "What Will Your Internet Actually Cost in Year One?"
+    },
+    {
+      "from": "/blog/internet-setup-moving-guide/",
+      "to": "/blog/internet-moving-day-timeline/",
+      "title": "Moving Soon? Get Internet Set Up at Your New Home"
+    },
+    {
+      "from": "/blog/low-income-internet/",
+      "to": "/blog/internet-assistance-eligibility/",
+      "title": "Affordable Internet for Low-Income Households: Check Plans and Assistance"
+    },
+    {
+      "from": "/blog/no-contract-internet/",
+      "to": "/blog/internet-cancellation-terms/",
+      "title": "No-Contract Internet: What Can You Still Be Charged For?"
+    },
+    {
+      "from": "/blog/optimum-internet-review/",
+      "to": "/blog/optimum-fiber-or-cable/",
+      "title": "Optimum Internet From $35/mo: Is Fiber Available at Your Address?"
+    },
+    {
+      "from": "/blog/satellite-internet-guide/",
+      "to": "/blog/compare-satellite-home-internet/",
+      "title": "Satellite Internet: Compare Viasat and Starlink Before You Order"
+    },
+    {
+      "from": "/blog/spectrum-internet-review/",
+      "to": "/blog/spectrum-speed-upgrade-cost/",
+      "title": "Spectrum Internet From $30/mo: 100 Mbps to 2 Gig"
+    },
+    {
+      "from": "/blog/spectrum-vs-att/",
+      "to": "/blog/switch-spectrum-to-att-fiber/",
+      "title": "Switch From Spectrum to AT&T Fiber: Compare Plans From $35/mo"
+    },
+    {
+      "from": "/blog/student-internet-discounts/",
+      "to": "/blog/apartment-internet-address-check/",
+      "title": "Apartment Internet Plans: Find the Best Fit for Your Unit"
+    },
+    {
+      "from": "/blog/t-mobile-home-internet-review/",
+      "to": "/blog/tmobile-home-internet-plan-selection/",
+      "title": "T-Mobile Home Internet: Rely, Amplified or All-In?"
+    },
+    {
+      "from": "/blog/verizon-fios-review/",
+      "to": "/blog/fios-speed-and-equipment/",
+      "title": "Verizon Fios From $30/mo: Find the Right Fiber Plan"
+    },
+    {
+      "from": "/blog/verizon-vs-spectrum/",
+      "to": "/blog/switch-spectrum-to-verizon-fios/",
+      "title": "Switch From Spectrum to Verizon Fios: Check Fiber Plans From $30/mo"
+    },
+    {
+      "from": "/blog/what-is-broadband/",
+      "to": "/blog/calculate-household-internet-speed/",
+      "title": "100 Mbps, 300 Mbps or Gigabit? Choose Your Internet Plan"
+    },
+    {
+      "from": "/blog/wifi-troubleshooting/",
+      "to": "/blog/diagnose-slow-home-wifi/",
+      "title": "Slow Internet or Weak Wi-Fi? Test Before You Upgrade"
+    },
+    {
+      "from": "/blog/wireless-home-internet/",
+      "to": "/blog/test-fixed-wireless-at-home/",
+      "title": "Can Fixed Wireless Replace Your Cable Internet?"
+    }
+  ]
+}
