@@ -38,7 +38,7 @@ const guideNames=nameGuideIndex();
 for(const [prefix,rows] of names)write(`name-${prefix}.json`,[...rows.values()].map(([name,state,zips])=>attachNameGuides([name,state,[...zips].sort()],guideNames)).sort((a,b)=>a[0].localeCompare(b[0])||a[1].localeCompare(b[1])),'maxNameGzip');
 write('providers.json',ids);
 const references=JSON.parse(readFileSync(new URL('../src/data/commercial/provider-directory-references.json',import.meta.url),'utf8'));
-write('provider-references.json',references.map(r=>({name:r.name,price:r.price,scope:r.scope,date:r.date,url:r.url,types:r.types,speedKind:r.speedEvidence?.kind,downloadMbps:r.speedEvidence?.downloadMbps,historicalPrice:r.historicalPrice,offerExpiration:r.offerExpiration,planExamples:r.planExamples||[]})));
+write('provider-references.json',references.map(r=>({name:r.name,price:r.price,scope:r.scope,date:r.date,url:r.url,types:r.types,speedKind:r.speedEvidence?.kind,downloadMbps:r.speedEvidence?.downloadMbps,speedEvidence:r.speedEvidence?{kind:r.speedEvidence.kind,downloadMbps:r.speedEvidence.downloadMbps,url:r.speedEvidence.url}:undefined,historicalPrice:r.historicalPrice,offerExpiration:r.offerExpiration,planExamples:r.planExamples||[]})));
 metrics.networkReportShards = writeNetworkReports(dir);
 metrics.researchCardInputs = writeResearchCardInputs(dir);
 metrics.geographicNavigation = writeGeographicNavigation(dir);
