@@ -7,23 +7,27 @@ import { generateBreadcrumbSchema } from '@lib/utils';
 
 const year = new Date().getFullYear();
 
-import {getNationalAdvertisedMarket} from '@lib/commercial-market.mjs';
+import {guideCommercialOptions} from '@lib/guide-commercial-options.mjs';
 import {formatSpeed,formatPrice} from '@lib/providers';
 import {priceHeadline} from '@lib/fin-offers.mjs';
-const national=getNationalAdvertisedMarket();
 function wiredGuide(type:string){
- const offers=national.flatMap(p=>p.technologies.includes(type)?p.offers.filter(o=>o.technology===type||o.technology===null):[]);
+ const offers=guideCommercialOptions(type).options.flatMap(p=>p.offers);
  const headline=priceHeadline(offers);
  const speeds=offers.map(o=>o.downloadMbps).filter(v=>v>0);
- return {speed:speeds.length?formatSpeed(Math.min(...speeds))+' – '+formatSpeed(Math.max(...speeds)):'Check tiers',price:headline.startingPrice===null?'Check address':(headline.startingPriceScope==='select-market'?'Select-market offer: ':'Published wired plans from ')+formatPrice(headline.startingPrice)+'/mo; confirm technology, address and terms',availability:'Varies by ZIP and address'};
+ return {speed:speeds.length?formatSpeed(Math.min(...speeds))+' – '+formatSpeed(Math.max(...speeds)):'Check tiers',price:headline.startingPrice===null?'Check address':(headline.startingPriceScope==='select-market'?'Select-market offer: ':'Plans from ')+formatPrice(headline.startingPrice)+'/mo; confirm technology, address and terms',availability:'Varies by ZIP and address'};
+}
+function wirelessGuide(type:string){
+ const options=guideCommercialOptions(type).options;
+ const rates=options.map(p=>p.startingPrice).filter(p=>typeof p==='number'&&Number.isFinite(p)&&p>0);
+ return {speed:'Compare plan speeds',price:rates.length?'Plans from '+formatPrice(Math.min(...rates))+'/mo':'Compare plans',availability:'Check service address'};
 }
 const types = [
   { icon: '⚡', name: 'Fiber', slug: 'fiber', ...wiredGuide('fiber'), latency: 'Typically low', bestFor: 'Gamers, remote workers, large households', color: 'var(--brand-green)' },
   { icon: '📡', name: 'Cable', slug: 'cable', ...wiredGuide('cable'), latency: 'Typically low', bestFor: 'Most households, streaming, families', color: 'var(--brand-blue)' },
-  { icon: '📱', name: '5G Home Internet', slug: '5g', speed: 'Varies by plan', price: 'Check provider', availability: 'Check service address', latency: 'Varies by signal and load', bestFor: 'Renters, cord-cutters, no-contract', color: 'var(--brand-purple)' },
-  { icon: '📞', name: 'DSL', slug: 'dsl', speed: 'Varies by plan', price: 'Check provider', availability: 'Check service address', latency: 'Varies by line', bestFor: 'Budget users, light browsing', color: '#f59e0b' },
-  { icon: '🛰️', name: 'Satellite', slug: 'satellite', speed: 'Varies by plan', price: 'Check provider', availability: 'Check service address', latency: 'Varies by orbit and network', bestFor: 'Rural, remote, anywhere', color: '#ef4444' },
-  { icon: '📶', name: 'Fixed Wireless', slug: 'fixed-wireless', speed: 'Varies by plan', price: 'Check provider', availability: 'Check service address', latency: 'Varies by signal and load', bestFor: 'Rural alternative to satellite', color: '#8b5cf6' },
+  { icon: '📱', name: '5G Home Internet', slug: '5g', ...wirelessGuide('5g'), latency: 'Varies by signal and load', bestFor: 'Renters, cord-cutters, no-contract', color: 'var(--brand-purple)' },
+  { icon: '📞', name: 'DSL', slug: 'dsl', speed: 'Varies by plan', price: 'Check provider', availability: 'Check service address', latency: 'Varies by line', bestFor: 'Existing telephone-line connections', color: '#f59e0b' },
+  { icon: '🛰️', name: 'Satellite', slug: 'satellite', ...wirelessGuide('satellite'), latency: 'Varies by orbit and network', bestFor: 'Rural and remote homes', color: '#ef4444' },
+  { icon: '📶', name: 'Fixed Wireless', slug: 'fixed-wireless', ...wirelessGuide('fixed-wireless'), latency: 'Varies by signal and load', bestFor: 'Rural alternative to satellite', color: '#8b5cf6' },
 ];
 
 const schemas = [
@@ -44,8 +48,8 @@ const schemas = [
 
       <div class="commerce-hero type-hero reveal finish-hero" style="margin-bottom:var(--space-2xl)"><div class="commerce-copy">
         <h1 style="font-size: var(--text-4xl); line-height: 1.1; margin-bottom: var(--space-md);">Internet Types: <span class="gradient-text">Fiber vs Cable vs 5G</span></h1>
-        <p style="font-size: var(--text-lg); color: var(--text-secondary); line-height: 1.7;">Compare connection types, published speed tiers, pricing and service requirements before choosing your home internet plan.</p>
-      <a href="/zip-results/" class="btn btn-cta" data-shop-internet>Shop Internet</a></div><aside class="finish-hero-aside"><strong>Compare connections</strong><p>See how speed, cost and network technology differ.</p><a href="/compare/">Compare providers →</a></aside></div>
+        <p style="font-size: var(--text-lg); color: var(--text-secondary); line-height: 1.7;">Choose the connection that works for your home and budget. Compare fiber, cable, 5G and satellite plans, then shop local offers by ZIP.</p>
+      <div class="commerce-search"><SearchBar placeholder="Enter service ZIP" actionLabel="Search Plans" exactShopping/></div></div><aside class="finish-hero-aside"><strong>Compare connections</strong><p>See how speed, cost and network technology differ.</p><a href="/compare/">Compare providers →</a></aside></div>
 
       <!-- Comparison Table -->
       <div class="card reveal" style="margin-top: var(--space-2xl); padding: var(--space-xl); overflow-x: auto;">
@@ -83,8 +87,8 @@ const schemas = [
       <!-- CTA -->
       <div class="card reveal" style="margin-top: var(--space-xl); padding: var(--space-xl); text-align: center; background: linear-gradient(135deg, rgba(0, 82, 255, 0.05), rgba(0, 213, 132, 0.05)); border-color: rgba(0, 82, 255, 0.2);">
         <h3>Not Sure Which Type Is Right for You?</h3>
-        <p style="color: var(--text-secondary); margin-top: var(--space-xs);">Compare home internet options by ZIP, including fiber, cable, T-Mobile Home Internet, AT&T Internet Air and Starlink where reported.</p>
-        <a href="#get-connected" class="btn btn-cta mt-lg" style="font-size: var(--text-lg);">
+        <p style="color: var(--text-secondary); margin-top: var(--space-xs);">Compare home internet options by ZIP, including fiber, cable, T-Mobile Home Internet, AT&T Internet Air, Viasat and Starlink.</p>
+        <a href="/check-availability/" class="btn btn-cta mt-lg" style="font-size: var(--text-lg);">
           Find the Right Plan
         </a>
       </div>
