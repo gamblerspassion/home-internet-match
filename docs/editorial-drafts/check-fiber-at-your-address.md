@@ -36,4 +36,26 @@ A 100–300 Mbps plan can be a sensible starting point for everyday browsing and
 
 When fiber isn't ready, compare cable, [AT&T Internet Air](/provider/att-air/), [T-Mobile Home Internet](/provider/tmobile-5g/) and [Viasat satellite internet](/provider/viasat/) as alternatives. Choose a connection that can serve the property now.
 
+## What does an availability result actually tell you?
+
+There are three distinct questions: whether a provider reports fiber in the area, whether the provider accepts an order for your exact address, and whether installation can occur on the requested date. A ZIP search helps discover possible providers. An address check narrows that to service at your property. The installation confirmation resolves timing and any outstanding access or construction issues.
+
+| Situation | What to do next |
+|---|---|
+| Fiber is listed for your full address | Compare tiers and request installation |
+| Fiber is reported nearby but your address is rejected | Verify the service address, unit and construction status |
+| The building has an existing fiber jack | Ask whether the provider can reuse it and activate service |
+| The provider needs a new service line | Confirm the scope, timing and any installation charges |
+| No wired service can currently be ordered | Compare eligible fixed wireless and satellite options |
+
+## Decide whether to pay for a faster fiber tier
+
+Compare the incremental cost with the activity that would benefit. A hypothetical $35 plan at 300 Mbps and a $55 plan at 1 Gbps differ by $20 a month, or $240 per year. A 20 GB download at the stated rates would ideally take about 8 minutes 53 seconds versus 2 minutes 40 seconds. Actual transfer times depend on the server, protocol overhead and equipment. If the household rarely downloads large files, that difference may not justify the higher recurring bill.
+
+If you regularly upload large projects, compare the upload tiers as well. Fiber technology can support high upstream speeds, but not every plan is necessarily symmetrical. Confirm the provider's actual advertised tier before ordering. [Compare fiber plans](/internet-types/fiber/) and [shop faster tiers](/fastest-internet/).
+
+## What if the new fiber network is not ready?
+
+If construction is underway, ask whether the provider is accepting orders or only recording interest. Do not cancel a working connection based on a construction announcement. If the installer needs permission to enter a building or run a new cable, obtain that approval before the appointment. Confirm the equipment location, power and internal cable route with the installer. For first-time service, read our [moving and installation guide](/movers/) before choosing a date.
+
 [Find a plan and request service](/check-availability/). Home Internet Match may earn compensation on qualifying orders.
