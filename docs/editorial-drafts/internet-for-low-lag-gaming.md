@@ -24,7 +24,7 @@ Qualifying new-customer, address and payment terms apply. Compare the upload and
 
 Download speed determines how quickly a game or update can transfer. Latency is the time it takes a request to travel across the network and return. Jitter measures variation in response time. A high advertised download speed alone does not guarantee a low-latency game session.
 
-An ideal 100 GB download would take approximately 44 minutes at 300 Mbps, 27 minutes at 500 Mbps and 13 minutes at 1 Gbps. Real download times depend on the game server, network and equipment.
+The practical question is whether your connection struggles during matches or only when installing games. Those problems call for different tests and potentially different purchases.
 
 ## Diagnose lag before switching
 
@@ -38,7 +38,7 @@ Fiber can be a good option for households that want strong upload capacity and l
 
 ## Compare the cost of reducing download time
 
-A household choosing between a hypothetical $40 300 Mbps plan and a $60 gigabit plan spends an additional $240 per year for the faster tier. A 100 GB update ideally takes about 44 minutes at 300 Mbps versus 13 minutes at 1 Gbps, a difference of approximately 31 minutes. If you download four such updates every month, the theoretical time saving is just over two hours per month. That does not imply lower ping while playing; it is a separate purchasing benefit.
+Suppose two consoles share a connection and the household downloads four 80 GB games or updates each month. At the full advertised line rate, each transfer takes roughly 35 minutes 33 seconds on 300 Mbps or 10 minutes 40 seconds on gigabit. Across four transfers, the ideal saving is about 100 minutes per month. Paying an extra $20 monthly for that upgrade therefore costs roughly $12 per hour of potential waiting time avoided. This example uses decimal gigabytes, hypothetical prices and excludes overhead, server limits and competing traffic. A faster download tier does not itself establish lower ping during a match.
 
 | What you want to improve | What to compare |
 |---|---|
