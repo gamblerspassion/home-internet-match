@@ -36,4 +36,36 @@ For critical work, consider a backup connection with different network infrastru
 
 When switching providers, keep your existing service active until your replacement is installed and tested where practical. Check your actual work applications before canceling.
 
+## Compare upload times for the work you actually do
+
+A higher download tier is not a reliable substitute for a faster upload tier. For example, a graphic designer sending a 5 GB project to cloud storage would have these ideal transfer times at different upload rates.
+
+| Upload speed | Ideal 5 GB transfer time |
+|---|---:|
+| 10 Mbps | 66 min 40 sec |
+| 20 Mbps | 33 min 20 sec |
+| 100 Mbps | 6 min 40 sec |
+| 300 Mbps | 2 min 13 sec |
+
+The calculations use decimal gigabytes and exclude overhead, congestion and cloud-service limits. Actual transfers will generally take longer. A connection that uploads large files quickly also leaves more opportunity for other household activity, although a transfer can still fill the available link unless the router or application manages it.
+
+For a household with two simultaneous 1080p meetings, the combined Zoom recommendation is 7.6 Mbps upstream. An illustrative additional 5 Mbps cloud synchronization workload would raise that to 12.6 Mbps. A nominal 10 Mbps upload tier would be a poor fit for that particular simultaneous workload. Compare the actual upload speeds of the [fiber](/internet-types/fiber/) and [cable](/internet-types/cable/) plans offered to your address.
+
+## Record the problem before buying a replacement
+
+| Symptom | Useful next check |
+|---|---|
+| Calls freeze when someone uploads files | Pause the upload and compare call quality |
+| Meetings fail only at a distant desk | Repeat the test near the gateway and over Ethernet |
+| VPN works poorly but ordinary browsing is fine | Check employer requirements and compare another approved network |
+| The entire home disconnects repeatedly | Record outage times and contact the provider |
+
+Run these comparisons at the hours when you normally work. A single fast download result does not establish the reliability of meetings or remote desktop applications.
+
+## Put a price on a backup connection
+
+Suppose a second connection costs $40 per month, or $480 per year. If losing internet prevents you from working, compare that cost with the disruption a backup could actually prevent. Check whether the second provider uses a different physical network, whether it needs separate power and whether the employer permits its use. Test the backup using your real work applications rather than relying on a coverage map.
+
+A wireless backup may be useful even if you choose fiber as your primary service. See [wireless home internet options](/wireless-internet/) and request the primary installation around your work schedule.
+
 [Shop home office internet and request service](/check-availability/). Home Internet Match may earn compensation on qualifying orders.
