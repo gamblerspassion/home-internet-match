@@ -1,4 +1,5 @@
 ---
+import {providerArticleLinks} from '@lib/him-article-related.mjs';
 import HimNationalProviderEditorial from '@components/HimNationalProviderEditorial.astro';
 import {nationalDirectoryEnabled} from '@lib/him-national-directory-preview.mjs';
 import {providerBrandStyle} from '@lib/him-provider-brand.mjs';
@@ -726,6 +727,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
         ))}
       </div>
 
+      {providerArticleLinks(provider.slug).length>0&&<section class="contextual-shopping" style="margin-bottom:var(--space-2xl)"><h2>Help choosing a {provider.name} plan</h2><div class="contextual-links">{providerArticleLinks(provider.slug).map(l=><a href={l.href}>{l.title} <span aria-hidden="true">→</span></a>)}</div></section>}
       <!-- Related Resources -->
       <div class="reveal" style="margin-bottom: var(--space-3xl);">
         <h2 style="margin-bottom: var(--space-xl);">More {provider.name} Resources</h2>
@@ -743,7 +745,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
           <a href="/best-internet" class="card" style="padding: var(--space-lg); text-decoration: none;">
             <div style="font-size: 1.5rem; margin-bottom: var(--space-xs);">🏆</div>
             <h4 style="color: var(--text-primary); margin-bottom: var(--space-xs);">Best Internet Providers</h4>
-            <p style="font-size: var(--text-sm); color: var(--text-secondary);">See where {provider.name} ranks among the top providers of {year} →</p>
+            <p style="font-size: var(--text-sm); color: var(--text-secondary);">Compare {provider.name} with other home internet options →</p>
           </a>
           {relatedComparisons.map(c=><a href={c.path} class="card" style="padding:var(--space-lg);text-decoration:none;"><h4>{c.name}</h4><p>Compare plans, offer terms and service areas →</p></a>)}
           {provider.types.map(t => (
