@@ -24,3 +24,9 @@ export function providerCardMetrics(p){
  const speedLabel=copper?'High-Speed Internet':numeric?'Up to '+(offers.some(o=>o.speedEvidence?.kind==='typical-up-to'&&offerSpeedRank(o)===max)?formatDownloadMbps(max).replace(' Mbps','+ Mbps').replace(' Gbps','+ Gbps'):formatDownloadMbps(max)):(offers[0]?.name||'Home Internet');
  return {priced,price:offerMonthlyPrice(priced),speedMbps:numeric?max:0,speedLabel,speedBasis:copper?'Home internet':numeric?hasBurst?'Maximum burst speed':hasTypical?'Published typical speeds':'Advertised speeds':'Home internet'};
 }
+
+/** Compact equivalent labels; preserve original contract in plan terms and title. */
+export function compactCardContract(contract=''){
+ const labels={'No annual service commitment':'No annual contract','No contract on advertised packages':'No contract','No annual contract on advertised internet plans':'No annual contract','Month-to-month service':'Month-to-month','Residential satellite internet':'Residential plans','Contract depends on plan':'Plan-specific contract'};
+ return labels[contract]??contract;
+}

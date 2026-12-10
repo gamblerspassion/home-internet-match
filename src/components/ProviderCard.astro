@@ -1,6 +1,6 @@
 ---
 import type { Provider } from '@lib/providers';
-import {offerDownloadLabel,offerDownloadBasis,offerUploadLabel,lowestAdvertisedOffer,offerMonthlyPrice,offerSpeedRank,cardDownloadLabel,providerCardMetrics} from '@lib/offer-speed.mjs';
+import {offerDownloadLabel,offerDownloadBasis,offerUploadLabel,lowestAdvertisedOffer,offerMonthlyPrice,offerSpeedRank,cardDownloadLabel,providerCardMetrics,compactCardContract} from '@lib/offer-speed.mjs';
 import {providerHandoffUrl} from '@lib/provider-handoff.mjs';
 import {toOriginalProvider,advertisedPrice} from '@lib/market-view.mjs';
 import { formatPrice, formatSpeed, getMinPrice, getMaxSpeed, getSpeedValue, getSpeedUnit, getTypeLabel, isCallForPricing } from '@lib/providers';
@@ -78,7 +78,7 @@ const badgeLabels: Record<string, string> = {
         <span class={`tag tag-${t}`}>{getTypeLabel(t)}</span>
       ))}
     </div>
-    {provider.contract&&<p class="pc-contract">{provider.contract}</p>}
+    {provider.contract&&<p class="pc-contract" title={provider.contract}>{compactCardContract(provider.contract)}</p>}
     {knownFeatures.length>0&&<ul class="pc-benefits" aria-label="Included with the listed plans">{knownFeatures.map(feature=><li>{feature}</li>)}</ul>}
     {provider.promo && (
       <div class="pc-promo">
