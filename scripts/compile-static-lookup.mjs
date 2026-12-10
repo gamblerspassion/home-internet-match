@@ -9,6 +9,7 @@ import {gzipSync,gunzipSync} from 'node:zlib';
 import {getZipMarket,listZipCodes,getCommercialProviders,getCityMarket,listCityRoutes,getNeighborhoodMarket,listNeighborhoodResearchRoutes} from '../src/lib/commercial-market.mjs';
 import {viasatZipEvidence} from '../src/lib/viasat-zip-evidence.mjs';
 import {getSupplementalMask} from '../src/lib/supplemental-market.mjs';
+import {legacyRows} from '../src/lib/him-legacy-internet.mjs';
 import {listSupplementalNewCityRecords} from '../src/lib/supplemental-local.mjs';
 const root=new URL('../public/data/markets/',import.meta.url),dir=root.pathname;
 rmSync(dir,{recursive:true,force:true});mkdirSync(dir,{recursive:true});
@@ -19,9 +20,12 @@ const supplementalCoverageKeys=[['att-air',1,'fixed_wireless'],['starlink',2,'sa
 function supplementalCoverage(zip,mask){const v=mask&16?viasatZipEvidence(zip):null;const out=v?{viasat:{satellite:[v.locations,v.denominator]}}:{};for(const [slug,bit,tech] of supplementalCoverageKeys){if(!(mask&bit))continue;const n=supplementalCoverageEvidence[slug]?.[zip]?.[tech];if(n&&Number.isInteger(n[2])&&Number.isInteger(n[3])&&n[3]>0&&n[2]>=0&&n[2]<=n[3])out[slug]={[tech]:[n[2],n[3]]};}return out;}
 function addName(name,state,zips){const n=key(name);if(!n||!zips.length)return;const prefix=n.slice(0,2).padEnd(2,'_');const sh=names.get(prefix)||new Map();const k=n+'|'+state;const v=sh.get(k)||[name,state,new Set()];zips.forEach(z=>v[2].add(z));sh.set(k,v);names.set(prefix,sh);}
 const stateCounts=ids.map(()=>({})), stateZips=ids.map(()=>new Map());
+// Load the already published dated research shards once per prefix. Keep the core wired inventory unchanged.
+const legacyShards=new Map();
+function legacyForZip(zip,active){const prefix=zip.slice(0,3);if(!legacyShards.has(prefix)){let data={};try{data=JSON.parse(readFileSync(new URL('../public/data/fin-research/zip-'+prefix+'.json',import.meta.url),'utf8'));}catch(e){if(e.code!=='ENOENT')throw e;}legacyShards.set(prefix,data);if(legacyShards.size>12)legacyShards.delete(legacyShards.keys().next().value);}return legacyRows(legacyShards.get(prefix)[zip],active,ids);}
 for(const zip of listZipCodes()){
  const m=getZipMarket(zip),prefix=zip.slice(0,3),sh=shards.get(prefix)||{};
- sh[zip]=[m.name,m.state,m.providers.map(p=>{const i=index.get(p.slug);stateCounts[i][m.state]=(stateCounts[i][m.state]||0)+1;if(!stateZips[i].has(m.state))stateZips[i].set(m.state,new Set());stateZips[i].get(m.state).add(zip);return [i,p.technologies.includes('fiber')?1+(p.technologies.includes('cable')?2:0):2,p.startingPrice,p.startingPriceNote,p.offers.map(o=>[o.name,o.downloadMbps,o.monthlyPrice,o.priceNote,o.technology,o.contract,o.priceScope,o.contractTerms??null,o.uploadMbps??null,o.regularPrice??null,o.dataCap??null,o.features??[]]),p.startingPriceScope,p.reportedCoverage??{}];}),getSupplementalMask(zip),supplementalCoverage(zip,getSupplementalMask(zip))];shards.set(prefix,sh);addName(m.name,m.state,[zip]);
+ sh[zip]=[m.name,m.state,m.providers.map(p=>{const i=index.get(p.slug);stateCounts[i][m.state]=(stateCounts[i][m.state]||0)+1;if(!stateZips[i].has(m.state))stateZips[i].set(m.state,new Set());stateZips[i].get(m.state).add(zip);return [i,p.technologies.includes('fiber')?1+(p.technologies.includes('cable')?2:0):2,p.startingPrice,p.startingPriceNote,p.offers.map(o=>[o.name,o.downloadMbps,o.monthlyPrice,o.priceNote,o.technology,o.contract,o.priceScope,o.contractTerms??null,o.uploadMbps??null,o.regularPrice??null,o.dataCap??null,o.features??[]]),p.startingPriceScope,p.reportedCoverage??{}];}),getSupplementalMask(zip),supplementalCoverage(zip,getSupplementalMask(zip)),legacyForZip(zip,m.providers)];shards.set(prefix,sh);addName(m.name,m.state,[zip]);
 }
 // Include named cities and neighborhood ZIP associations only where the adapter has evidence.
 for(const path of listCityRoutes()){const m=getCityMarket(path);if(m)addName(m.name,m.state,m.zips);}
@@ -29,7 +33,7 @@ for(const m of listSupplementalNewCityRecords())addName(m.name,m.state,m.zips);
 for(const path of listNeighborhoodResearchRoutes()){const m=getNeighborhoodMarket(path);if(m)addName(m.name,m.state,m.zips);}
 const metrics={zipRecords:listZipCodes().length,zipShards:shards.size,nameShards:names.size,maxZipGzip:0,maxNameGzip:0,bytes:0};
 function write(name,obj,kind){const s=JSON.stringify(obj);writeFileSync(join(dir,name),s);metrics.bytes+=Buffer.byteLength(s);const bytes=gzipSync(s).length;if(kind)metrics[kind]=Math.max(metrics[kind],bytes);}
-for(const [prefix,rows] of shards){const groups=[],seen=new Map();const compact={};for(const [zip,[name,state,offers,wirelessMask,wirelessCoverage]] of Object.entries(rows)){const k=JSON.stringify(offers);let id=seen.get(k);if(id===undefined){id=groups.length;groups.push(offers);seen.set(k,id);}compact[zip]=[name,state,id,wirelessMask,wirelessCoverage];}write(`zip-${prefix}.json`,{schema:2,providers:ids,groups,rows:compact},'maxZipGzip');}
+for(const [prefix,rows] of shards){const groups=[],seen=new Map();const compact={};for(const [zip,[name,state,offers,wirelessMask,wirelessCoverage,legacy]] of Object.entries(rows)){const k=JSON.stringify(offers);let id=seen.get(k);if(id===undefined){id=groups.length;groups.push(offers);seen.set(k,id);}compact[zip]=[name,state,id,wirelessMask,wirelessCoverage,...(legacy.length?[legacy]:[])];}write(`zip-${prefix}.json`,{schema:2,providers:ids,groups,rows:compact},'maxZipGzip');}
 const guideNames=nameGuideIndex();
 for(const [prefix,rows] of names)write(`name-${prefix}.json`,[...rows.values()].map(([name,state,zips])=>attachNameGuides([name,state,[...zips].sort()],guideNames)).sort((a,b)=>a[0].localeCompare(b[0])||a[1].localeCompare(b[1])),'maxNameGzip');
 write('providers.json',ids);

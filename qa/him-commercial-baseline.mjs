@@ -8,6 +8,9 @@ import {pathToFileURL} from 'node:url';
 const mod=p=>import(pathToFileURL(resolve(p)).href);
 const {getZipMarket,listZipCodes}=await mod('src/lib/commercial-market.mjs');
 const {getSupplementalMarket}=await mod('src/lib/supplemental-market.mjs');
+const {legacyRows,isLegacyOnly}=await mod('src/lib/him-legacy-internet.mjs');
+const {getCommercialProviders}=await mod('src/lib/commercial-market.mjs');
+const legacyIds=getCommercialProviders();const research=new Map();
 const {lookupZip,setMarketOrderAction}=await mod('src/lib/client/static-market.mjs');
 const {checkMarketSelection}=await mod('src/lib/client/checkout-selection.mjs');
 const {providerHandoffUrl}=await mod('src/lib/provider-handoff.mjs');
@@ -23,14 +26,15 @@ try{
   const wired=getZipMarket(zip),extra=getSupplementalMarket([zip]),m=await lookupZip(zip);
   assert(m,`Missing compiled lookup for ${zip}; run npm run build or compile-static-lookup.mjs first`);
   assert.deepEqual([m.zip,m.name,m.state],[zip,wired.name,wired.state]);
-  assert.deepEqual(m.providers.map(p=>p.slug),wired.providers.map(p=>p.slug),zip);
+  assert.deepEqual(m.providers.filter(p=>!isLegacyOnly(p)).map(p=>p.slug),wired.providers.map(p=>p.slug),zip);
+  const prefix=zip.slice(0,3);if(!research.has(prefix)){let r={};try{r=JSON.parse(readFileSync('public/data/fin-research/zip-'+prefix+'.json','utf8'));}catch(e){if(e.code!=='ENOENT')throw e;}research.set(prefix,r);if(research.size>12)research.delete(research.keys().next().value);}const legacy=legacyRows(research.get(prefix)[zip],wired.providers,legacyIds);assert.deepEqual(m.providers.filter(isLegacyOnly),legacy,zip);
   assert.deepEqual(m.wirelessOptions.map(p=>p.slug),extra.map(p=>p.slug),zip);
   counts.zipRecords++;counts.wiredPairs+=m.providers.length;counts.supplementalPairs+=m.wirelessOptions.length;
   counts[m.providers.length?m.wirelessOptions.length?'wiredAndSupplemental':'wiredOnly':m.wirelessOptions.length?'supplementalOnly':'neither']++;
   const all=[...m.providers,...m.wirelessOptions],catalog=toSignupCatalog(all);
   if(catalog.length)counts.agentEligible++;else if(all.length)counts.externalOnly++;
   assert.equal(catalog.length,all.filter(p=>!providerHandoffUrl(p.slug)).length);
-  for(const [actual,expected] of [[m.providers,wired.providers],[m.wirelessOptions,extra]]){
+  for(const [actual,expected] of [[m.providers.filter(p=>!isLegacyOnly(p)),wired.providers],[m.wirelessOptions,extra],[legacy,legacy.map(p=>({...p,startingPrice:p.price}))]]){
    for(let i=0;i<actual.length;i++){
     const p=actual[i],e=expected[i];byProvider[p.slug]=(byProvider[p.slug]||0)+1;
     assert.equal(p.price,e.startingPrice,zip+' '+p.slug);assert.deepEqual(p.offers.map(fields),e.offers.map(fields),zip+' '+p.slug);
