@@ -39,4 +39,27 @@ At the illustrative 1 Gig rates above, the $5 monthly difference represents $60 
 
 For a new fiber installation, arrange technician access and confirm where the equipment will go. Keep your cable service until the replacement works if possible.
 
+## A worked example: when upload speed changes the decision
+
+Imagine two hypothetical 500 Mbps plans. The first offers 500 Mbps upload and costs $45 monthly; the second offers 20 Mbps upload and costs $40. A 5 GB file would ideally upload in 80 seconds on the first and 33 minutes 20 seconds on the second, excluding protocol overhead and server limits. At a $5 monthly premium, the first plan costs $60 more per year. That may be worthwhile for someone regularly delivering large creative projects; a household that mainly streams television may prefer the lower rate.
+
+These example upload speeds illustrate the decision, not the actual upload specifications of the providers in the preceding table. Check the broadband facts label for each plan.
+
+## Compare the equipment and physical connection
+
+| Question | Fiber | Cable |
+|---|---|---|
+| Equipment at the home | Optical terminal and/or gateway | Compatible cable modem or gateway |
+| Installation considerations | Fiber entry point and power | Active coax outlet and modem compatibility |
+| Upload tier | Often high; check the plan | Varies with the local network and tier |
+| Wi-Fi performance | Depends on home equipment and placement | Depends on home equipment and placement |
+
+A different provider may require new equipment even if your current router works well. Ask whether you can use your own compatible router, whether a gateway is included and whether any installation costs apply. Do not attribute weak Wi-Fi in a distant room to cable or fiber without testing the connection near the gateway.
+
+## Use the existing bill as the baseline
+
+A household paying $80 per month for cable should compare that actual total against a confirmed fiber quote—not compare two advertised new-customer prices. If a replacement costs $55 monthly including required equipment and has $100 in one-time switching costs, the monthly saving is $25 and the simple payback is four months. First-year savings would be $200 before taxes and any other charges, assuming unchanged rates.
+
+If the fiber offer expires after twelve months, compare its later price before deciding. Use the [bill analyzer](/bill-analyzer/) to evaluate the service-rate portion, and check the [switching guide](/switch/) to coordinate installation and equipment returns.
+
 [Shop fiber and cable plans](/check-availability/) and request service at your address. Home Internet Match may earn compensation on qualifying orders.
