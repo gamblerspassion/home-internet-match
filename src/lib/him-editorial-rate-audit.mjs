@@ -13,7 +13,7 @@ const single={ 'att-fiber-speed-tier-cost':'att-fiber','frontier-fiber-plan-sele
 const pair={'switch-spectrum-to-att-fiber':['spectrum','att-fiber'],'switch-spectrum-to-verizon-fios':['spectrum','verizon-fios']};
 export function articleRateClaims(article,raw){
  const body=raw.split('---').slice(2).join('---');
- if(linkedTables.has(article))return firstTable(body).map(([p,plan,rate])=>({provider:slug(p),plan,rate:usd(rate)}));
+ if(linkedTables.has(article))return firstTable(article==='streaming-bandwidth-budget'?body.slice(body.indexOf('## Compare streaming-friendly plans')):body).map(([p,plan,rate])=>({provider:slug(p),plan,rate:usd(rate)}));
  if(article==='calculate-household-internet-speed'){
   // The first table is application bandwidth; the second contains plan offers.
   const start=body.indexOf('## Compare three speed tiers');if(start<0)throw Error(article);
