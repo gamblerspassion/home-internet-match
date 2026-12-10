@@ -35,7 +35,7 @@ const fastestPlans = getAllProviders().flatMap(p =>
   return b.plan.speed - a.plan.speed;
 });
 
-const faqs=[{"question":"How do I compare internet plans?","answer":"Search your ZIP, compare the advertised prices, speed tiers and promotion conditions, and select your preferred plan to get connected."},{"question":"How do I choose a speed?","answer":"Consider simultaneous streaming, video calls and downloads. Compare a plan that fits your household rather than paying for capacity you will not use."},{"question":"What is included in the price?","answer":"Review the offer conditions, discounts, equipment, installation and ongoing rate for the selected plan."},{"question":"How do I get connected?","answer":"Choose your preferred provider and plan and complete our service request. Our team can help arrange service at your address."}];
+const faqs=[{"question":"What is the fastest tier I can order?","answer":"The highest advertised tiers are not available at every address. Search your ZIP and verify the actual network and plan before ordering."},{"question":"Can my computer use a 2 Gig or faster connection?","answer":"A single device needs a network adapter and compatible gateway or switch ports capable of the selected rate. Several devices can share capacity even if each has a slower port."},{"question":"Does gigabit internet reduce gaming latency?","answer":"A higher download tier may reduce competition for bandwidth, but it does not guarantee a lower ping. Compare latency under load and the connection technology."},{"question":"Why should I compare upload speeds too?","answer":"Large cloud transfers, video meetings and live broadcasts use upstream capacity. Check the documented upload tier separately from download."},{"question":"How do I decide whether a multi-gig plan is worth it?","answer":"Compare the additional monthly rate and any equipment upgrade with the time you could save on large transfers. Choose the tier that fits your actual workload."}];
 
 const schemas = [
   generateBreadcrumbSchema([
@@ -173,21 +173,21 @@ const schemas = [
 
       <!-- Speed Guide -->
       <div class="card reveal" style="margin-bottom: var(--space-3xl); padding: var(--space-2xl);">
-        <h2 style="margin-bottom: var(--space-xl);">How Much Speed Do You Actually Need?</h2>
+        <h2 style="margin-bottom: var(--space-xl);">Match the upgrade to your busiest activities</h2>
         <div style="overflow-x:auto;">
           <table class="comparison-table" style="width:100%;">
             <thead>
-              <tr><th>Activity</th><th>Speed Needed</th><th>Recommended Plan</th></tr>
+              <tr><th>Household use</th><th>What matters</th><th>Tier to compare</th></tr>
             </thead>
             <tbody>
-              <tr><td>Email & Browsing</td><td>5-15 Mbps</td><td>Any basic plan</td></tr>
+              <tr><td>Browsing and email</td><td>Light, intermittent traffic</td><td>Compare entry-level rates</td></tr>
               <tr><td>1080p Netflix (one stream)</td><td>5 Mbps</td><td>100 Mbps for everyday household use</td></tr>
               <tr><td>4K Netflix (one stream)</td><td>15 Mbps</td><td>100–300 Mbps for concurrent use</td></tr>
               <tr><td>1080p Zoom video calls</td><td>3.8 Mbps up / 3 Mbps down</td><td>100–300 Mbps; compare upload speeds</td></tr>
               <tr><td>Online Gaming</td><td>Stable connection and low latency</td><td>Fiber for low latency and fast game downloads</td></tr>
-              <tr><td>Multiple 4K Streams + Gaming</td><td>100-200 Mbps</td><td>200-300 Mbps plan</td></tr>
-              <tr><td>Large Family (6+ devices)</td><td>200-500 Mbps</td><td>500 Mbps plan</td></tr>
-              <tr><td>Content Creation / Streaming</td><td>300+ Mbps symmetrical</td><td>Gigabit fiber</td></tr>
+              <tr><td>Several active TVs and consoles</td><td>Concurrent traffic and large downloads</td><td>Compare 300 Mbps and higher tiers</td></tr>
+              <tr><td>Busy household</td><td>Actual simultaneous activity</td><td>Compare 300–500 Mbps and gigabit</td></tr>
+              <tr><td>Large creative projects</td><td>Upstream transfer time</td><td>Compare higher-upload fiber tiers</td></tr>
               <tr><td>Smart Home (20+ devices)</td><td>Depends on concurrent traffic and cameras</td><td>Compare upload capacity and Wi-Fi coverage</td></tr>
             </tbody>
           </table>
