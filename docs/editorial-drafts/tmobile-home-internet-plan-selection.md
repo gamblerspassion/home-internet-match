@@ -20,11 +20,11 @@ T-Mobile Home Internet uses a cellular gateway, while T-Mobile Fiber uses a wire
 | Amplified Internet | $60 | 170–498 Mbps |
 | All-In Internet | $70 | 170–498 Mbps |
 
-These are published select-market residential rates with AutoPay, before applicable taxes and fees; eligible voice-line savings may apply. The speed ranges are typical reported ranges, not fixed tiers or guaranteed speeds at an individual home. Our plan-price research is dated November 30, 2026, with speed evidence checked December 2, 2026. See [T-Mobile's published home internet plans](https://www.t-mobile.com/home-internet/plans) and confirm the current address-specific offer.
+These are published select-market residential rates with AutoPay, before applicable taxes and fees; eligible voice-line savings may apply. The speed ranges are typical reported ranges, not fixed tiers or guaranteed speeds at an individual home. See [T-Mobile's published home internet plans](https://www.t-mobile.com/home-internet/plans) and confirm the current address-specific offer.
 
 ## What is the upgrade worth?
 
-At the listed rates, moving from Rely to Amplified adds $10 per month, or $120 over 12 months. Moving from Amplified to All-In adds another $120 over 12 months. Both higher tiers list the same typical download range in our dated catalog, so do not assume that moving to All-In guarantees a higher speed than Amplified.
+At the listed rates, moving from Rely to Amplified adds $10 per month, or $120 over 12 months. Moving from Amplified to All-In adds another $120 over 12 months. Both higher tiers list the same typical download range on T-Mobile's broadband labels, so do not assume that moving to All-In guarantees a higher speed than Amplified.
 
 Rely lists a gateway and unlimited data. Amplified lists a premium gateway and unlimited data. All-In lists a premium gateway and additional benefits; confirm exactly which benefits are included and whether you would otherwise pay for them. An upgrade makes financial sense when the features or observed service are worth the difference to your household.
 
