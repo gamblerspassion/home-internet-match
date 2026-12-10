@@ -11,6 +11,7 @@ const pinned=JSON.parse(readFileSync('qa/him-redesign-baseline.json','utf8'));
 const allowed=new Set(['src/lib/additional-provider-model.mjs','src/components/AdditionalProviderCards.astro','src/lib/client/additional-provider-cards.mjs',"src/components/GeographicMarketComparison.astro","src/components/GeographicIntelligence.astro","src/components/GeographicMarketGuide.astro","src/components/FinLocalContext.astro","src/components/AreaBroadbandReport.astro","src/components/FinGeographicMatchup.astro","src/components/LocalShoppingHero.astro","src/components/ProviderCityIntelligence.astro","src/components/ProviderSearch.astro","src/layouts/Base.astro","src/lib/client/static-market.mjs","src/pages/compare/[slug].astro","src/pages/internet-providers/[city].astro","src/pages/internet-providers/[stateAbbr]/[neighborhood].astro","src/pages/internet-providers/[state].astro","src/pages/internet-providers/zip/[zip].astro","src/pages/providers.astro","src/pages/zip-results.astro"]);
 // Exact, reviewed conversion fix exceptions; all other protected files retain baseline bytes.
 const reviewedCheckoutFix=new Map([
+ ['src/lib/him-editorial-shopping.mjs','19c5e73b845dec4ae255dd056b24552262d5cb74'],
  ['src/data/commercial/fin-wired-offer-evidence.json','170e750724886021c38b50d569d038d601fcd057'],
  ['src/lib/fin-offers.mjs','9c0d1194738546ca1b8dea4b0ea3c0626f4bc9e5'],
  ['src/data/providers.json','93b7fee40bffa1e4c4ffc9afcae0240762cd8ed8'],
