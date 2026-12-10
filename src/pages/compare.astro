@@ -9,7 +9,11 @@ import StickyCallBar from '@components/StickyCallBar.astro';
 import { getPartnerProviders, formatSpeed, formatPrice, getMinPrice, getMaxSpeed, getMaxUpload, getTypeLabel } from '@lib/providers';
 import { generateBreadcrumbSchema, generateFAQSchema } from '@lib/utils';
 
-const partners = getPartnerProviders();
+import {editorialView} from '@lib/editorial-market.mjs';
+import {lowestAdvertisedPlan} from '@lib/him-budget-plans.mjs';
+const partners = nationalProviders().map(editorialView);
+const pricedPartners=partners.filter(p=>getMinPrice(p)!==null);
+const cheapest=pricedPartners.sort((a,b)=>(getMinPrice(a)??Infinity)-(getMinPrice(b)??Infinity))[0];
 import {comparisonDirectory,nationalProviders} from '@lib/national-market.mjs';
 import {listHistoricalEditorialPaths,historicalEditorialGuide} from '@lib/historical-editorial-guides.mjs';
 const comparisons=comparisonDirectory();
@@ -26,7 +30,7 @@ const faqs = [
 ---
 <Base
   title={`Compare Internet Providers Side-by-Side (${year})`}
-  description="Compare wired partner internet plans, speeds, prices and terms. Explore additional provider comparisons for research."
+  description="Compare internet providers by monthly price, speed and plan terms. Shop fiber, cable, 5G and satellite offers and find the right plan by ZIP."
   marketProviders={nationalProviders()}
   schema={[generateBreadcrumbSchema([{ name: 'Home', url: 'https://homeinternetmatch.com' }, { name: 'Compare', url: 'https://homeinternetmatch.com/compare' }]), generateFAQSchema(faqs)]}
 >
@@ -36,11 +40,11 @@ const faqs = [
 
       <div class="commerce-hero comparison-hero" style="margin-bottom: var(--space-2xl);">
         <div class="commerce-copy"><h1>Compare internet plans &amp; prices</h1>
-        <p class="hero-subtitle" style="max-width:550px;margin-inline:auto;">All the details you need to make the right choice — in one clear table.</p>
+        <p class="hero-subtitle" style="max-width:550px;margin-inline:auto;">Compare internet prices and speeds side by side. Choose a provider or search your ZIP for plans available near you.</p>
         <div class="conversion-zip"><SearchBar exactShopping={true} size="large" placeholder="Enter ZIP code"/></div></div><aside class="rebuild-side"><span class="rebuild-kicker">Start with your location</span><strong>Which providers serve your home?</strong><p>National prices are a starting point. Search your ZIP to narrow the options.</p><a href="/check-availability/">Check your address <span aria-hidden="true">→</span></a></aside>
       </div>
 
-      <div class="rebuild-section-heading"><div><span class="rebuild-kicker">The national lineup</span><h2>Compare participating providers</h2></div><p>Advertised rates and speeds; confirm at your address.</p></div>
+      <div class="rebuild-section-heading"><div><span class="rebuild-kicker">The national lineup</span><h2>Shop fiber and cable plans</h2></div><p>Advertised rates and speeds; confirm at your address.</p></div>
       <!-- Comparison Table (desktop) -->
       <div class="reveal compare-table-wrap" style="overflow-x: auto; -webkit-overflow-scrolling: touch;">
         <table class="compare-table conversion-comparison-table" style="min-width: 900px;">
@@ -63,7 +67,8 @@ const faqs = [
               const maxUpload = getMaxUpload(p);
               const minPrice = getMinPrice(p);
               const isFastest = maxSpeed > 1999;
-              const isCheapest = !(minPrice > 40);
+              const isCheapest = minPrice!==null&&minPrice<=40;
+              const entry=lowestAdvertisedPlan(p);
               return (
                 <tr>
                     <td data-label="Provider">
@@ -85,7 +90,7 @@ const faqs = [
                     </td>
                     <td class={isFastest ? 'highlight' : ''} data-label="Download">{formatSpeed(maxSpeed)}</td>
                     <td data-label="Upload">{formatSpeed(maxUpload)}</td>
-                    <td class={isCheapest ? 'highlight' : ''} data-label="Starting price">{formatPrice(minPrice)}/mo</td>
+                    <td class={isCheapest ? 'highlight' : ''} data-label="Starting price">{minPrice===null?'Compare plans':formatPrice(minPrice)+'/mo'}{entry&&<small style="display:block">{formatSpeed(entry.speed)} · {entry.name}</small>}</td>
                     <td data-label="Plan choices">{p.plans.length+' plan tiers'}</td>
                     <td data-label="Contract">{p.contract}</td>
                     <td data-label="Reported ZIP areas">
@@ -94,10 +99,11 @@ const faqs = [
                       </span>
                     </td>
                     <td data-label="Action">
-                      <a href={`/provider/${p.slug}/#provider-plans`} class="btn btn-cta btn-sm" style="font-size:var(--text-sm);padding:0.7em 1.4em;">
+                      <a href="#get-connected" data-signup-provider={p.slug} data-signup-plan={entry?.name} class="btn btn-cta btn-sm" style="font-size:var(--text-sm);padding:0.7em 1.4em;">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                        View Plans
+                        Order Now
                       </a>
+                      <a href={`/provider/${p.slug}/#provider-plans`}>View plans</a>
                     </td>
                   </tr>
               );
@@ -112,6 +118,7 @@ const faqs = [
           {partners.map((p, idx) => {
             const mxSpeed = getMaxSpeed(p);
             const mnPrice = getMinPrice(p);
+            const entry=lowestAdvertisedPlan(p);
             return (
               <div class="cmw-card" data-idx={idx} style={providerBrandStyle(p.slug)}>
                 <div class="cmw-card-header">
@@ -123,7 +130,7 @@ const faqs = [
                     )}
                     <div>
                       <a href={`/provider/${p.slug}`} class="cmw-name" style="font-weight:800;font-size:var(--text-lg);color:var(--text-primary);text-decoration:none;display:block;">{p.name}</a>
-                      {p.isPartner && <span class="badge badge-green" style="font-size:0.6rem;">Recommended</span>}
+                      {p.isPartner && <span class="badge badge-green" style="font-size:0.6rem;">Service partner</span>}
                       <div style="display:flex;gap:4px;margin-top:4px;flex-wrap:wrap;">
                         {p.types.map(t => <span class={`tag tag-${t}`} style="font-size:0.6rem;">{getTypeLabel(t)}</span>)}
                       </div>
@@ -132,7 +139,7 @@ const faqs = [
                 </div>
                 <div class="cmw-stats">
                   <div class="cmw-stat"><div class="cmw-stat-label">Max Speed</div><div class="cmw-stat-val">{formatSpeed(mxSpeed)}</div></div>
-                  <div class="cmw-stat"><div class="cmw-stat-label">Starting</div><div class="cmw-stat-val">{formatPrice(mnPrice)}/mo</div></div>
+                  <div class="cmw-stat"><div class="cmw-stat-label">Starting</div><div class="cmw-stat-val">{mnPrice===null?'Compare plans':formatPrice(mnPrice)+'/mo'}{entry&&<small style="display:block">{formatSpeed(entry.speed)}</small>}</div></div>
                   <div class="cmw-stat"><div class="cmw-stat-label">Contract</div><div class="cmw-stat-val">{p.contract}</div></div>
                   <div class="cmw-stat">
                     <div class="cmw-stat-label">Reported ZIP areas</div>
@@ -143,7 +150,7 @@ const faqs = [
                   <div class="cmw-promo">{p.promo}</div>
                 )}
                 <div class="cmw-actions">
-                  <a href="#get-connected" class="btn btn-cta" data-signup-provider={p.slug} style="flex:1;font-size:var(--text-sm);">Order Now</a>
+                  <a href="#get-connected" class="btn btn-cta" data-signup-provider={p.slug} data-signup-plan={entry?.name} style="flex:1;font-size:var(--text-sm);">Order Now</a>
                   <a href={`/provider/${p.slug}/#provider-plans`} class="btn btn-secondary" style="flex:1;font-size:var(--text-sm);">View Plans</a>
                 </div>
                 <a href={`/provider/${p.slug}`} style="display:block;text-align:center;font-size:var(--text-sm);color:var(--brand-blue);margin-top:var(--space-sm);padding-bottom:var(--space-xs);">Full {p.name} review →</a>
@@ -165,9 +172,9 @@ const faqs = [
       <div class="reveal" style="margin-top: var(--space-2xl); text-align: center; background: var(--gradient-hero); padding: var(--space-2xl) var(--space-xl); border-radius: var(--radius-xl); position: relative; overflow: hidden;">
         <div style="position: relative; z-index: 1;">
           <h3 style="color: var(--white); margin-bottom: var(--space-sm);">Not Sure Which to Pick?</h3>
-          <p style="color: rgba(255,255,255,0.8); margin-bottom: var(--space-lg); max-width: 420px; margin-inline: auto;">Our experts will compare plans at your address and recommend the best option for your needs — 100% free.</p>
+          <p style="color: rgba(255,255,255,0.8); margin-bottom: var(--space-lg); max-width: 420px; margin-inline: auto;">Enter your ZIP to narrow your options by location, compare available offers and choose a plan.</p>
           <div style="display: flex; gap: var(--space-md); justify-content: center; flex-wrap: wrap;">
-            <a href="#get-connected" class="btn btn-cta" data-signup-provider="">Get My Recommendation</a>
+            <a href="/check-availability/" class="btn btn-cta">Find My Internet Plans</a>
             <a href="/quiz" class="btn btn-secondary" style="background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.25);color:#fff;">Take the Quiz</a>
           </div>
         </div>
@@ -184,7 +191,7 @@ const faqs = [
         <div class="card text-center">
           <h4>Lowest advertised rate</h4>
           <p style="margin-top:var(--space-sm);">
-            <strong>{partners.reduce((a, b) => getMinPrice(a) < getMinPrice(b) ? a : b).name}</strong> has the lowest starting price at {formatPrice(Math.min(...partners.map(p => getMinPrice(p))))}/mo.
+            {cheapest?<><strong>{cheapest.name}</strong> lists plans from {formatPrice(getMinPrice(cheapest))}/mo. {lowestAdvertisedPlan(cheapest)?.priceNote}</>:'Compare available plans by ZIP.'}
           </p>
         </div>
         <div class="card text-center">
@@ -205,11 +212,11 @@ const faqs = [
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-md);">
           <a href="/providers" class="card" style="padding: var(--space-md); text-decoration: none; text-align: center;">
             <h4 style="font-size: var(--text-sm);">All Providers</h4>
-            <p style="font-size: var(--text-xs); color: var(--text-secondary); margin-top: var(--space-xs);">See every available provider</p>
+            <p style="font-size: var(--text-xs); color: var(--text-secondary); margin-top: var(--space-xs);">Explore provider plans</p>
           </a>
           <a href="/deals" class="card" style="padding: var(--space-md); text-decoration: none; text-align: center;">
             <h4 style="font-size: var(--text-sm);">Best Deals</h4>
-            <p style="font-size: var(--text-xs); color: var(--text-secondary); margin-top: var(--space-xs);">Today's lowest prices</p>
+            <p style="font-size: var(--text-xs); color: var(--text-secondary); margin-top: var(--space-xs);">Compare new customer offers</p>
           </a>
           <a href="/cheap-internet" class="card" style="padding: var(--space-md); text-decoration: none; text-align: center;">
             <h4 style="font-size: var(--text-sm);">Cheap Internet</h4>
@@ -250,9 +257,9 @@ const faqs = [
     </div>
   </section>
 
-  <section class="section"><div class="container"><h2>Compare wireless and satellite internet</h2><div class="grid grid-3"><a class="card" style="padding:var(--space-lg)" href="/compare/att-air-vs-starlink/">AT&amp;T Internet Air vs Starlink</a><a class="card" style="padding:var(--space-lg)" href="/compare/starlink-vs-tmobile-5g/">Starlink vs T-Mobile Home Internet</a><a class="card" style="padding:var(--space-lg)" href="/compare/att-air-vs-tmobile-5g/">AT&amp;T Internet Air vs T-Mobile Home Internet</a></div></div></section>
+  <section class="section"><div class="container"><h2>Compare wireless and satellite internet</h2><p><a href="/provider/viasat/">Shop Viasat satellite plans</a> · <a href="/wireless-internet/">Compare 5G and satellite offers</a></p><div class="grid grid-3"><a class="card" style="padding:var(--space-lg)" href="/compare/att-air-vs-starlink/">AT&amp;T Internet Air vs Starlink</a><a class="card" style="padding:var(--space-lg)" href="/compare/starlink-vs-tmobile-5g/">Starlink vs T-Mobile Home Internet</a><a class="card" style="padding:var(--space-lg)" href="/compare/att-air-vs-tmobile-5g/">AT&amp;T Internet Air vs T-Mobile Home Internet</a></div></div></section>
   <StickyCallBar />
-<section class="section"><div class="container"><h2>Additional provider comparisons</h2><p>Research other internet services and compare connection types. These guides do not imply that every provider is part of our ordering network.</p><div class="grid grid-3">{educationalComparisons.map(c=><a class="card" href={c.path}>{c.title}</a>)}</div></div></section>
+<section class="section"><div class="container"><h2>Additional provider comparisons</h2><p>Compare more internet providers, connection types and switching options for your home.</p><div class="grid grid-3">{educationalComparisons.map(c=><a class="card" href={c.path}>{c.title}</a>)}</div></div></section>
 </Base>
 
 <style>
