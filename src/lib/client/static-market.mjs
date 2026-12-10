@@ -1,4 +1,4 @@
-import {offerDownloadLabel,offerDownloadBasis,offerUploadLabel,lowestAdvertisedOffer,offerMonthlyPrice,offerSpeedRank,cardDownloadLabel} from '../offer-speed.mjs';
+import {offerDownloadLabel,offerDownloadBasis,offerUploadLabel,lowestAdvertisedOffer,offerMonthlyPrice,offerSpeedRank,cardDownloadLabel,providerCardMetrics} from '../offer-speed.mjs';
 import {supplementalLookupOptions,sortSupplementalPartners} from '../supplemental-catalog.mjs';
 import {detailedResearchPanel} from './fin-research-panel.mjs';
 import {matchColumns} from '../result-match-layout.mjs';
@@ -30,7 +30,7 @@ export function networkReports(zip,active=[]) {
 }
 /** Orderable ZIP offers remain exact. Filters affect presentation only. */
 export const marketTechnology=p=>p.technologies.map(t=>t.toLowerCase().includes('5g')?'5g':t.toLowerCase().includes('satellite')?'satellite':t.toLowerCase().includes('wireless')?'wireless':t.toLowerCase());
-const maxMarketSpeed=p=>Math.max(0,...p.offers.map(o=>o.downloadMbps||0));
+const maxMarketSpeed=p=>providerCardMetrics(p).speedMbps;
 function coveragePoint(p,filter='all'){
  const values=Object.entries(p.reportedCoverage||{}).filter(([t,v])=>(filter==='all'||t===filter||(['5g','wireless'].includes(filter)&&t==='fixed_wireless'))&&Array.isArray(v)&&v[1]>0&&v[0]>=0&&v[0]<=v[1]);
  values.sort((a,b)=>b[1][0]/b[1][1]-a[1][0]/a[1][1]);return values[0]??null;
@@ -50,9 +50,9 @@ function offerRow(p,zip,{planFirst=false,initialOpen=false,coverageFilter='all'}
  const info=make('div',null,'ps-info'),guide=make('a',p.name,'ps-provider-link');guide.href='/provider/'+encodeURIComponent(p.slug)+'/';info.append(guide,make('p',p.technologies.join(' / ')));
  const point=coveragePoint(p,coverageFilter);if(point){const [technology,[n,d]]=point;const pct=100*n/d;const display=pct>0&&pct<0.01?'<0.01':pct.toLocaleString('en-US',{maximumFractionDigits:2});const badge=make('span','','ps-coverage-inline');badge.textContent=' · Coverage: '+display+'%';badge.title=technology+' · '+n.toLocaleString('en-US')+' of '+d.toLocaleString('en-US')+' source locations; December 2025 FCC reports, not address qualification.';info.lastElementChild.append(badge);}
  const price=make('div',null,'ps-metrics'),rate=make('div',null,'ps-rate'),speed=make('div',null,'ps-speed');
- const priced=lowestAdvertisedOffer(p.offers),displayPlan=priced??p.offers[0],cardPrice=offerMonthlyPrice(priced);
- const priceValue=make('strong',cardPrice===null?'Check plans':`$${cardPrice.toFixed(2)}`,'ps-price-value');if(cardPrice!==null)priceValue.append(make('span','/mo','ps-price-unit'));rate.append(make('span',cardPrice===null?'Pricing':priced.priceScope==='select-market'?'Select-market offer':priced.priceScope==='regional-example'?'Regional offer':'Plans from','ps-price-label'),priceValue);
- if(planFirst&&document.body.dataset.himResultDesign==='candidate'&&offerSpeedRank(displayPlan)>0)speed.append(matchSpeedGauge());speed.append(make('span',displayPlan?.speedEvidence?offerDownloadBasis(displayPlan):priced&&offerSpeedRank(displayPlan)>0?'At this price':'Plan','ps-price-label'),make('strong',cardDownloadLabel(displayPlan),'ps-speed-value'));price.append(rate,speed);
+ const metrics=providerCardMetrics(p),priced=metrics.priced,cardPrice=metrics.price;
+ const priceValue=make('strong',cardPrice===null?'Check plans':`$${cardPrice.toFixed(2)}`,'ps-price-value');if(cardPrice!==null)priceValue.append(make('span','/mo','ps-price-unit'));rate.append(make('span',cardPrice===null?'Pricing':priced.priceScope==='regional-example'?'Regional offer':'Starting at','ps-price-label'),priceValue);
+ if(planFirst&&document.body.dataset.himResultDesign==='candidate'&&metrics.speedMbps>0)speed.append(matchSpeedGauge());speed.append(make('span',metrics.speedBasis,'ps-price-label'),make('strong',metrics.speedLabel,'ps-speed-value'));price.append(rate,speed);
  if(priced?.priceNote||p.terms){const terms=make('details',null,'ps-offer-terms');terms.append(make('summary','Price and eligibility details'),make('p',priced?.priceNote||p.terms));price.append(terms);}
  const actions=make('div',null,'ps-card-actions');const a=make('a','Order Now','btn btn-primary ps-direct-order');setMarketOrderAction(a,p.slug,zip);
  row.append(logo,info,price,actions);if(planFirst)row.classList.add('ps-plan-first-row');
@@ -76,7 +76,7 @@ export function renderMarket(container,result,{showLocationHeading=true,simpleMa
   for(const p of matches)list.append(offerRow(p,result.zip,{planFirst:true,initialOpen:false}));
   stage.append(list);
  }else stage.append(make('p',legacy.length?'High-Speed Internet options are listed below.':'No direct-order partner match is listed for this ZIP. Other options and address assistance are available below.','him-match-note'));
- stage.append(make('p','Advertised rates and service depend on your address and eligibility. We may earn compensation on qualifying orders. Each displayed rate is paired with its advertised download tier.','him-stage-disclosure'));
+ stage.append(make('p','Advertised rates and service depend on your address and eligibility. We may earn compensation on qualifying orders. Starting prices and advertised maximum speeds are separate; individual plan rates appear in Plan Details.','him-stage-disclosure'));
  container.append(stage);
  if(external.length){
   const other=make('section',null,'him-external-options');
