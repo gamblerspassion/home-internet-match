@@ -30,6 +30,12 @@ If a technician needs to install a line, get the property manager's approval and
 
 If wireless is your preferred option, check whether the gateway can receive a suitable signal inside your apartment. Follow the provider's placement instructions and test in the rooms where you need reliable service.
 
+## Student apartments and shared bills
+
+If you share an apartment with roommates, compare one household plan rather than purchasing separate internet subscriptions. A $60 monthly bill split evenly among three people is $20 each. Agree on whose name goes on the account, how to handle payments during holidays and who returns the equipment when the lease ends.
+
+Check whether the building includes internet, whether a student discount is actually available for the selected service and how cancellation or transfer works at the end of the lease. [Compare local internet offers](/check-availability/) before committing.
+
 ## Match the plan to your lease
 
 Consider installation charges, regular pricing, minimum service terms and the provider's equipment-return policy. Ask whether you can transfer the plan if you move again. A flexible plan can be especially useful for a short lease.
