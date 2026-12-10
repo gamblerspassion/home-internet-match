@@ -40,4 +40,16 @@ Use a [speed test](/speed-test/) on the same device at different times. A measur
 
 Compare [T-Mobile Fiber plans](/provider/tmobile-fiber/) separately. Fiber uses a physical connection and may have different upload tiers and installation requirements. A fiber price or speed does not apply to cellular Home Internet. Compare the full monthly cost, current offers, installation and the performance characteristics you actually need.
 
+## Decide whether the extra All-In features are worth paying for
+
+T-Mobile lists additional features for eligible All-In customers, including a mesh Wi-Fi extender and its TechEdge support and security features. Eligible customers may also receive a Paramount+ Essential subscription under the offer terms. Review the [All-In plan details](https://www.t-mobile.com/home-internet/plans/all-in-unlimited-internet-plan) before counting their value in your budget.
+
+The $10 monthly difference between Amplified and All-In is $120 per year. If you would otherwise pay $8 per month for a subscription included in the plan, the remaining incremental cost is $24 per year under that hypothetical valuation. If you would not use the subscription, its value to you may be zero. Compare the gateway and coverage features independently rather than automatically paying for a higher tier.
+
+## Check the price guarantee and test period
+
+T-Mobile advertises a five-year price guarantee on eligible home internet plans, with exclusions such as taxes, fees and voluntary upgrades. Ask whether the specific rate you are quoted is covered, especially if it reflects a separate limited-time promotion.
+
+Keep a working connection during the testing period where practical, and confirm the actual return deadline and conditions. Test calls, uploads and streaming during busy evening hours. A poor gateway location or congested network may not be resolved by changing the subscription. [Compare competing wireless plans](/wireless-internet/) if the service does not meet your needs.
+
 [Compare T-Mobile Home Internet plans](/provider/tmobile-5g/) or [check local internet options](/check-availability/). No specific service, range or rate is guaranteed until your address and order are confirmed.
