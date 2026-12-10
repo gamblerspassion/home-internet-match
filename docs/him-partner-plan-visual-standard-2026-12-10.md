@@ -1,0 +1,5 @@
+# Partner plan presentation and pricing — December 10
+
+Optimum cable-only scope returned one unpriced plan. Official internet-only offer terms reviewed December 10 identify 300 Mbps $35, 500 Mbps $45, and marketed 1 Gig (940 Mbps wired maximum) $55, upload 20/20/35 Mbps. Source: https://www.optimum.com/internet/. Preserve existing 500 Mbps checkout identity; new tiers enter existing checkout catalog. Fiber-only and combined scope unchanged. Prices are advertised market-dependent retail examples, not specific address quotes or dealer approval. Source fixture evaluation passed for 15 provider/technology combinations; full ZIP audit added, not executed. Fresh browser and checkout selection verification required. No coverage, route or research changes.
+
+Preserve responsive grid. Prioritize provider logo, price and paired speed, restrained benefits, compact speedometer, clear primary order and secondary plan buttons. Avoid oversized elements and empty price placeholders; confirm visual changes with actual browser evidence.

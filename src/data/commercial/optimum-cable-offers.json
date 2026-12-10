@@ -1,0 +1,27 @@
+{
+  "provider": "optimum",
+  "sourceUrl": "https://www.optimum.com/internet/",
+  "reviewedOn": "2026-12-10",
+  "scope": "select-market",
+  "terms": "Advertised introductory internet-only rates for eligible new residential customers for 12 months, including $10/mo checking-account AutoPay and paperless billing discount. Taxes, fees and possible equipment or installation charges additional. After the introductory period the rate may increase by up to $15/mo per year until standard rates. Availability and offers vary by service address.",
+  "plans": [
+    {
+      "name": "Internet 300 Mbps",
+      "downloadMbps": 300,
+      "uploadMbps": 20,
+      "monthlyUsd": 35
+    },
+    {
+      "name": "Internet 500 Mbps",
+      "downloadMbps": 500,
+      "uploadMbps": 20,
+      "monthlyUsd": 45
+    },
+    {
+      "name": "1 Gig Internet",
+      "downloadMbps": 940,
+      "uploadMbps": 35,
+      "monthlyUsd": 55
+    }
+  ]
+}

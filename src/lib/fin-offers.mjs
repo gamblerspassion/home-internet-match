@@ -5,7 +5,7 @@ const source=JSON.parse(readFileSync(resolve(process.cwd(),'src/data/commercial/
 const approved=JSON.parse(readFileSync(resolve(process.cwd(),'src/data/commercial/partner-approved-offers.json'),'utf8'));
 import {refreshPartnerEvidence} from './partner-promotion-refresh.mjs';
 export const finOfferEvidence=refreshPartnerEvidence({...source.programs,...approved.programs});
-const optimumCable={name:'Internet 500 Mbps',downloadMbps:500,monthlyUsd:null};
+const optimumCable=JSON.parse(readFileSync(resolve(process.cwd(),'src/data/commercial/optimum-cable-offers.json'),'utf8'));
 const publicRecord=r=>({headline:r.headline,conditions:r.conditions});
 export function programEvidence(program){
  const e=finOfferEvidence[program];if(!e)throw Error('Missing FIN wired program '+program);
@@ -18,10 +18,9 @@ export function guideOffers(p,mask,rule=0,state=''){
  if(!fiber&&!cable)return [];
  const contract=programEvidence(p.program);
  const create=(plan,technology,scope,note)=>({name:plan.name,downloadMbps:plan.downloadMbps,technology,monthlyPrice:plan.monthlyUsd,priceScope:scope,priceNote:note,contract:contract.contract,contractTerms:contract.contractTerms,features:[contract.contract,...(plan.features??[])],checkout:{provider:p.slug,plan:plan.name}});
- // The imported cable promotion is not in the approved October schedule.
- // Preserve the cable request option without advertising an unapproved rate.
+ // Cable-only ZIPs use the separately verified internet-only offer schedule.
  if(p.slug==='optimum'&&!fiber&&cable){
-  return [create(optimumCable,'cable','select-market','Check cable plan pricing for your service address.')];
+  return optimumCable.plans.map(plan=>({...create(plan,'cable',optimumCable.scope,optimumCable.terms),uploadMbps:plan.uploadMbps}));
  }
  if(!mixed&&!fiber)return [];
  const stateExample=e.states.length>0&&state&&!e.states.includes(state);
@@ -34,5 +33,5 @@ export function priceHeadline(offers){
  const best=candidates.reduce((a,o)=>!a||o.monthlyPrice<a.monthlyPrice?o:a,null);
  return best?{startingPrice:best.monthlyPrice,startingPriceScope:best.priceScope,startingPriceNote:best.priceNote}:{startingPrice:null,startingPriceScope:offers[0]?.priceScope??null,startingPriceNote:offers[0]?.priceNote??null};
 }
-export function guideCheckoutPlans(p){const e=finOfferEvidence[p.program];if(!e)throw Error('Missing FIN guide '+p.program);return [...e.plans,...(p.slug==='optimum'?[optimumCable]:[])].map(o=>({name:o.name,speed:o.downloadMbps}));}
+export function guideCheckoutPlans(p){const e=finOfferEvidence[p.program];if(!e)throw Error('Missing FIN guide '+p.program);return [...e.plans,...(p.slug==='optimum'?optimumCable.plans:[])].map(o=>({name:o.name,speed:o.downloadMbps}));}
 export function guidePlanNames(p){return guideCheckoutPlans(p).map(o=>o.name);}
