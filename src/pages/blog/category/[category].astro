@@ -79,7 +79,7 @@ const schemas = [
         <a href="/blog" class="btn btn-secondary" style="font-size: var(--text-sm); padding: var(--space-xs) var(--space-md);">All</a>
         {['guides','comparisons','news','tips','deals','technology','moving'].filter(cat=>cat===category||allCategories.includes(cat as any)).map(cat => (
           <a
-            href={`/blog/category/${cat}`}
+            href={`/blog/category/${cat}/`}
             class={`btn ${cat === category ? 'btn-cta' : 'btn-secondary'}`}
             style="font-size: var(--text-sm); padding: var(--space-xs) var(--space-md);"
           >
@@ -91,7 +91,7 @@ const schemas = [
       {allPosts.length > 0 ? (
         <div class="grid grid-3" style="gap: var(--space-xl);">
           {allPosts.map(post => (
-            <a href={`/blog/${post.slug}`} class="card reveal" style="padding: var(--space-xl); text-decoration: none; display: flex; flex-direction: column;">
+            <a href={`/blog/${post.slug}/`} class="card reveal" style="padding: var(--space-xl); text-decoration: none; display: flex; flex-direction: column;">
               {post.data.featured && (
                 <span style="font-size: var(--text-xs); color: var(--brand-blue); font-weight: 600; text-transform: uppercase; margin-bottom: var(--space-xs);">Featured</span>
               )}
