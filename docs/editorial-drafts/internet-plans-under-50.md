@@ -61,4 +61,20 @@ Ask the provider for the exact regular rate, when a promotion ends, the minimum 
 
 If you qualify for assistance, review [Lifeline](https://www.lifelinesupport.org/) and current provider programs. Eligibility and participation vary, so do not assume that every low-income household or provider receives the same discount.
 
+## How much room is left in a $50 budget?
+
+Use the service rate to calculate how much you can spend on required equipment and other recurring charges before reaching $50.
+
+| Advertised service rate | Remaining monthly budget before other charges |
+|---:|---:|
+| $19.99 | $30.01 |
+| $29.99 | $20.01 |
+| $30 | $20 |
+| $35 | $15 |
+| $45 | $5 |
+
+The budget margin is arithmetic, not an estimate of a particular provider's fees. If a $45 plan requires $10 of additional recurring charges, it does not fit a strict $50 total budget. A $35 plan with a $15 equipment charge leaves no room for taxes or other required charges.
+
+If you cannot find a suitable plan at your address, compare assistance eligibility and provider-specific discounts. Start with the [low-income internet guide](/low-income-internet/) or [compare your existing bill](/bill-analyzer/). A promotion that requires a larger first payment or rises beyond your budget later may be less useful than a modest, sustainable rate.
+
 [Compare offers in your ZIP](/check-availability/) and choose a plan that fits both your household and your actual recurring budget. Home Internet Match may earn compensation on qualifying orders, which can influence featured placement.
