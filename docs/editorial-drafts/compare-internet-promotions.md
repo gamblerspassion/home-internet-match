@@ -43,4 +43,27 @@ Confirm the service rate and the exact date it changes. Ask about the advertised
 
 If the offer is attractive but the connection does not meet your household's upload, data or installation needs, choose the better-fitting service rather than the larger promotion.
 
+## Compare the offers over the time you expect to stay
+
+A twelve-month promotion may be attractive if you expect to stay for a year, but the ranking of offers can change over a longer period. Consider two hypothetical plans with equivalent service and equipment included.
+
+| Service-rate scenario | Offer A | Offer B |
+|---|---:|---:|
+| Months 1–12 | $35/month | $50/month |
+| Months 13–24 | $75/month | $50/month |
+| First-year total | $420 | $600 |
+| Two-year total | $1,320 | $1,200 |
+
+Offer A saves $180 during the first year, but that advantage disappears after another 7.2 months at the stated rates. Offer B costs $120 less across two years. This illustrates why the expected time at an address and the actual renewal terms matter more than the opening discount alone.
+
+## Know when you need to pay before a credit arrives
+
+A delayed bill credit does not reduce the cash needed to start service. For instance, an illustrative $60 monthly subscription with two $60 credits on months three and four still requires $120 for the first two months of service. Installation and equipment may increase that amount. If a household is managing a tight monthly budget, compare the initial payment schedule as well as the eventual savings.
+
+For a reward that requires redemption, keep the order confirmation, activation date and claim instructions. Check which account conditions must remain satisfied until the reward arrives. Treat an unconfirmed reward as a potential benefit rather than a deduction from the amount you must pay.
+
+## Choose between otherwise similar internet offers
+
+Write down the confirmed service technology, upload speed and installation date alongside the promotion. A larger reward does not help if you cannot use the service for the work or activities you need. Check whether another suitable plan has a lower ordinary monthly rate before choosing the more heavily promoted tier. The [bill analyzer](/bill-analyzer/) can help compare service rates; use the full quote for the final calculation.
+
 [Explore internet deals](/deals/) and [check your service ZIP](/check-availability/). Home Internet Match may earn compensation on qualifying orders, which may influence featured placement. Offers and availability vary by address and change over time.
