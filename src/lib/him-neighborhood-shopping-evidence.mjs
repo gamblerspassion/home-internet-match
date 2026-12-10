@@ -2,11 +2,12 @@
 import {routeScope,postal,postalShoppingUrl,exactLookupUrl} from './geographic-scope.mjs';
 import {getSeoDisposition} from './seo-publication.mjs';
 import {getSupplementalMarket} from './supplemental-market.mjs';
+import {compareNeighborhoodPostalScope} from './him-neighborhood-postal-comparison.mjs';
 export function neighborhoodShoppingEvidence(path){
  const scope=routeScope(path);if(scope?.family!=='neighborhood')return null;
  const parent=scope.parent?routeScope(scope.parent):null;
- const shared=parent?.family==='city'&&parent.state===scope.state?scope.zips.filter(z=>parent.zips.includes(z)):[];
- const parentLink=shared.length&&['INDEX','NOINDEX_FOLLOW'].includes(getSeoDisposition(parent.path)?.decision)?{path:parent.path,name:parent.name,shared:shared.length}:null;
+ const comparison=compareNeighborhoodPostalScope(scope,parent);
+ const parentLink=comparison&&['INDEX','NOINDEX_FOLLOW'].includes(getSeoDisposition(parent.path)?.decision)?{path:parent.path,name:parent.name,shared:comparison.shared,comparison}:null;
  const rows=scope.zips.map(zip=>{
   const p=postal(zip);if(!p||p.state!==scope.state)throw Error('Invalid neighborhood ZIP '+path+' '+zip);
   const supplemental=getSupplementalMarket([zip]);
