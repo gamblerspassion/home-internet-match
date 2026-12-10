@@ -39,6 +39,7 @@ const allPosts = (await getCollection('blog'))
   .filter(post => !post.data.draft && post.data.category === category)
   .sort((a, b) => (b.data.updated ?? b.data.date).valueOf() - (a.data.updated ?? a.data.date).valueOf());
 
+const allCategories = (await getCollection('blog')).filter(p=>!p.data.draft).map(p=>p.data.category);
 const label = categoryLabels[category] || category;
 const description = categoryDescriptions[category] || `Articles about ${category}`;
 
@@ -76,7 +77,7 @@ const schemas = [
       <!-- Category Navigation -->
       <div class="reveal" style="display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-xs); margin-bottom: var(--space-2xl);">
         <a href="/blog" class="btn btn-secondary" style="font-size: var(--text-sm); padding: var(--space-xs) var(--space-md);">All</a>
-        {['guides','comparisons','news','tips','deals','technology','moving'].map(cat => (
+        {['guides','comparisons','news','tips','deals','technology','moving'].filter(cat=>cat===category||allCategories.includes(cat as any)).map(cat => (
           <a
             href={`/blog/category/${cat}`}
             class={`btn ${cat === category ? 'btn-cta' : 'btn-secondary'}`}
@@ -111,9 +112,9 @@ const schemas = [
 
       <!-- Bottom CTA -->
       <div class="card reveal" style="margin-top: var(--space-3xl); padding: var(--space-xl); background: linear-gradient(135deg, var(--gray-900), var(--gray-800)); text-align: center;">
-        <h3 style="margin-bottom: var(--space-sm);">Find the Best Internet Provider</h3>
+        <h3 style="margin-bottom: var(--space-sm);">Shop internet for your address</h3>
         <p style="color: var(--text-secondary); margin-bottom: var(--space-lg);">Compare plans, speeds, and prices — all in one place.</p>
-        <a href="/providers" class="btn btn-cta">Compare Providers</a>
+        <a href="/check-availability/" class="btn btn-cta">Find Local Plans</a>
       </div>
     </div>
   </section>
