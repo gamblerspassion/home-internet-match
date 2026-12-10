@@ -37,7 +37,7 @@ const badgeLabels: Record<string, string> = {
 };
 ---
 
-<div id={anchorId} class={`provider-card i4a-offer-row${provider.isPartner ? ' provider-card--partner' : ''}`} data-rank={rank}>
+<div id={anchorId} data-provider-slug={provider.slug} class={`provider-card i4a-offer-row him-card-v27${provider.isPartner ? ' provider-card--partner' : ''}`} data-rank={rank}>
 
   {badge && !marketProvider && (
     <div class={`pc-badge pc-badge-${badge}`}>
@@ -46,7 +46,7 @@ const badgeLabels: Record<string, string> = {
   )}
 
   <!-- Column 1: Logo -->
-  <div class="pc-col-logo">
+  <div class="pc-col-logo him-card-head">
     <a href={`/provider/${provider.slug}`} class="pc-logo-link" aria-label={`${provider.name} details`}>
       {provider.logo ? (
         <img src={provider.logo} alt={`${provider.name} logo`} width="160" height="80" loading="lazy" decoding="async" />
@@ -54,13 +54,14 @@ const badgeLabels: Record<string, string> = {
         <div class="pc-logo-fallback">{provider.name.charAt(0)}</div>
       )}
     </a>
+    {provider.plans.length>0&&<span class="him-plan-count">{provider.plans.length} {provider.plans.length===1?"plan":"plans"}</span>}
     {provider.isPartner && !requiresAddressCheck && !marketProvider && (
       <span class="pc-recommended-chip">Service partner</span>
     )}
   </div>
 
   <!-- Column 2: Info -->
-  <div class="pc-col-info">
+  <div class="pc-col-info" data-him-logo-present={provider.logo?"true":undefined}>
     <a href={`/provider/${provider.slug}`} class="pc-name">{provider.name}</a>
     {coverageStatus === 'confirmed' && (
       <span class="pc-coverage-confirmed">Reported in ZIP</span>
@@ -92,19 +93,19 @@ const badgeLabels: Record<string, string> = {
 
   <!-- Column 3: Metrics -->
   <div class="pc-col-metrics">
-    <div class="pc-metric">
+    <div class="pc-metric him-card-rate">
       <div class="pc-metric-label">{priceTitle}</div>
       <div class="pc-metric-value">
         {callForPricing
           ? <strong style="font-size:var(--text-base);">Explore plans</strong>
-          : <><strong>{formatPrice(minPrice)}</strong><span class="pc-metric-unit">/mo</span></>}
+          : <><strong>${Math.floor(minPrice)}{minPrice%1!==0&&<sup>{minPrice.toFixed(2).split(".")[1]}</sup>}</strong><span class="pc-metric-unit">/mo</span></>}
       </div>
 
     </div>
-    <div class="pc-metric">
-      {maxSpeed>0&&<svg class="him-speed-gauge" aria-hidden="true" width="29" height="21" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 21a13 13 0 1 1 26 0"/><path d="M7 15l2 1M12 8l1 3M20 8l-1 3M25 15l-2 1M16 21l7-9"/><circle cx="16" cy="21" r="1.8" fill="currentColor"/></svg>}<div class="pc-metric-label">{metrics.speedBasis}</div>
+    <div class="pc-metric him-card-speed">
+      {maxSpeed>0&&<svg class="him-speed-gauge" aria-hidden="true" width="29" height="21" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 21a13 13 0 1 1 26 0"/><path d="M7 15l2 1M12 8l1 3M20 8l-1 3M25 15l-2 1M16 21l7-9"/><circle cx="16" cy="21" r="1.8" fill="currentColor"/></svg>}<div class="pc-metric-label">{metrics.speedBasis==="Advertised speeds"?"Speeds up to":metrics.speedBasis}</div>
       <div class="pc-metric-value">
-        {maxSpeed>0&&metrics.speedLabel.endsWith('+')?<strong>{metrics.speedLabel}</strong>:maxSpeed>0?<><span class="pc-metric-unit">Up to</span><strong>{getSpeedValue(maxSpeed)}</strong><span class="pc-metric-unit">{getSpeedUnit(maxSpeed)}</span></>:<strong style="font-size:var(--text-base)">{metrics.speedLabel}</strong>}
+        {maxSpeed>0?<strong>{metrics.speedLabel.replace(/^Up to /,"").replace(" Gbps"," Gig")}</strong>:<strong class="him-card-nonnumeric">{metrics.speedLabel}</strong>}
       </div>
     </div>
   </div>
