@@ -2,17 +2,14 @@
 import {DSL_PARTNER_PRICE_GUIDE} from '../data/commercial/currentPartnerPriceGuide.mjs';
 export const legacyOfferEvidence={
   "kinetic": {
-    "price": 44.99,
     "terms": "Advertised DSL rate for 12 months with AutoPay. Service speed depends on the address; offer eligibility, taxes, fees and equipment terms may apply.",
     "url": "https://www.gokinetic.com/residential/offer-conditions"
   },
   "frontier": {
-    "price": 64.99,
     "terms": "Advertised Frontier Internet rate with Auto Pay and paperless billing; one-time charges may apply. Service and speed depend on the address.",
     "url": "https://frontier.com/shop/internet/high-speed-internet-services"
   },
   "brightspeed": {
-    "price": 65,
     "advertisedMaxMbps": 140,
     "publishedSpeedTiers": [[1.5,0.5],[3,0.5],[6,0.5],[10,0.75],[10,1],[15,0.75],[20,1.5],[30,1.5],[40,3],[60,5],[80,10],[100,10],[140,20]],
     "terms": "Published Brightspeed copper plans: $65/mo, unlimited data, $0 modem rental on the inspected broadband labels. Published download tiers from 1.5 to 140 Mbps; standard installation $30, technician installation $99 or waived per tier. Service eligibility and available tier are confirmed at ordering.",
