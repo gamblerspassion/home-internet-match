@@ -2,258 +2,270 @@
   "audience": {
     "seniors": {
       "title": "Internet for Seniors",
-      "intro": "Find a home plan for video calls, streaming and everyday tasks without buying speed you will not use.",
+      "intro": "Shop straightforward internet plans for video calls, TV streaming and everyday browsing. Compare lower-cost options, equipment and installation support without paying for speed you do not need.",
       "tips": [
-        "Check the full monthly bill, including equipment and payment discounts.",
-        "For help with setup, ask about technician installation and ongoing support.",
-        "If cost is a concern, check Lifeline eligibility directly; age alone does not establish eligibility."
+        "Start with a plan that fits your everyday activities and monthly budget.",
+        "Ask about technician setup if you need help connecting your television or other devices.",
+        "Check Lifeline eligibility if you qualify based on income or a participating assistance program."
       ],
       "links": [
         {
-          "path": "/affordable-internet",
-          "label": "Affordable internet plans"
+          "path": "/cheap-internet/",
+          "label": "Internet plans under $50"
         },
         {
-          "path": "/low-income-internet",
+          "path": "/affordable-internet/",
+          "label": "Compare affordable plans"
+        },
+        {
+          "path": "/low-income-internet/",
           "label": "Internet assistance programs"
-        },
-        {
-          "path": "/provider/tmobile-5g",
-          "label": "T-Mobile Home Internet"
         }
       ]
     },
     "low-income": {
       "title": "Internet for Low-Income Households",
-      "intro": "Compare entry-level internet plans and separate income-based assistance options.",
+      "intro": "Find internet that fits a tight monthly budget. Compare lower-priced home internet plans, then check whether your household qualifies for Lifeline or a provider assistance program.",
       "tips": [
-        "Start with the total monthly bill, not just a promotional rate.",
-        "Lifeline is separate from ACP, which ended in 2024. Check qualification and participating providers.",
-        "Ask whether installation, equipment and other discounts are included."
+        "Compare the monthly bill including equipment and any installation charges.",
+        "Check Lifeline and provider-specific assistance separately; ACP ended in 2024.",
+        "Choose the speed you need for school, work and everyday use."
       ],
       "links": [
         {
-          "path": "/low-income-internet",
-          "label": "Internet assistance programs"
+          "path": "/low-income-internet/",
+          "label": "Check assistance options"
         },
         {
-          "path": "/affordable-internet",
-          "label": "Affordable internet plans"
+          "path": "/cheap-internet/",
+          "label": "Compare plans under $50"
         },
         {
-          "path": "/deals",
-          "label": "Explore internet offers"
+          "path": "/bill-analyzer/",
+          "label": "Compare your current bill"
         }
       ]
     },
     "rural": {
       "title": "Internet for Rural Homes",
-      "intro": "Compare available wired, wireless and satellite options for your home.",
+      "intro": "Live beyond the cable or fiber network? Compare satellite plans from Viasat and Starlink, 5G home internet and any wired providers serving your address. Find a connection suited to your location and household.",
       "tips": [
-        "Check fiber and cable at your exact address before ruling them out.",
-        "For fixed wireless, ask about gateway placement and reception.",
-        "For satellite, check sky visibility, equipment and installation requirements."
+        "Check whether fiber or cable reaches your exact address before ruling it out.",
+        "Compare wireless reception, satellite installation and data terms.",
+        "Calculate the total cost of service, including equipment and installation."
       ],
       "links": [
         {
-          "path": "/internet-types/fiber",
-          "label": "Fiber internet"
+          "path": "/provider/viasat/",
+          "label": "Viasat satellite plans"
         },
         {
-          "path": "/provider/tmobile-5g",
+          "path": "/wireless-internet/",
+          "label": "Compare wireless and satellite"
+        },
+        {
+          "path": "/provider/tmobile-5g/",
           "label": "T-Mobile Home Internet"
         },
         {
-          "path": "/provider/att-air",
+          "path": "/provider/att-air/",
           "label": "AT&T Internet Air"
         },
         {
-          "path": "/provider/starlink",
-          "label": "Starlink"
+          "path": "/provider/starlink/",
+          "label": "Starlink plans"
+        },
+        {
+          "path": "/internet-types/fiber/",
+          "label": "Check fiber plans"
         }
       ]
     },
     "gaming": {
       "title": "Internet for Gaming",
-      "intro": "Choose a stable connection for online play, game downloads and voice chat.",
+      "intro": "Shop internet for responsive online gaming, large game downloads and live streaming. Compare fiber and cable plans by speed and monthly price, with special attention to latency and upload capacity.",
       "tips": [
-        "Compare latency and consistency, not just advertised download speed.",
-        "Consider upload speed when streaming gameplay.",
-        "Connect your console or PC by Ethernet where possible and test during busy hours."
+        "Check latency and packet loss during your normal gaming hours.",
+        "Compare upload speeds if you stream gameplay or upload clips.",
+        "Choose a faster download tier for large updates if the extra monthly cost is worthwhile."
       ],
       "links": [
         {
-          "path": "/internet-types/fiber",
-          "label": "Fiber internet"
+          "path": "/internet-types/fiber/",
+          "label": "Shop fiber internet"
         },
         {
-          "path": "/internet-types/cable",
-          "label": "Cable internet"
+          "path": "/fastest-internet/",
+          "label": "Compare gigabit plans"
         },
         {
-          "path": "/blog/best-internet-for-gaming",
-          "label": "Gaming connection guide"
+          "path": "/speed-test/",
+          "label": "Test your current connection"
         }
       ]
     },
     "streaming": {
       "title": "Internet for Streaming",
-      "intro": "Shop for a plan that handles your TVs, phones and other devices together.",
+      "intro": "Compare internet plans for streaming movies, sports and television on multiple devices. Find enough speed for your household without paying for a tier you will not use.",
       "tips": [
-        "Count simultaneous streams and other household activity.",
-        "Compare Wi-Fi equipment and placement before increasing your speed tier.",
-        "Check data policies if your household streams frequently."
+        "Count the streams and other activities happening at the same time.",
+        "Compare data terms for households that stream frequently.",
+        "Check Wi-Fi coverage near each television before upgrading your plan."
       ],
       "links": [
         {
-          "path": "/internet-types/fiber",
-          "label": "Fiber internet"
+          "path": "/cheap-internet/",
+          "label": "Shop affordable streaming plans"
         },
         {
-          "path": "/internet-types/cable",
-          "label": "Cable internet"
+          "path": "/internet-types/fiber/",
+          "label": "Compare fiber plans"
         },
         {
-          "path": "/provider/tmobile-5g",
-          "label": "T-Mobile Home Internet"
+          "path": "/internet-types/cable/",
+          "label": "Compare cable plans"
         }
       ]
     },
     "apartments": {
       "title": "Internet for Apartments",
-      "intro": "Find a plan suited to your building, unit and move-in date.",
+      "intro": "Moving into an apartment or replacing your current service? Compare fiber, cable and easy-setup home internet plans for your unit. Choose a provider that fits your building, lease and move-in date.",
       "tips": [
-        "Check the full unit address and any building access requirements.",
-        "Ask whether a self-install kit or technician appointment is appropriate.",
-        "Review equipment return and cancellation terms before a short lease."
+        "Include your apartment number when confirming service eligibility.",
+        "Check for existing building internet charges and self-install options.",
+        "Arrange your new connection before move-in day when possible."
       ],
       "links": [
         {
-          "path": "/movers",
-          "label": "Moving and installation"
+          "path": "/movers/",
+          "label": "Schedule internet for your move"
         },
         {
-          "path": "/provider/tmobile-5g",
+          "path": "/no-contract-internet/",
+          "label": "Compare flexible plans"
+        },
+        {
+          "path": "/provider/tmobile-5g/",
           "label": "T-Mobile Home Internet"
         },
         {
-          "path": "/provider/att-air",
+          "path": "/provider/att-air/",
           "label": "AT&T Internet Air"
         }
       ]
     },
     "students": {
       "title": "Internet for Students",
-      "intro": "Compare plans for classes, assignments, streaming and shared housing.",
+      "intro": "Shop low-cost internet for online classes, assignments and shared student housing. Compare monthly rates, equipment and service terms that work with your school schedule.",
       "tips": [
-        "Check what your residence or school already provides.",
-        "Plan around video calls and simultaneous roommates, including uploads.",
-        "Compare setup costs and service terms if you expect to move soon."
+        "Check whether internet is already included in your student housing.",
+        "Compare upload capacity for classes and simultaneous use by roommates.",
+        "Review cancellation and equipment return terms before choosing a plan."
       ],
       "links": [
         {
-          "path": "/affordable-internet",
-          "label": "Affordable internet plans"
+          "path": "/cheap-internet/",
+          "label": "Compare plans under $50"
         },
         {
-          "path": "/provider/tmobile-5g",
-          "label": "T-Mobile Home Internet"
+          "path": "/no-contract-internet/",
+          "label": "Shop flexible internet plans"
         },
         {
-          "path": "/movers",
-          "label": "Moving and installation"
+          "path": "/movers/",
+          "label": "Arrange your move-in internet"
         }
       ]
     },
     "work-from-home": {
       "title": "Internet for Remote Work",
-      "intro": "Find a connection for meetings, uploads and cloud tools.",
+      "intro": "Shop reliable home internet for video meetings, cloud applications and large file transfers. Compare fiber and cable plans, upload capacity and monthly prices for your home office.",
       "tips": [
-        "Compare upload capacity and stability as well as download speed.",
-        "Use Ethernet for important calls when possible.",
-        "Consider a backup connection only if the cost is justified by your downtime needs."
+        "Compare upload speed as well as download speed for work calls and file transfers.",
+        "Check router coverage at your workspace and use Ethernet when possible.",
+        "Choose a service that fits your workload and consider a backup if downtime would be costly."
       ],
       "links": [
         {
-          "path": "/internet-types/fiber",
-          "label": "Fiber internet"
+          "path": "/internet-types/fiber/",
+          "label": "Shop fiber for remote work"
         },
         {
-          "path": "/internet-types/cable",
-          "label": "Cable internet"
+          "path": "/fastest-internet/",
+          "label": "Compare faster internet plans"
         },
         {
-          "path": "/blog/best-internet-for-working-from-home",
-          "label": "Home office internet guide"
+          "path": "/speed-test/",
+          "label": "Test your current work connection"
         }
       ]
     },
     "small-business": {
       "title": "Internet for Small Businesses",
-      "intro": "Understand connectivity requirements before selecting service for a business location.",
+      "intro": "Compare the connectivity needs of your business before requesting service. Check business-grade support, upload capacity, equipment, installation and contract terms.",
       "tips": [
-        "Ask about business-specific service eligibility, support and installation.",
-        "Confirm static IP, upload and reliability requirements for your applications.",
-        "Residential plans are not a substitute for a business service agreement."
+        "Ask for a business-specific offer and support commitments.",
+        "Check static IP and upload requirements for your applications.",
+        "Compare installation dates, recurring charges and backup connectivity."
       ],
       "links": [
         {
-          "path": "/business-internet",
-          "label": "Business internet checklist"
+          "path": "/business-internet/",
+          "label": "Business internet shopping checklist"
         },
         {
-          "path": "/internet-types/fiber",
-          "label": "Fiber internet"
+          "path": "/internet-types/fiber/",
+          "label": "Explore fiber technology"
         },
         {
-          "path": "/compare",
-          "label": "Compare providers"
+          "path": "/compare/",
+          "label": "Compare residential plans for home use"
         }
       ]
     },
     "large-households": {
       "title": "Internet for Large Households",
-      "intro": "Compare plans for multiple users, screens and connected devices.",
+      "intro": "Find internet for busy households with multiple people working, gaming and streaming at once. Compare higher-capacity plans and choose the speed that makes sense for your family's budget.",
       "tips": [
-        "Count simultaneous activities, including downloads and calls.",
-        "Check upload speed and router placement for busy rooms.",
-        "Consider mesh Wi-Fi if coverage, rather than line speed, is the problem."
+        "Count simultaneous high-demand activities rather than the number of devices alone.",
+        "Compare 500 Mbps and gigabit tiers for busy households, alongside lower-cost options.",
+        "Check Wi-Fi coverage across rooms and floors before paying for more line speed."
       ],
       "links": [
         {
-          "path": "/internet-types/fiber",
-          "label": "Fiber internet"
+          "path": "/fastest-internet/",
+          "label": "Compare high-speed plans"
         },
         {
-          "path": "/internet-types/cable",
-          "label": "Cable internet"
+          "path": "/internet-types/fiber/",
+          "label": "Shop fiber internet"
         },
         {
-          "path": "/compare",
-          "label": "Compare providers"
+          "path": "/quiz/",
+          "label": "Find a suitable speed"
         }
       ]
     },
     "smart-home": {
       "title": "Internet for Smart Homes",
-      "intro": "Choose service and Wi-Fi that support connected home devices.",
+      "intro": "Compare internet plans for security cameras, video doorbells, connected appliances and everyday household use. Shop a connection with enough upload capacity and the right Wi-Fi setup.",
       "tips": [
-        "Check Wi-Fi coverage where cameras, sensors and other devices operate.",
-        "Consider upstream capacity for cameras and cloud backups.",
-        "Check whether your equipment supports the devices and network bands you use."
+        "Check upload needs for cameras recording to the cloud.",
+        "Compare router coverage and compatibility with connected devices.",
+        "Test important devices after installation before canceling your old connection."
       ],
       "links": [
         {
-          "path": "/internet-types/fiber",
-          "label": "Fiber internet"
+          "path": "/internet-types/fiber/",
+          "label": "Compare fiber plans"
         },
         {
-          "path": "/internet-types/cable",
-          "label": "Cable internet"
+          "path": "/internet-types/cable/",
+          "label": "Shop cable internet"
         },
         {
-          "path": "/provider/tmobile-5g",
-          "label": "T-Mobile Home Internet"
+          "path": "/speed-test/",
+          "label": "Check current connection performance"
         }
       ]
     }
