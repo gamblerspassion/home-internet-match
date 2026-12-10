@@ -1,4 +1,5 @@
 ---
+import {articleHref} from '@lib/him-article-migration.mjs';
 import CommerceGraphic from "@components/CommerceGraphic.astro";
 import Base from '@layouts/Base.astro';
 import Breadcrumb from '@components/Breadcrumb.astro';
@@ -298,5 +299,5 @@ import {lookupZip} from "@lib/client/static-market.mjs";
   }
 </style>
 
-  <section class="section contextual-shopping"><div class="container"><h2>Make the most of your internet budget</h2><div class="contextual-links"><a href="/blog/how-to-lower-internet-bill/">Find a lower monthly rate <span aria-hidden="true">→</span></a><a href="/blog/internet-plan-price-checklist-2027/">Calculate your first-year cost <span aria-hidden="true">→</span></a></div></div></section>
+  <section class="section contextual-shopping"><div class="container"><h2>Make the most of your internet budget</h2><div class="contextual-links"><a href={articleHref('/blog/how-to-lower-internet-bill/')}>Find a lower monthly rate <span aria-hidden="true">→</span></a><a href={articleHref('/blog/internet-plan-price-checklist-2027/')}>Calculate your first-year cost <span aria-hidden="true">→</span></a></div></div></section>
 </Base>
