@@ -2,22 +2,25 @@
 import Base from '@layouts/Base.astro';
 import Breadcrumb from '@components/Breadcrumb.astro';
 import StickyCallBar from '@components/StickyCallBar.astro';
-import { getCollection } from 'astro:content';
+import {getEditorialPosts} from '@lib/him-article-collection';
+import {localArticleRedirects} from '@lib/him-article-migration.mjs';
 import {articleShoppingTargets} from '@lib/him-editorial-shopping.mjs';
 import {getSeoDisposition} from '@lib/seo-publication.mjs';
 import { generateBreadcrumbSchema, generateFAQSchema } from '@lib/utils';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog');
-  return posts
-    .filter(post => !post.data.draft)
-    .map(post => ({
-      params: { slug: post.slug },
-      props: { post },
-    }));
+  const posts = await getEditorialPosts();
+  const routes=posts.map(post=>({params:{slug:post.slug},props:{post,redirect:undefined as string|undefined}}));
+  for(const r of localArticleRedirects()){
+    const post=posts.find(p=>p.slug===r.to.split('/')[2]);
+    if(!post)throw Error('Missing editorial redirect target '+r.to);
+    routes.push({params:{slug:r.from.split('/')[2]},props:{post,redirect:r.to}});
+  }
+  return routes;
 }
 
-const { post } = Astro.props;
+const { post,redirect } = Astro.props;
+if(redirect)return Astro.redirect(redirect,301);
 const { Content } = await post.render();
 const target=articleShoppingTargets[post.slug];
 const shopTarget=target&&['INDEX','NOINDEX_FOLLOW'].includes(getSeoDisposition(target[0])?.decision)?target:['/providers/','Compare Providers'];
@@ -30,7 +33,7 @@ function formatDate(date: Date): string {
 // FAQ schema: use post-specific FAQs if defined, otherwise generate contextual defaults
 const blogFaqs = post.data.faqs ?? [];
 
-const allPosts = (await getCollection('blog'))
+const allPosts = (await getEditorialPosts())
   .filter(p => !p.data.draft && p.slug !== post.slug)
   .sort((a,b)=>{const relevance=(p:any)=>3*Number(p.data.category===post.data.category)+p.data.tags.filter((tag:string)=>post.data.tags.some((t:string)=>t.toLowerCase()===tag.toLowerCase())).length;return relevance(b)-relevance(a)||(b.data.updated??b.data.date).valueOf()-(a.data.updated??a.data.date).valueOf();})
   .slice(0, 3);
