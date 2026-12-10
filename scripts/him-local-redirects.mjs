@@ -2,10 +2,10 @@ import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {SITE,getSeoDisposition} from '../src/lib/seo-publication.mjs';
-import {localArticleRedirects} from '../src/lib/him-article-migration.mjs';
+import {publicationLocalRedirects} from '../src/lib/him-article-migration.mjs';
 import {inspectHtml} from './generate-sitemap.mjs';
 export function localRedirectRules(){
- const rules=[{from:'/provider-programs',to:'/low-income-internet/',status:301},...localArticleRedirects()];
+ const rules=publicationLocalRedirects();
  const sources=new Set(rules.map(r=>r.from));
  assert.equal(sources.size,rules.length);
  for(const r of rules){
