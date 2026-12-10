@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "activation": "staged",
+  "activation": "active",
   "sourceCollection": "src/content/blog",
   "draftDirectory": "docs/editorial-drafts",
   "redirectStatus": 301,
