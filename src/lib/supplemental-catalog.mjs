@@ -2,11 +2,11 @@
  * Wired ranks and wired metrics must remain independent. Starlink never enters our intake. */
 import {providerHandoffUrl} from './provider-handoff.mjs';
 import {CURRENT_PARTNER_PRICE_GUIDE} from '../data/commercial/currentPartnerPriceGuide.mjs';
-const checkedDate='2026-12-10';
+const checkedDate='2026-12-02';
 const speedEvidenceByPlan={
- 'Essentials':{kind:'network-baseline',maxMbps:80,burstMbps:150,sourceUrl:'https://www.viasat.com/satellite-internet/faq/',checkedDate:'2026-12-10'},
- 'Unleashed':{kind:'network-baseline',maxMbps:80,burstMbps:180,sourceUrl:'https://www.viasat.com/satellite-internet/faq/',checkedDate:'2026-12-10'},
- 'Unleashed Max':{kind:'network-baseline',maxMbps:80,burstMbps:200,sourceUrl:'https://www.viasat.com/satellite-internet/faq/',checkedDate:'2026-12-10'},
+ 'Essentials':{kind:'network-baseline',maxMbps:80,burstMbps:150,sourceUrl:'https://www.viasat.com/satellite-internet/faq/',checkedDate:'2026-12-09'},
+ 'Unleashed':{kind:'network-baseline',maxMbps:80,burstMbps:180,sourceUrl:'https://www.viasat.com/satellite-internet/faq/',checkedDate:'2026-12-09'},
+ 'Unleashed Max':{kind:'network-baseline',maxMbps:80,burstMbps:200,sourceUrl:'https://www.viasat.com/satellite-internet/faq/',checkedDate:'2026-12-09'},
  'AT&T Internet Air':{kind:'typical-range',minMbps:90,maxMbps:300,uploadMinMbps:8,uploadMaxMbps:30,sourceUrl:'https://www.att.com/internet/internet-service-plans/',checkedDate},
  'Rely Internet':{kind:'typical-range',minMbps:133,maxMbps:354,sourceUrl:'https://www.t-mobile.com/home-internet/plans',checkedDate},
  'Amplified Internet':{kind:'typical-range',minMbps:170,maxMbps:498,sourceUrl:'https://www.t-mobile.com/home-internet/plans',checkedDate},

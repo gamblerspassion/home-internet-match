@@ -13,7 +13,6 @@ import { stateNames } from '@lib/providers';
 
 const partners = getNationalAdvertisedMarket();
 const topProviders = partners;
-const homeProviderRows=[...topProviders,...sortSupplementalPartners(supplemental)];
 const entryOffers=partners.flatMap(p=>p.offers).filter(o=>Number.isFinite(o.monthlyPrice)&&o.monthlyPrice>0).sort((a,b)=>a.monthlyPrice-b.monthlyPrice);
 const gigOffer=entryOffers.find(o=>o.technology==='fiber'&&o.downloadMbps===1000);
 const displayMonthly=(n:number)=>'$'+n.toFixed(2).replace(/\.00$/,'')+'/mo';
@@ -100,8 +99,8 @@ const faqs = [
         <h2>Internet Providers</h2>
         <p class="section-subtitle" style="max-width: 550px;">Compare partner plans and prices. Service and offer eligibility vary by address.</p>
       </div>
-      <div class="him-home-provider-grid" data-match-count={homeProviderRows.length} data-wired-count={topProviders.length}>
-        {homeProviderRows.map((p)=><div class="him-home-provider-item"><ProviderCard marketProvider={p}/></div>)}
+      <div class="him-home-provider-grid">
+        {[...topProviders,...sortSupplementalPartners(supplemental)].map((p)=><div class="him-home-provider-item"><ProviderCard marketProvider={p}/></div>)}
       </div>
       <p class="him-provider-note">Compare wired, wireless and satellite options. Shop Starlink directly. We may earn compensation on qualifying orders, which may influence featured placement. <a href="/methodology/">How we compare</a>.</p>
       <div class="text-center" style="margin-top: var(--space-xl);">
