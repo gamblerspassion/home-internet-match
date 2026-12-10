@@ -14,6 +14,7 @@ import {getSupplementalMarket} from './supplemental-market.mjs';
 import {listRecoveredCityPaths} from './recovered-city-shopping.mjs';
 import {listRecoveredNeighborhoodPaths} from './recovered-neighborhood-shopping.mjs';
 import {SITE_ORIGIN} from './site-identity.mjs';
+import {editorialMigrationActive,editorialRedirects,readSuccessorMetadata} from './him-article-migration.mjs';
 export const SITE=SITE_ORIGIN;
 export const normalizePath=p=>{if(typeof p!=='string'||!p.startsWith('/')||p.startsWith('//')||/[?#\\\s]/.test(p))return null;return p==='/404.html'?'/404':p.replace(/\/+$/,'')||'/';};
 export const canonicalFor=p=>{const path=normalizePath(p);if(!path)throw Error('Invalid canonical path '+p);return SITE+(path==='/'?'/':path+'/');};
@@ -155,6 +156,31 @@ for(const p of listViasatExpansionPaths()){
   const updated={...legacy,action:'RETAIN_INDEXABLE',reason:decisions.get(p).reason,destination:null};
   legacyRows[legacyRows.indexOf(legacy)]=updated;byLegacyPath.set(p,updated);
  }
+}
+// Independent editorial overlay runs only after all inherited ledger locks have passed.
+if(editorialMigrationActive){
+ const beforeIndex=listIndexablePaths().length,beforeRenderable=listRenderablePaths().length;
+ const posts=readSuccessorMetadata(),successors=new Set(posts.map(p=>p.path));
+ let categoryDelta=0;
+ for(const p of posts){
+  if(decisions.has(p.path)||redirectSources.has(p.path)||byLegacyPath.has(p.path))throw Error('Editorial successor collision '+p.path);
+ }
+ for(const r of editorialRedirects){
+  if(decisions.get(r.from)?.family!=='blog'||!isIndex(r.from)||redirectSources.has(r.from)||!successors.has(normalizePath(r.to)))throw Error('Invalid editorial predecessor '+r.from);
+  const legacy=byLegacyPath.get(r.from);
+  if(legacy?.action==='EXACT_REDIRECT')throw Error('Inherited editorial redirect collision '+r.from);
+  set(r.from,'blog','REDIRECT',r.reason);
+  if(legacy){const updated={...legacy,action:'EXACT_REDIRECT',reason:r.reason,destination:r.to};legacyRows[legacyRows.indexOf(legacy)]=updated;byLegacyPath.set(r.from,updated);}
+  approved.push(r);redirectSources.add(r.from);
+ }
+ for(const p of posts)index(p.path,'blog','INDEPENDENT_EDITORIAL_ARTICLE');
+ for(const cat of ['guides','comparisons','news','tips','deals','technology','moving']){
+  const path='/blog/category/'+cat,was=isIndex(path),now=posts.some(p=>p.category===cat);
+  categoryDelta+=Number(now)-Number(was);
+  if(now)index(path,'blog-category','NONEMPTY_INDEPENDENT_ARTICLE_CATEGORY');
+  else utility(path,'blog-category','EMPTY_CATEGORY');
+ }
+ if(listIndexablePaths().length!==beforeIndex-6+categoryDelta||listRenderablePaths().length!==beforeRenderable+31)throw Error('Unexpected independent editorial publication delta');
 }
 export function listLegacySeoDispositions(){return legacyRows;}
 export function listProposedRedirects(){return approved;}
