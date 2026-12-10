@@ -1,0 +1,45 @@
+---
+title: "100 Mbps, 300 Mbps or Gigabit? Choose Your Internet Plan"
+description: "Calculate household bandwidth needs and compare affordable internet tiers without overpaying for speed."
+date: 2026-12-10
+author: "Home Internet Match Team"
+category: "guides"
+tags: ["internet speed","100 Mbps vs gigabit","internet plans"]
+featured: false
+---
+
+Not sure which internet speed to buy? [Compare available plans near you](/check-availability/) and start with the number of activities your household performs at the same time.
+
+## Estimate your household's busiest hour
+
+Netflix recommends at least 15 Mbps for a 4K stream. Zoom lists 3 Mbps download and 3.8 Mbps upload for 1080p video. Add the activities happening simultaneously rather than multiplying by the number of devices you own.
+
+| Example household activity | Estimated download | Estimated upload |
+|---|---:|---:|
+| Two 4K Netflix streams | 30 Mbps | — |
+| Two 1080p Zoom calls | 6 Mbps | 7.6 Mbps |
+| Total for these activities | 36 Mbps | 7.6 Mbps |
+
+Allow extra capacity for browsing, software downloads and other activity. These application recommendations do not include every source of household traffic.
+
+Sources: [Netflix speed recommendations](https://help.netflix.com/en/node/306) and [Zoom system requirements](https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0060748).
+
+## Compare three speed tiers
+
+| Tier | Example plan | Monthly service from |
+|---|---|---:|
+| 100 Mbps | [Kinetic Fiber 100](/provider/kinetic/) | $19.99 |
+| 300 Mbps | [T-Mobile Fiber 300 Mbps](/provider/tmobile-fiber/) | $35 |
+| 1 Gig | [Kinetic Fiber 1 Gig](/provider/kinetic/) | $39.99 |
+
+Qualifying address, new-customer and applicable AutoPay requirements apply. Equipment, taxes and fees may be additional.
+
+A 100 Mbps tier may fit a smaller household with modest simultaneous use. A 300 Mbps tier offers more room for concurrent activity. Gigabit is particularly useful for frequent large transfers and busy households with suitable hardware.
+
+## How much time can a faster plan save?
+
+An ideal 50 GB download takes approximately 67 minutes at 100 Mbps, 22 minutes at 300 Mbps and seven minutes at 1 Gbps. Actual transfers depend on server capacity, equipment and network conditions.
+
+If downloads are occasional, prioritize a lower bill. If you transfer large files every day, compare the cost of a higher speed tier. Remember that upload and latency matter separately.
+
+[Check your current speed](/speed-test/) or [choose a new internet plan](/check-availability/). We may earn compensation on qualifying orders.
