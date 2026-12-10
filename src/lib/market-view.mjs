@@ -5,7 +5,7 @@ const positive=v=>typeof v==='number'&&Number.isFinite(v)&&v>0;
 export const priceHeading=scope=>scope==='select-market'?'Published offer':scope==='regional-example'?'Regional plan example':'Plans from';
 const pricePrefix=scope=>scope==='select-market'?'Select-market offer':scope==='regional-example'?'Published regional rate':undefined;
 export function toOriginalProvider(p){
- const plans=p.offers.map(o=>({name:o.name,speed:o.downloadMbps,uploadSpeed:o.uploadMbps??null,price:o.regularPrice??null,promoPrice:o.monthlyPrice,priceScope:o.priceScope,pricePrefix:pricePrefix(o.priceScope),priceNote:o.priceNote,type:o.technology??undefined,contract:o.contract??p.contract,contractTerms:o.contractTerms??p.contractTerms,dataCap:o.dataCap??null,features:o.features??[],...(o.speedEvidence?{speedEvidence:o.speedEvidence}:{})}));
+ const plans=p.offers.map(o=>({name:o.name,speed:o.downloadMbps,uploadSpeed:o.uploadMbps??null,price:o.monthlyPrice==null?null:o.regularPrice??null,promoPrice:o.monthlyPrice,priceScope:o.priceScope,pricePrefix:pricePrefix(o.priceScope),priceNote:o.priceNote,type:o.technology??undefined,contract:o.contract??p.contract,contractTerms:o.contractTerms??p.contractTerms,dataCap:o.dataCap??null,features:o.features??[],...(o.speedEvidence?{speedEvidence:o.speedEvidence}:{})}));
  const max=Math.max(0,...plans.map(o=>o.speed||0));
  const tech=p.technologies.map(t=>t==='fiber'?'Fiber':t==='cable'?'Cable':t).join(' and ');
  const description=`${tech} internet${max?' with advertised download tiers up to '+formatMarketSpeed(max):''}. ${p.contract||''}`.trim();
