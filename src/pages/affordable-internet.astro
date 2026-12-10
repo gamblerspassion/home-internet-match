@@ -10,7 +10,7 @@ import { generateBreadcrumbSchema, generateFAQSchema } from '@lib/utils';
 const partners = getPartnerProviders();
 const year = new Date().getFullYear();
 
-const faqs=[{"q":"How do I compare plans?","a":"Search your ZIP, compare speed tiers and published offer prices, and select the plan that fits your home."},{"q":"What determines the total monthly cost?","a":"Review the published offer conditions, payment discounts, equipment charges, taxes and regular rate after the introductory period."},{"q":"What speed should I choose?","a":"Consider simultaneous streaming, work calls and large downloads. A 100–300 Mbps plan can suit many households; higher tiers can help homes with heavier concurrent use."},{"q":"Do I need a contract?","a":"Read the service term and any promotional requirements for the provider and plan you select."},{"q":"How do I get connected?","a":"Choose your provider and plan, then complete our service request form. Our team can help with the order and installation arrangements."}];
+const faqs=[{"q":"How can I keep internet affordable after a promotion?","a":"Start with the regular monthly price, not just the first bill. Set a spending limit that includes any required equipment and recurring charges."},{"q":"What if I cannot afford any of the advertised plans?","a":"Review Lifeline eligibility and provider-specific assistance programs. Confirm the actual discount and participating service before counting on it."},{"q":"Should I replace my existing internet plan?","a":"Use the bill analyzer to compare local advertised rates at your current speed. Include switching expenses and any changes to bundle discounts."},{"q":"Will a lower speed tier always save money?","a":"Compare the quoted rates on your account. Some promotions make a higher tier cheaper for a limited period, so check the ongoing cost too."},{"q":"Can I keep my own router to reduce costs?","a":"Ask the provider whether your equipment is compatible and whether a gateway charge is required. Compare the total cost before buying equipment."}];
 
 const plans=partners.flatMap(p=>p.plans.filter(o=>isBudgetPrice(o.promoPrice)).map(o=>({name:p.name+' '+o.name,price:formatPrice(o.promoPrice),speed:formatSpeed(o.speed),contract:o.contract,color:'var(--brand-blue)',note:o.pricePrefix||'Advertised rate',terms:o.priceNote,slug:p.slug,plan:o.name}))).sort((a,b)=>Number(a.price.slice(1))-Number(b.price.slice(1)));
 ---
@@ -102,14 +102,14 @@ const plans=partners.flatMap(p=>p.plans.filter(o=>isBudgetPrice(o.promoPrice)).m
   <!-- How to Get Affordable Internet -->
   <section class="section" style="background:var(--bg-secondary);">
     <div class="container">
-      <h2 class="text-center reveal">5 Ways to Get <span class="gradient-text">More Affordable Internet</span></h2>
+      <h2 class="text-center reveal">Build a <span class="gradient-text">sustainable monthly budget</span></h2>
       <div class="grid grid-1" style="gap:var(--space-md);max-width:700px;margin:var(--space-xl) auto 0;">
         {[
           { n: '1', title: 'Check Lifeline eligibility', body: 'Eligible households may receive a discount through participating providers. Review the official program and confirm plan eligibility.' },
           { n: '2', title: 'Compare wired internet options', body: 'Compare the advertised fiber and cable rates for the speed tier you need. Include equipment and the ongoing rate.', link: '/check-availability', cta: 'Compare wired plans' },
           { n: '3', title: 'Review your current bill', body: 'Ask your provider about current options and compare the full monthly cost with competing plans.' },
-          { n: '4', title: 'Look for New Customer Promotions', body: 'Compare documented new-customer offers with your current rate, including eligibility, fees and the price after any introductory period.', link: '/deals', cta: 'See Current Deals' },
-          { n: '5', title: 'Check Provider-Specific Income Programs', body: 'Review current eligibility and enrollment requirements for assistance programs.', link: '/low-income-internet/', cta: 'See All Programs' },
+          { n: '4', title: 'Check the price after the promotion', body: 'Compare documented new-customer offers with your current rate, including eligibility, fees and the price after any introductory period.', link: '/deals', cta: 'See Current Deals' },
+          { n: '5', title: 'Review income-qualified options', body: 'Review current eligibility and enrollment requirements for assistance programs.', link: '/low-income-internet/', cta: 'See All Programs' },
         ].map((tip, i) => (
           <div class="card reveal" style={`transition-delay:${i * 60}ms;display:flex;gap:var(--space-lg);`}>
             <div style="width:40px;height:40px;border-radius:50%;background:var(--gradient-primary);display:grid;place-items:center;font-weight:800;font-size:var(--text-lg);flex-shrink:0;">{tip.n}</div>
