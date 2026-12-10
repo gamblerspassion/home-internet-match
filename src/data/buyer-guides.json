@@ -261,11 +261,11 @@
   "technology": {
     "fiber": {
       "title": "Fiber Internet Plans",
-      "intro": "Fiber carries data as light through optical cables and can support high download and upload tiers.",
+      "intro": "Shop fiber internet for fast downloads, smooth video calls and large uploads. Compare entry-level, gigabit and multi-gig plans, then check which fiber providers serve your home.",
       "tips": [
-        "Check whether fiber reaches the actual home rather than a nearby network node.",
-        "Compare both upload and download speeds.",
-        "Ask about terminal installation and multi-gig equipment compatibility."
+        "Compare the monthly rate and speed together before paying for a higher tier.",
+        "Check upload speeds if you work from home, stream live video or back up large files.",
+        "Schedule fiber installation and check router compatibility before canceling your old service."
       ],
       "links": [
         {
@@ -287,16 +287,24 @@
         {
           "path": "/provider/att-fiber",
           "label": "AT&T Fiber"
+        },
+        {
+          "path": "/provider/verizon-fios/",
+          "label": "Verizon Fios"
+        },
+        {
+          "path": "/provider/optimum/",
+          "label": "Optimum Fiber"
         }
       ]
     },
     "cable": {
       "title": "Cable Internet Plans",
-      "intro": "Cable broadband uses coaxial infrastructure to connect homes to the provider network.",
+      "intro": "Compare cable internet plans from Spectrum, Xfinity and Optimum. Shop the right speed for your household and see whether a new customer offer could lower your monthly bill.",
       "tips": [
-        "Compare upload speeds as well as download tiers.",
-        "Check whether the plan includes a modem or Wi-Fi gateway.",
-        "Ask about data policies, promotional terms and the regular monthly rate."
+        "Compare monthly price, upload speed and download speed at your address.",
+        "Check whether a modem or Wi-Fi gateway is included and whether self-installation is available.",
+        "Compare the introductory and ongoing bill, including equipment and applicable data charges."
       ],
       "links": [
         {
@@ -315,13 +323,17 @@
     },
     "dsl": {
       "title": "DSL Internet and Alternatives",
-      "intro": "DSL uses telephone-line infrastructure. Line condition and distance can affect the speed available.",
+      "intro": "Ready to replace slow DSL? Shop fiber, cable, 5G home internet and satellite alternatives that could deliver faster speeds at your service address.",
       "tips": [
-        "Check the actual address-specific tier.",
-        "Compare newer fiber and cable options if they reach your home.",
-        "If wired options are limited, investigate cellular home internet and satellite."
+        "Compare your existing DSL speed and monthly bill with newer options.",
+        "Prioritize fiber or cable where available, or compare wireless and satellite plans.",
+        "Arrange your new installation before disconnecting your current service."
       ],
       "links": [
+        {
+          "path": "/provider/viasat/",
+          "label": "Viasat satellite internet"
+        },
         {
           "path": "/internet-types/fiber",
           "label": "Fiber internet"
@@ -342,34 +354,34 @@
     },
     "satellite": {
       "title": "Satellite Internet Plans",
-      "intro": "Satellite internet can connect homes that are beyond many wired networks.",
+      "intro": "Shop satellite internet for rural homes and addresses beyond the cable or fiber network. Compare Viasat and Starlink plans, monthly costs, equipment and installation options.",
       "tips": [
-        "Check equipment, clear-sky requirements and installation costs.",
-        "Compare typical speeds, latency and plan terms for your location.",
-        "Consider wired alternatives if they are available."
+        "Compare Viasat's professional installation with Starlink's self-install equipment options.",
+        "Check introductory and ongoing rates, equipment costs, data policies and contract terms.",
+        "Choose an installation location with a clear view of the sky."
       ],
       "links": [
         {
-          "path": "/provider/starlink",
-          "label": "Starlink"
+          "path": "/provider/viasat/",
+          "label": "Viasat plans and pricing"
         },
         {
-          "path": "/internet-types/fiber",
-          "label": "Fiber internet"
+          "path": "/provider/starlink/",
+          "label": "Starlink plans and equipment"
         },
         {
-          "path": "/provider/tmobile-5g",
-          "label": "T-Mobile Home Internet"
+          "path": "/wireless-internet/",
+          "label": "Compare wireless alternatives"
         }
       ]
     },
     "5g": {
       "title": "5G Home Internet Plans",
-      "intro": "Cellular home internet uses a gateway connected to a mobile network.",
+      "intro": "Compare T-Mobile Home Internet and AT&T Internet Air for a simple home gateway setup. Shop monthly plans, included equipment and eligible mobile discounts without an annual contract.",
       "tips": [
-        "Check home-internet eligibility at your exact address.",
-        "Place the gateway where reception is suitable.",
-        "Compare typical speeds, data policies and equipment terms."
+        "Compare standalone rates first, then check eligible mobile bundle savings.",
+        "Choose the gateway and service tier that fit your household, not just the highest advertised speed.",
+        "Check capacity at your address and test reception during your busiest hours."
       ],
       "links": [
         {
@@ -388,13 +400,17 @@
     },
     "fixed-wireless": {
       "title": "Fixed Wireless Internet",
-      "intro": "Fixed wireless brings internet to a home or building using a radio link rather than a cable to the premises.",
+      "intro": "Find home internet without a new cable or fiber line. Compare cellular home internet plans and explore other fixed wireless or satellite options for your address.",
       "tips": [
-        "Ask whether the service uses an indoor gateway or installed outdoor equipment.",
-        "Check reception, obstructions and installation requirements.",
-        "Compare the actual plan terms with wired or satellite options."
+        "Check whether the service uses an indoor gateway or an outdoor antenna.",
+        "Compare reception, busy-hour performance, monthly price and equipment costs.",
+        "If cellular home internet is unavailable, compare satellite and wired alternatives."
       ],
       "links": [
+        {
+          "path": "/provider/viasat/",
+          "label": "Viasat satellite internet"
+        },
         {
           "path": "/provider/tmobile-5g",
           "label": "T-Mobile Home Internet"
