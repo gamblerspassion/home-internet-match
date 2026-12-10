@@ -1,6 +1,6 @@
 ---
-title: "Internet for Streaming: Shop the Right Speed for 4K TV"
-description: "Compare internet tiers for streaming households, calculate simultaneous 4K demand and avoid paying for unnecessary speed."
+title: "How Much Internet Speed Does 4K Streaming Really Need?"
+description: "Calculate bandwidth and monthly data use for multiple televisions, diagnose buffering, and decide whether a faster home internet tier is worth the cost."
 date: 2026-12-10
 author: "Home Internet Match Team"
 category: "guides"
