@@ -33,6 +33,12 @@ If you currently pay $85 per month and a replacement costs $50 per month includi
 
 Use the [bill analyzer](/bill-analyzer/) to organize the comparison. The [FCC broadband label](https://www.fcc.gov/broadbandlabels) helps identify the regular rate after an introductory offer and recurring charges.
 
+## Save by replacing a TV bundle with internet-only service
+
+If your internet bill includes cable television, compare the total cost of an internet-only plan and the streaming services you actually watch. For example, replacing a hypothetical $130 TV-and-internet package with $50 internet and $35 in streaming subscriptions would reduce the monthly total by $45. Check local channel access, sports packages, device costs and whether your internet price changes when TV is removed.
+
+[Shop internet-only plans](/check-availability/) and compare the total cost before canceling your TV package.
+
 ## Choose a plan you can keep
 
 Avoid paying for gigabit just because it is available. If the household mainly browses, streams and makes calls, compare lower tiers and their upload performance. [Check your current connection](/speed-test/) before changing the subscription.
