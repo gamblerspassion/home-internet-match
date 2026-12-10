@@ -74,7 +74,7 @@ export function renderMarket(container,result,{showLocationHeading=true,simpleMa
   const list=make('div',null,'him-match-list ps-offer-group him-match-grid');list.dataset.matchCount=String(matches.length);list.style.setProperty('--him-card-cols',String(matchColumns(matches.length)));
   for(const p of matches)list.append(offerRow(p,result.zip,{planFirst:true,initialOpen:false}));
   stage.append(list);
- }else stage.append(make('p','No direct-order partner match is listed for this ZIP. Other options and address assistance are available below.','him-match-note'));
+ }else stage.append(make('p',legacy.length?'High-Speed Internet options are listed below.':'No direct-order partner match is listed for this ZIP. Other options and address assistance are available below.','him-match-note'));
  stage.append(make('p','Advertised rates and service depend on your address and eligibility. We may earn compensation on qualifying orders. Each displayed rate is paired with its advertised download tier.','him-stage-disclosure'));
  container.append(stage);
  if(external.length){

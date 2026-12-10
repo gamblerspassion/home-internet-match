@@ -3,10 +3,11 @@ import assert from 'node:assert/strict';import {writeFileSync} from 'node:fs';
 import {listTemplatePaths,getTemplateMarket} from '../src/lib/template-market.mjs';
 import {listSupplementalExpansionPaths,getSupplementalExpansionFamily,supplementalLocalContext} from '../src/lib/supplemental-local.mjs';
 import {getZipMarket} from '../src/lib/commercial-market.mjs';
+import {expectedSearchProviders} from './him-search-provider-expectations.mjs';
 import {getSupplementalMarket} from '../src/lib/supplemental-market.mjs';
 import {guideOfferFact,eligibleZipOrder} from '../src/lib/client/geographic-selection.mjs';
 const origin='http://127.0.0.1:4173',cases=[],results=[];
-const zipMarket=z=>({...getZipMarket(z),zip:z,wirelessOptions:getSupplementalMarket([z])});
+const zipMarket=z=>({...getZipMarket(z),zip:z,providers:expectedSearchProviders(z),wirelessOptions:getSupplementalMarket([z])});
 for(const family of ['city','neighborhood','zip']){
  const candidates=listTemplatePaths(family);
  for(const path of candidates){const m=getTemplateMarket(path);if(!m?.providers.length)continue;

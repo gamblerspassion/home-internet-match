@@ -18,7 +18,7 @@ const {toSignupCatalog}=await mod('src/lib/market-view.mjs');
 const originalFetch=globalThis.fetch;
 const shards=new Map();
 globalThis.fetch=async url=>{assert.match(url,/^\/data\/markets\/zip-\d{3}\.json$/);let d=shards.get(url);if(!d){try{d=JSON.parse(readFileSync('public'+url,'utf8'));shards.set(url,d);}catch(e){if(e.code==='ENOENT')return {status:404,ok:false};throw e;}}return {ok:true,status:200,json:async()=>d};};
-const counts={zipRecords:0,wiredAndSupplemental:0,wiredOnly:0,supplementalOnly:0,neither:0,agentEligible:0,externalOnly:0,wiredPairs:0,supplementalPairs:0,internalPlans:0,externalPlans:0};
+const counts={zipRecords:0,wiredAndSupplemental:0,wiredOnly:0,supplementalOnly:0,neither:0,agentEligible:0,externalOnly:0,wiredPairs:0,legacyPairs:0,legacyZips:0,supplementalPairs:0,internalPlans:0,externalPlans:0};
 const byProvider={};
 const fields=o=>[o.name,o.downloadMbps,o.monthlyPrice,o.priceNote,o.technology,o.contract,o.priceScope,o.contractTerms??null,o.uploadMbps??null,o.regularPrice??null,o.dataCap??null,o.features??[]];
 try{
@@ -29,7 +29,7 @@ try{
   assert.deepEqual(m.providers.filter(p=>!isLegacyOnly(p)).map(p=>p.slug),wired.providers.map(p=>p.slug),zip);
   const prefix=zip.slice(0,3);if(!research.has(prefix)){let r={};try{r=JSON.parse(readFileSync('public/data/fin-research/zip-'+prefix+'.json','utf8'));}catch(e){if(e.code!=='ENOENT')throw e;}research.set(prefix,r);if(research.size>12)research.delete(research.keys().next().value);}const legacy=legacyRows(research.get(prefix)[zip],wired.providers,legacyIds);assert.deepEqual(m.providers.filter(isLegacyOnly),legacy,zip);
   assert.deepEqual(m.wirelessOptions.map(p=>p.slug),extra.map(p=>p.slug),zip);
-  counts.zipRecords++;counts.wiredPairs+=m.providers.length;counts.supplementalPairs+=m.wirelessOptions.length;
+  counts.zipRecords++;counts.wiredPairs+=wired.providers.length;counts.legacyPairs+=legacy.length;if(legacy.length)counts.legacyZips++;counts.supplementalPairs+=m.wirelessOptions.length;
   counts[m.providers.length?m.wirelessOptions.length?'wiredAndSupplemental':'wiredOnly':m.wirelessOptions.length?'supplementalOnly':'neither']++;
   const all=[...m.providers,...m.wirelessOptions],catalog=toSignupCatalog(all);
   if(catalog.length)counts.agentEligible++;else if(all.length)counts.externalOnly++;
