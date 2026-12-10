@@ -1,6 +1,7 @@
 /** Residential supplemental products. The network report is not a retail address qualification.
  * Wired ranks and wired metrics must remain independent. Starlink never enters our intake. */
 import {providerHandoffUrl} from './provider-handoff.mjs';
+import {CURRENT_PARTNER_PRICE_GUIDE} from '../data/commercial/currentPartnerPriceGuide.mjs';
 const checkedDate='2026-12-02';
 const speedEvidenceByPlan={
  'Essentials':{kind:'network-baseline',maxMbps:80,burstMbps:150,sourceUrl:'https://www.viasat.com/satellite-internet/faq/',checkedDate:'2026-12-09'},
@@ -29,7 +30,8 @@ const displayOrder=['viasat','att-air','tmobile-5g','starlink'];
 export function sortSupplementalPartners(rows){return [...rows].sort((a,b)=>{const rank=x=>{const i=displayOrder.indexOf(x.slug);return i<0?displayOrder.length:i;};return rank(a)-rank(b);});}
 export const SUPPLEMENTAL_PRICE_DATE='2026-11-30';
 export function supplementalOffers(mask=ACTIVE_SUPPLEMENTAL_MASK){return sortSupplementalPartners(definitions.filter(p=>mask&p.bit)).map(p=>{
- const offers=p.plans.map(([name,downloadMbps,monthlyPrice,features,overrides={}])=>({name,downloadMbps,monthlyPrice,priceNote:p.terms,priceScope:'select-market',technology:p.technologies[0],contract:p.contract,uploadMbps:null,regularPrice:null,dataCap:null,features,...(speedEvidenceByPlan[name]?{speedEvidence:speedEvidenceByPlan[name]}:{}),...overrides}));
+ const id=({'att-air':'att-internet-air','tmobile-5g':'t-mobile-home-internet',starlink:'starlink'})[p.slug];const guide=id?CURRENT_PARTNER_PRICE_GUIDE[id]:null;if(guide&&guide.plans.length!==p.plans.length)throw Error('Supplemental guide plan-count drift '+id);
+ const offers=p.plans.map(([name,downloadMbps,monthlyPrice,features,overrides={}],i)=>({name,downloadMbps:guide?guide.plans[i].downloadMbps:downloadMbps,monthlyPrice:guide?guide.plans[i].monthlyUsd:monthlyPrice,priceNote:p.terms,priceScope:'select-market',technology:p.technologies[0],contract:p.contract,uploadMbps:null,regularPrice:null,dataCap:null,features,...(speedEvidenceByPlan[name]?{speedEvidence:speedEvidenceByPlan[name]}:{}),...overrides}));
  return {slug:p.slug,name:p.name,logo:p.logo,technologies:[...p.technologies],contract:p.contract,startingPrice:Math.min(...offers.map(o=>o.monthlyPrice)),startingPriceNote:offers.find(o=>o.monthlyPrice===Math.min(...offers.map(v=>v.monthlyPrice)))?.priceNote??p.terms,startingPriceScope:'select-market',availabilityNote:'Check service at your exact address.',addressQualification:true,sourceUrl:p.sourceUrl,priceDate:p.priceDate,offers,checkout:providerHandoffUrl(p.slug)?{type:'tracked_provider_handoff',href:providerHandoffUrl(p.slug)}:{provider:p.slug,plan:null}};
 });}
 export function supplementalProvider(slug){return supplementalOffers().find(p=>p.slug===slug)??null;}
