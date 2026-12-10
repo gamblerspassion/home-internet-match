@@ -1,5 +1,6 @@
 /** Narrow, explicit preservation of clicked historical supporting pages. Not an expansion of the sales network. */
 import {getNationalAdvertisedMarket,getZipEvidence,listZipCodes,getStateMarket} from './commercial-market.mjs';
+import {historicalBuyingDecision} from './him-historical-matchup-guidance.mjs';
 import {supplementalProvider} from './supplemental-catalog.mjs';
 import {getLegacyDisposition} from './geographic-routes.mjs';
 const guides=new Map(getNationalAdvertisedMarket().map(p=>[p.slug,p]));
@@ -41,7 +42,9 @@ export function listHistoricalEditorialPaths(){return [...records].map(([path,v]
 export function historicalEditorialGuide(path){const r=records.get(path);if(!r)return null;
  if(r.state){const m=getStateMarket(r.state);return {...r,path,positiveZips:m.zips.filter(z=>getZipEvidence(z).length),postalCount:m.zips.length};}
  const options=r.slugs.map(info);const [a,b]=options;let common=null;
- if(b&&a.partner&&b.partner){const ap=providersByZip.get(a.partner.slug),bp=providersByZip.get(b.partner.slug);common=[...ap].filter(z=>bp.has(z)).length;}
+ if(b&&a.partner&&b.partner){const ap=providersByZip.get(a.partner.slug)||new Set(),bp=providersByZip.get(b.partner.slug)||new Set();common=[...ap].filter(z=>bp.has(z)).length;}
  const title=r.family==='historical-comparison'?a.name+' vs '+b.name:r.family==='historical-speed-test'?a.name+' speed test':a.name+' internet guide';
- return {...r,path,title,options,common,reviewed};
+ const buyingDecision=r.family==='historical-comparison'?historicalBuyingDecision(path):null;
+ if(r.family==='historical-comparison'&&!buyingDecision)throw Error('Missing independent matchup guidance '+path);
+ return {...r,path,title,options,common,reviewed,buyingDecision};
 }
