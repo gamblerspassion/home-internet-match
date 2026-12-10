@@ -1,6 +1,6 @@
 ---
-title: "Apartment Internet Plans: Find the Best Fit for Your Unit"
-description: "Compare internet for apartments, check unit eligibility and arrange installation before moving in."
+title: "Apartment Internet: Calculate the Cost Over Your Lease"
+description: "Compare setup fees, lease length, building internet charges and shared bills before ordering service for your apartment."
 date: 2026-12-10
 author: "Home Internet Match Team"
 category: "guides"
