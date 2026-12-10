@@ -37,8 +37,8 @@ const schemas = [
 ];
 ---
 <Base
-  title="Internet Blog — Guides, Tips & News About Internet Service"
-  description="Expert guides on internet service: how to choose a provider, speed recommendations, technology comparisons, moving tips, and the latest deals."
+  title="Internet Shopping Guides — Compare Plans, Prices & Providers"
+  description="Shop smarter with internet buying guides, provider comparisons, monthly cost worksheets, speed advice and installation checklists."
   schema={schemas}
 >
   <section class="section" style="padding-top: var(--space-xl);">
@@ -50,10 +50,11 @@ const schemas = [
           Internet <span class="gradient-text">Resource Center</span>
         </h1>
         <p style="font-size: var(--text-lg); color: var(--text-secondary); max-width: 650px;">
-          Expert guides, tips, and news to help you make smart decisions about your internet service.
+          Find the answers you need before ordering home internet: compare costs, choose a speed, switch providers or set up service at a new address.
         </p></div><aside class="rebuild-side"><span class="rebuild-kicker">Ready to switch?</span><strong>Find plans where you live.</strong><p>Put your research to work with local internet offers.</p><a href="/check-availability/" class="rebuild-panel-action">Find internet plans <span aria-hidden="true">→</span></a></aside>
       </div>
 
+      <div class="grid grid-3" style="margin-bottom:var(--space-2xl);gap:var(--space-md)"><a href="/cheap-internet/" class="card" style="padding:var(--space-lg)"><strong>Shop affordable plans</strong><p>Compare prices and speeds →</p></a><a href="/bill-analyzer/" class="card" style="padding:var(--space-lg)"><strong>Compare your current bill</strong><p>Find potential monthly savings →</p></a><a href="/movers/" class="card" style="padding:var(--space-lg)"><strong>Moving soon?</strong><p>Choose a plan for your new address →</p></a></div>
       <!-- Categories -->
       <div class="reveal" style="margin-bottom: var(--space-2xl);">
         <div class="flex flex-wrap gap-sm">
@@ -95,7 +96,7 @@ const schemas = [
       <div class="reveal" style="margin-bottom: var(--space-3xl);">
         <h2 style="margin-bottom: var(--space-xl);">All Articles</h2>
         <div class="rebuild-article-list" style="display: flex; flex-direction: column; gap: var(--space-md);">
-          {posts.map(post => (
+          {recentPosts.map(post => (
             <a href={`/blog/${post.slug}`} class="card" style="padding: var(--space-lg); text-decoration: none; display: flex; align-items: center; gap: var(--space-lg);">
               <div style="flex: 1; min-width: 0;">
                 <h3 style="color: var(--text-primary); margin-bottom: var(--space-xs); font-size: var(--text-lg);">{post.data.title}</h3>
