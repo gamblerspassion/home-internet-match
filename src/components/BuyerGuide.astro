@@ -1,4 +1,5 @@
 ---
+import {articleHref} from '@lib/him-article-migration.mjs';
 import {providerTypicalDownload,offerDownloadLabel,offerDownloadBasis} from '@lib/offer-speed.mjs';
 import {providerHandoffUrl} from '@lib/provider-handoff.mjs';
 import Breadcrumb from '@components/Breadcrumb.astro';
@@ -34,7 +35,7 @@ const displayTerms=(p:any)=>audience?entryOffer(p)?.priceNote:p.startingPriceNot
 <div class="buyer-depth"><h2>Make the right choice for your situation</h2>{depth.sections.map(section=><article><h3>{section.heading}</h3><p>{section.body}</p></article>)}</div>
 {depth.research&&<section class="buyer-research card"><h2>What the network reports show</h2>{depth.research.rows.map(row=><p>{row.text}</p>)}<p class="text-sm text-secondary">Source: December 2025 FCC-derived ZIP-area research. Separate network reports do not establish address-level service, retail 5G availability, or measured household speeds. <a href="/methodology/">How we measure network coverage</a>.</p></section>}
 <h2>Frequently asked questions</h2><div class="buyer-faq">{depth.faqs.map(f=><details class="card"><summary>{f.question}</summary><p>{f.answer}</p></details>)}</div>
-<h2>Explore your options</h2><div class="grid grid-3 finish-guide-links" style="margin:var(--space-lg) 0">{guide.links.map(l=><a class="card" style="padding:var(--space-lg)" href={l.path}>{l.label} →</a>)}</div>
+<h2>Explore your options</h2><div class="grid grid-3 finish-guide-links" style="margin:var(--space-lg) 0">{guide.links.map(l=><a class="card" style="padding:var(--space-lg)" href={articleHref(l.path)}>{l.label} →</a>)}</div>
 <a class="btn btn-primary" href="/zip-results/" data-shop-internet>Compare internet plans</a> <a class="btn btn-secondary" href="/check-availability/">Check your address</a></div></section>
 <StickyCallBar text="Shop internet for your home"/>
 
