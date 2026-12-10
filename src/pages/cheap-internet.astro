@@ -1,4 +1,5 @@
 ---
+import {articleHref} from '@lib/him-article-migration.mjs';
 import SearchBar from "@components/SearchBar.astro";
 import Base from '@layouts/Base.astro';
 import Breadcrumb from '@components/Breadcrumb.astro';
@@ -243,5 +244,5 @@ const schemas = [
   </section>
   <StickyCallBar text="Find a lower-cost internet plan" />
 
-  <section class="section contextual-shopping"><div class="container"><h2>Make the most of your internet budget</h2><div class="contextual-links"><a href="/blog/cheap-internet-plans/">Compare internet plans under $50 <span aria-hidden="true">→</span></a><a href="/blog/internet-plan-price-checklist-2027/">Calculate your first-year internet cost <span aria-hidden="true">→</span></a><a href="/blog/low-income-internet/">Check assistance eligibility <span aria-hidden="true">→</span></a></div></div></section>
+  <section class="section contextual-shopping"><div class="container"><h2>Make the most of your internet budget</h2><div class="contextual-links"><a href={articleHref('/blog/cheap-internet-plans/')}>Compare internet plans under $50 <span aria-hidden="true">→</span></a><a href={articleHref('/blog/internet-plan-price-checklist-2027/')}>Calculate your first-year internet cost <span aria-hidden="true">→</span></a><a href={articleHref('/blog/low-income-internet/')}>Check assistance eligibility <span aria-hidden="true">→</span></a></div></div></section>
 </Base>
