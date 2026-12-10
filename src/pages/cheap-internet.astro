@@ -42,8 +42,8 @@ const schemas = [
 ];
 ---
 <Base
-  title="Cheap Internet Plans — Affordable Home Internet"
-  description="Find cheap internet plans near you. Search affordable home internet, the cheapest internet providers in your area, and low-cost high speed internet options."
+  title="Cheap Internet Plans Near You — Compare Plans $50 or Less"
+  description="Compare internet plans at $50 a month or less, see the speed included at each price, and shop lower-cost home internet by ZIP code."
   schema={schemas}
 >
   <section class="section" style="padding-top: var(--space-xl);">
@@ -54,15 +54,15 @@ const schemas = [
       <div class="text-center reveal conversion-landing-hero" style="margin-bottom: var(--space-3xl);">
         
         <h1 style="font-size: var(--text-4xl); margin-bottom: var(--space-md);">
-          Cheapest <span class="gradient-text">Internet Plans</span>
+          Cheap Internet Plans <span class="gradient-text">$50 or Less</span>
         </h1>
         <p class="hero-subtitle" style="max-width: 680px; margin-inline: auto;">
-          Compare {cheapPlans.length} published partner plans at $50/mo or less. Check your ZIP for plans, prices and offer eligibility.
+          Compare {cheapPlans.length} internet plans priced at $50/mo or less. Find the speed you need without stretching your monthly budget, then search your ZIP to shop local offers.
         </p>
-        <div class="conversion-zip"><SearchBar size="large" placeholder="Enter ZIP code"/></div>
+        <div class="conversion-zip"><SearchBar size="large" placeholder="Enter ZIP code" actionLabel="Search Plans" exactShopping/></div>
         <div class="flex justify-center gap-md mt-xl flex-wrap rebuild-secondary-action">
           <a href="#budget-plans" class="btn btn-cta">
-            Browse advertised plans
+            Compare plans under $50
           </a>
         </div>
       </div>
@@ -71,7 +71,7 @@ const schemas = [
       <div id="budget-plans" class="card reveal rebuild-budget-table" style="margin-bottom: var(--space-3xl); overflow: hidden;">
         <div style="padding: var(--space-xl) var(--space-xl) var(--space-md);">
           <h2>Cheapest Internet Plans Ranked by Price</h2>
-          <p class="text-secondary">Published plans at $50/mo or less, sorted by price. Offers and eligibility vary by address.</p>
+          <p class="text-secondary">Compare the price and speed together. Check whether discounts, equipment or introductory terms affect the monthly bill at your address.</p>
         </div>
         <div style="overflow-x: auto;">
           <table class="comparison-table" style="width:100%;">
@@ -153,7 +153,7 @@ const schemas = [
                   <div style="flex:1;">
                     <h3 style="font-size: var(--text-lg); margin-bottom: 0;">
                       {i + 1}. {p.name}
-                      {p.isPartner && <span class="badge badge-green" style="margin-left:var(--space-xs);font-size:0.65rem;">RECOMMENDED</span>}
+                      {p.isPartner && <span class="badge badge-green" style="margin-left:var(--space-xs);font-size:0.65rem;">Service partner</span>}
                     </h3>
                     <span class="text-secondary" style="font-size:var(--text-sm);">{cheapestPlan.pricePrefix||'Listed at'} {formatPrice(cheapestPlan.promoPrice)}/mo • {formatSpeed(cheapestPlan.speed)}</span><p class="text-secondary" style="font-size:var(--text-xs);">{cheapestPlan.priceNote}</p>
                   </div>
@@ -241,5 +241,5 @@ const schemas = [
 
     </div>
   </section>
-  <StickyCallBar text="Find cheap internet — sign up for free help" />
+  <StickyCallBar text="Find a lower-cost internet plan" />
 </Base>
