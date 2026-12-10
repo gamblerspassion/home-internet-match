@@ -382,8 +382,8 @@
     "spectrum": {
       "programId": "spectrum",
       "sourceUrl": "https://www.spectrum.com/internet/plans",
-      "verifiedOn": "2026-11-23",
-      "terms": "Spectrum published Internet 100, 500, and 1 Gig online prices for eligible new customers, typically a first-year promotional rate.",
+      "verifiedOn": "2026-12-10",
+      "terms": "Spectrum advertises 100 Mbps, 500 Mbps, 1 Gig and 2 Gig residential internet offers. 2 Gig is limited to select markets.",
       "publicTerms": "Eligible new customers; typically a first-year promotional rate.",
       "states": [],
       "plans": [
@@ -404,6 +404,30 @@
           "downloadMbps": 1000,
           "monthlyUsd": 60,
           "marketSpecificPromotion": false
+        },
+        {
+          "name": "Internet 2 Gig",
+          "downloadMbps": 2000,
+          "monthlyUsd": 80,
+          "marketSpecificPromotion": true,
+          "eligibleStates": [
+            "CA",
+            "IL",
+            "IN",
+            "KY",
+            "MN",
+            "MO",
+            "NV",
+            "NY",
+            "OH",
+            "TX"
+          ],
+          "publicTerms": "$80/mo for 1 year for eligible new residential customers in select 2 Gig markets. Invincible WiFi included.",
+          "sourceUrl": "https://www.spectrum.com/internet/plans/internet-gig/2-gig",
+          "verifiedOn": "2026-12-10",
+          "features": [
+            "Invincible WiFi included"
+          ]
         }
       ],
       "contract": {
