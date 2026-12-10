@@ -15,7 +15,7 @@ import {lowestAdvertisedPlan} from '@lib/him-budget-plans.mjs';
 const wired=nationalProviders();
 const partners=wired.map(editorialView);
 const supplemental=supplementalOffers();
-const faqs=[{"q":"How can I avoid downtime?","a":"Arrange new service, test it and then cancel the old connection."},{"q":"How do I compare prices?","a":"Compare the introductory rate, ongoing rate and equipment or installation charges."},{"q":"Can I transfer my current plan?","a":"Ask about service eligibility, promotion terms and equipment at your new address."},{"q":"When should I schedule installation?","a":"Request installation as soon as your move or switch date is known."}];
+const faqs=[{"q":"Can I order before I receive the keys?","a":"You can request a plan once the complete service address is known. Coordinate installation with the date you have access to the property."},{"q":"What if the new home already has internet equipment?","a":"Ask the new provider whether the existing connection and equipment can be reused. Do not assume the previous resident's subscription transfers to you."},{"q":"Can I keep my current price when moving?","a":"Request a transfer quote and compare it with eligible new-customer offers. Confirm whether the move changes the rate, equipment or agreement."},{"q":"What if installation is scheduled after move-in?","a":"Confirm the earliest appointment and consider temporary connectivity if needed. Keep your previous service active until it is no longer needed and the replacement works."}];
 ---
 <Base
   title="Internet for Your New Home — Moving and Installation Guide"
@@ -90,8 +90,8 @@ const faqs=[{"q":"How can I avoid downtime?","a":"Arrange new service, test it a
     <div class="container">
       <div class="move-contract-panel">
         <div class="move-contract-copy">
-          <h3>Moving While Under Contract?</h3>
-          <p>Ask your current provider about early termination fees and your new provider about any eligible switching offers. Confirm the terms before canceling your existing connection.</p>
+          <h3>Check the cost of ending your old account</h3>
+          <p>Request the final account balance, including any applicable early termination charge. Compare it with the written replacement offer before deciding to switch.</p>
         </div>
         <a href="/switch" class="btn btn-primary">Compare switching options →</a>
       </div>
@@ -101,23 +101,23 @@ const faqs=[{"q":"How can I avoid downtime?","a":"Arrange new service, test it a
   <!-- Moving Checklist -->
   <section class="section">
     <div class="container">
-      <h2 class="text-center reveal">Your Internet Moving <span class="gradient-text">Checklist</span></h2>
+      <h2 class="text-center reveal">Three steps to <span class="gradient-text">connect your new home</span></h2>
       <p class="text-center reveal" style="max-width:500px;margin:var(--space-sm) auto var(--space-xl);">Follow these steps to reduce the risk of an interruption when you move.</p>
       <div class="grid grid-3">
         <div class="card reveal reveal-delay-1" style="position:relative;padding-top:var(--space-xl);">
           <div style="position:absolute;top:-18px;left:var(--space-lg);width:36px;height:36px;border-radius:50%;background:var(--gradient-primary);display:grid;place-items:center;font-weight:800;font-size:var(--text-sm);">1</div>
           <h4 style="margin-bottom:var(--space-sm);">Check Availability</h4>
-          <p style="font-size:var(--text-sm);">Enter your <strong>new ZIP code</strong> to see which providers serve your new area. Compare speeds and prices before you commit.</p>
+          <p style="font-size:var(--text-sm);">Search the destination ZIP first, then verify the house or unit number and available connection type.</p>
         </div>
         <div class="card reveal reveal-delay-2" style="position:relative;padding-top:var(--space-xl);">
           <div style="position:absolute;top:-18px;left:var(--space-lg);width:36px;height:36px;border-radius:50%;background:var(--gradient-secondary);display:grid;place-items:center;font-weight:800;font-size:var(--text-sm);">2</div>
           <h4 style="margin-bottom:var(--space-sm);">Schedule Install</h4>
-          <p style="font-size:var(--text-sm);">Sign up above or submit an order request. Choose a plan and request your preferred installation date. A representative will contact you to finalize your installation.</p>
+          <p style="font-size:var(--text-sm);">Select a plan above and submit the new service address with the date you can provide access to the property. A representative will contact you to finalize your installation.</p>
         </div>
         <div class="card reveal reveal-delay-3" style="position:relative;padding-top:var(--space-xl);">
           <div style="position:absolute;top:-18px;left:var(--space-lg);width:36px;height:36px;border-radius:50%;background:var(--gradient-accent);display:grid;place-items:center;font-weight:800;font-size:var(--text-sm);">3</div>
           <h4 style="margin-bottom:var(--space-sm);">Cancel Old Service</h4>
-          <p style="font-size:var(--text-sm);">Once your new internet is working, cancel your old service and <strong>return any equipment</strong> to avoid extra charges.</p>
+          <p style="font-size:var(--text-sm);">After the new line works, close the former account when you no longer need it. Keep the cancellation and equipment-return confirmations.</p>
         </div>
       </div>
     </div>
