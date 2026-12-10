@@ -32,7 +32,7 @@ const blogFaqs = post.data.faqs ?? [];
 
 const allPosts = (await getCollection('blog'))
   .filter(p => !p.data.draft && p.slug !== post.slug)
-  .sort((a,b)=>Number(b.data.category===post.data.category)-Number(a.data.category===post.data.category)||(b.data.updated??b.data.date).valueOf()-(a.data.updated??a.data.date).valueOf())
+  .sort((a,b)=>{const relevance=(p:any)=>3*Number(p.data.category===post.data.category)+p.data.tags.filter((tag:string)=>post.data.tags.some((t:string)=>t.toLowerCase()===tag.toLowerCase())).length;return relevance(b)-relevance(a)||(b.data.updated??b.data.date).valueOf()-(a.data.updated??a.data.date).valueOf();})
   .slice(0, 3);
 
 const schemas = [
@@ -100,7 +100,8 @@ const schemas = [
         </div>
       </header>
 
-      <aside class="finish-article-cta"><div class="article-shop-symbol" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M5 17a30 30 0 0 1 38 0M11 24a20 20 0 0 1 26 0M17 31a10 10 0 0 1 14 0" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="39" r="2.5" fill="currentColor"/></svg></div><div class="article-shop-copy"><strong>Shopping for home internet?</strong><p>Compare monthly prices and speeds in your ZIP.</p></div><a class="btn btn-primary" href="/zip-results/" data-shop-internet>Shop local plans</a></aside>
+      <aside class="finish-article-cta"><div class="article-shop-symbol" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M5 17a30 30 0 0 1 38 0M11 24a20 20 0 0 1 26 0M17 31a10 10 0 0 1 14 0" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="39" r="2.5" fill="currentColor"/></svg></div><div class="article-shop-copy"><strong>{shopTarget[1]}</strong><p>Compare plans and choose your next step.</p></div><a class="btn btn-primary" href={shopTarget[0]}>{shopTarget[1]}</a></aside>
+      <p class="text-sm text-secondary" style="margin:var(--space-sm) 0 var(--space-lg)">We may earn compensation on qualifying orders.</p>
       <!-- Article Content -->
       <div class="prose reveal editorial-body">
         <Content />
@@ -119,7 +120,7 @@ const schemas = [
       <!-- Related Posts -->
       {allPosts.length > 0 && (
         <div class="reveal" style="margin-top: var(--space-3xl);">
-          <h2 style="margin-bottom: var(--space-xl);">Related Articles</h2>
+          <h2 style="margin-bottom: var(--space-xl);">Related buying guides</h2>
           <div class="grid grid-3 finish-related-articles" style="gap: var(--space-lg);">
             {allPosts.map(related => (
               <a href={`/blog/${related.slug}`} class="card" style="padding: var(--space-lg); text-decoration: none;">
