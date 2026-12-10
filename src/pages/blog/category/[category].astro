@@ -2,7 +2,7 @@
 import Base from '@layouts/Base.astro';
 import Breadcrumb from '@components/Breadcrumb.astro';
 import StickyCallBar from '@components/StickyCallBar.astro';
-import { getCollection } from 'astro:content';
+import {getEditorialPosts} from '@lib/him-article-collection';
 import { generateBreadcrumbSchema } from '@lib/utils';
 
 export function getStaticPaths() {
@@ -35,11 +35,11 @@ const categoryDescriptions: Record<string, string> = {
 
 const { category } = Astro.props;
 
-const allPosts = (await getCollection('blog'))
+const allPosts = (await getEditorialPosts())
   .filter(post => !post.data.draft && post.data.category === category)
   .sort((a, b) => (b.data.updated ?? b.data.date).valueOf() - (a.data.updated ?? a.data.date).valueOf());
 
-const allCategories = (await getCollection('blog')).filter(p=>!p.data.draft).map(p=>p.data.category);
+const allCategories = (await getEditorialPosts()).filter(p=>!p.data.draft).map(p=>p.data.category);
 const label = categoryLabels[category] || category;
 const description = categoryDescriptions[category] || `Articles about ${category}`;
 
