@@ -12,7 +12,9 @@ const brightSource=source.programs.brightspeed,brightApproved=approved.programs.
 const bright200=brightSource.plans.find(p=>p.downloadMbps===200&&p.marketSpecificPromotion===true);
 if(!bright200||bright200.monthlyUsd!==29.99)throw Error('Brightspeed documented 200 Mbps offer is missing or requires reconciliation');
 const brightspeed={...brightApproved,plans:[bright200,...brightApproved.plans.filter(p=>p.downloadMbps!==200)],promotions:[...brightApproved.promotions,...brightSource.promotions.filter(p=>!brightApproved.promotions.some(q=>q.headline===p.headline))],marketPromotionReferences:brightSource.marketPromotionReferences};
-export const finOfferEvidence=refreshPartnerEvidence({...source.programs,...approved.programs,brightspeed});
+// Keep approved recurring rates authoritative. Preserve distinct documented promotional references.
+const optimum={...approved.programs.optimum,promotions:[...approved.programs.optimum.promotions,...source.programs.optimum.promotions.filter(p=>!approved.programs.optimum.promotions.some(q=>q.headline===p.headline))]};
+export const finOfferEvidence=refreshPartnerEvidence({...source.programs,...approved.programs,brightspeed,optimum});
 const optimumCable=JSON.parse(readFileSync(resolve(process.cwd(),'src/data/commercial/optimum-cable-offers.json'),'utf8'));
 const publicRecord=r=>({headline:r.headline,conditions:r.conditions});
 export function programEvidence(program){
