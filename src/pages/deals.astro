@@ -19,8 +19,8 @@ const rates=dealProviders.map(p=>lowestAdvertisedPlan(p)?.promoPrice).filter(isA
 const lowest=rates.length?Math.min(...rates):null;
 ---
 <Base
-  title="Internet Deals & Promotions — Compare Published Offers"
-  description="Compare advertised internet promotions, listed prices, speed tiers and offer terms. Check eligibility at your service address."
+  title="Internet Deals Near You — Compare New Customer Offers"
+  description="Shop new customer internet deals, compare monthly prices and speeds, and find the right offer for your home by ZIP code."
   schema={[
     generateBreadcrumbSchema([
       { name: 'Home', url: 'https://homeinternetmatch.com' },
@@ -34,8 +34,8 @@ const lowest=rates.length?Math.min(...rates):null;
     <div class="container">
       <Breadcrumb items={[{ name: 'Best Deals' }]} />
       <div class="commerce-hero deals-hero"><div class="commerce-copy">
-      <h1 class="reveal">Internet deals &amp; promotions</h1>
-      <p class="hero-subtitle reveal">Compare published internet promotions from our wired partner providers. See available speed tiers, monthly prices and the offer conditions before choosing a plan.</p>
+      <h1 class="reveal">Internet deals &amp; new customer offers</h1>
+      <p class="hero-subtitle reveal">Switch to a better internet deal or set up service at a new home. Compare introductory prices and speed tiers, then enter your ZIP to shop plans near you.</p>
       <div class="flex justify-center reveal" style="margin-top:var(--space-xl);">
         <SearchBar exactShopping={true} placeholder="Enter ZIP code" size="large" />
       </div></div><aside class="rebuild-side"><span class="rebuild-kicker">Shop smarter</span><strong>Pay less for the speed you need.</strong><p>Compare introductory rates and the terms that come with them.</p><a href="/bill-analyzer/">Compare your current bill <span aria-hidden="true">→</span></a></aside></div>
@@ -45,8 +45,8 @@ const lowest=rates.length?Math.min(...rates):null;
   <!-- Deal Cards -->
   <section class="section">
     <div class="container">
-      <h2 class="text-center reveal">Compare advertised deals</h2>
-      <p class="text-center reveal" style="max-width:500px;margin:var(--space-sm) auto var(--space-xl);">Sorted by lowest price. New customer promo rates — check availability to confirm pricing at your address.</p>
+      <h2 class="text-center reveal">Shop new customer internet deals</h2>
+      <p class="text-center reveal" style="max-width:500px;margin:var(--space-sm) auto var(--space-xl);">Start with the lowest monthly rates, or choose a faster plan from the same provider. New customer offers vary by address.</p>
       <div class="grid grid-2 rebuild-deal-grid" style="background:#10213c!important">
         {dealProviders.map((p, i) => {
           const cheapest = lowestAdvertisedPlan(p);
@@ -85,10 +85,8 @@ const lowest=rates.length?Math.min(...rates):null;
                   </div>
                 ))}
               </div>
-              <a href={`/deals/${p.slug}/`} class="btn btn-cta" style="width:100%;text-align:center;">
-                View Plans
-              </a>
-              <a href={`/deals/${p.slug}`} style="display:block;text-align:center;margin-top:var(--space-sm);font-size:var(--text-sm);color:var(--brand-blue);font-weight:600;">{p.name} offer details →</a>
+              {cheapest && p.isPartner ? <a href="#get-connected" data-signup-provider={p.slug} data-signup-plan={cheapest.name} class="btn btn-cta" style="width:100%;text-align:center;">Order Now</a> : <a href={`/deals/${p.slug}/`} class="btn btn-cta" style="width:100%;text-align:center;">View Plans</a>}
+              <a href={`/deals/${p.slug}/`} style="display:block;text-align:center;margin-top:var(--space-sm);font-size:var(--text-sm);color:var(--brand-blue);font-weight:600;">Compare all {p.name} plans →</a>
             </div>
           );
         })}
@@ -106,7 +104,7 @@ const lowest=rates.length?Math.min(...rates):null;
         </div>
         <div>
           <div class="stat-value" style="color:var(--brand-green);">{formatPrice(lowest)}</div>
-          <div class="stat-label">Lowest listed guide rate</div>
+          <div class="stat-label">Lowest monthly offer</div>
         </div>
         <div>
           <div class="stat-value" style="color:var(--brand-blue-light);">{allPlans.length}</div>
@@ -242,7 +240,7 @@ const lowest=rates.length?Math.min(...rates):null;
 
 
 
-  <section class="section"><div class="container"><h2>Wireless and satellite plan offers</h2><div class="grid grid-3"><a class="card" style="padding:var(--space-lg)" href="/deals/starlink/">Starlink residential offers</a><a class="card" style="padding:var(--space-lg)" href="/deals/tmobile-5g/">T-Mobile Home Internet offers</a><a class="card" style="padding:var(--space-lg)" href="/deals/att-air/">AT&amp;T Internet Air offers</a></div></div></section>
+  <section class="section"><div class="container"><h2>More ways to get connected</h2><p>Compare satellite or 5G home internet if a wired connection is not the right fit for your home.</p><div class="grid grid-2"><a class="card" style="padding:var(--space-lg)" href="/provider/viasat/">Viasat satellite internet plans</a><a class="card" style="padding:var(--space-lg)" href="/deals/tmobile-5g/">T-Mobile Home Internet offers</a><a class="card" style="padding:var(--space-lg)" href="/deals/att-air/">AT&amp;T Internet Air offers</a><a class="card" style="padding:var(--space-lg)" href="/deals/starlink/">Starlink residential offers</a></div></div></section>
   <StickyCallBar text="Compare internet deals and request service at your address." />
 <section class="section contextual-shopping"><div class="container"><h2>Explore more options</h2><div class="contextual-links"><a href="/cheap-internet/">Lower-cost plans <span aria-hidden="true">→</span></a><a href="/affordable-internet/">Affordable internet <span aria-hidden="true">→</span></a><a href="/no-contract-internet/">No-contract plans <span aria-hidden="true">→</span></a><a href="/low-income-internet/">Internet assistance <span aria-hidden="true">→</span></a></div></div></section>
   </Base>
