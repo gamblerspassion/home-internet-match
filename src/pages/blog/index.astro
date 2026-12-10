@@ -3,10 +3,10 @@ import CommerceGraphic from "@components/CommerceGraphic.astro";
 import Base from '@layouts/Base.astro';
 import Breadcrumb from '@components/Breadcrumb.astro';
 import StickyCallBar from '@components/StickyCallBar.astro';
-import { getCollection } from 'astro:content';
+import {getEditorialPosts} from '@lib/him-article-collection';
 import { generateBreadcrumbSchema } from '@lib/utils';
 
-const posts = (await getCollection('blog'))
+const posts = (await getEditorialPosts())
   .filter(post => !post.data.draft)
   .sort((a, b) => (b.data.updated ?? b.data.date).valueOf() - (a.data.updated ?? a.data.date).valueOf());
 
