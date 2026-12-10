@@ -14,11 +14,13 @@ export function inspect(html){
  const tags=[...head.matchAll(/<(?:link|meta)\b[^>]*>/gi)].map(m=>attrs(m[0]));
  return {canonicals:tags.filter(t=>t.rel==='canonical').map(t=>t.href),robots:tags.filter(t=>t.name==='robots').map(t=>t.content),description:tags.filter(t=>t.name==='description').map(t=>t.content),title:decode(head.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]?.trim()??''),redirect:tags.some(t=>t['http-equiv']?.toLowerCase()==='refresh')};
 }
-export function audit({pages,eligibility,origin=ORIGIN,preview=true,legacyArticleSlugs=[]}){
+export function audit({pages,eligibility,origin=ORIGIN,preview=true,legacyArticleSlugs=[],expectedRedirects=null}){
  const wanted=new Map(eligibility.map(x=>[canon(origin,x.path),x]));
  if(wanted.size!==eligibility.length)throw Error('Duplicate eligibility path');
  // Exact predecessor links should never remain in a rendered internal navigation path.
  const oldArticleHref=legacyArticleSlugs.length?new RegExp("href=[\"'](?:"+origin.replaceAll(".","\\.")+")?(/blog/(?:"+legacyArticleSlugs.join("|")+")/?)(?:[?#][^\"']*)?[\"']","i"):null;
+ const expectedRoutes=expectedRedirects===null?null:new Map(expectedRedirects.map(r=>[canon(origin,r.from),r]));
+ if(expectedRoutes&&expectedRoutes.size!==expectedRedirects.length)throw Error('Duplicate expected redirect source');
  const seen=new Set(),errors=[],entries=[],counts={rendered:0,eligible:0,excluded:0,redirects:0,notFound:0},titles=new Map(),descriptions=new Map();
  for(const {path,html} of pages){
   counts.rendered++;
@@ -27,7 +29,16 @@ export function audit({pages,eligibility,origin=ORIGIN,preview=true,legacyArticl
   if(seen.has(url))errors.push({path,error:'duplicate emitted route'});
   seen.add(url);
   if(path==='/404'){counts.notFound++;continue;}
-  if(v.redirect){counts.redirects++;if(wanted.has(url))errors.push({path,error:'eligible route is a redirect'});continue;}
+  if(v.redirect){
+   counts.redirects++;if(wanted.has(url))errors.push({path,error:'eligible route is a redirect'});
+   if(expectedRoutes){const r=expectedRoutes.get(url);if(!r)errors.push({path,error:'unexpected redirect'});else{
+    const head=html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1]??'';
+    const tags=[...head.matchAll(/<meta\b[^>]*>/gi)].map(m=>attrs(m[0])).filter(t=>t['http-equiv']?.toLowerCase()==='refresh');
+    const target=tags[0]?.content?.match(/^\s*0\s*;\s*url\s*=\s*(.*?)\s*$/i)?.[1];
+    try{if(tags.length!==1||!target||r.status!==301||new URL(target,origin).href!==new URL(r.to,origin).href)throw Error('invalid target');}catch{errors.push({path,error:'redirect destination mismatch'});}
+   }}continue;
+  }
+  if(expectedRoutes?.has(url))errors.push({path,error:'expected redirect emitted ordinary page'});
   if(v.canonicals.length!==1||v.canonicals[0]!==url)errors.push({path,error:'canonical mismatch'});
   if(!v.title||v.description.length!==1||!v.description[0]?.trim())errors.push({path,error:'missing/conflicting metadata'});
   const selected=wanted.get(url);
@@ -38,6 +49,7 @@ export function audit({pages,eligibility,origin=ORIGIN,preview=true,legacyArticl
   entries.push({url,family:selected.family});counts.eligible++;
   for(const [map,k] of [[titles,v.title],[descriptions,v.description[0]]]){if(!k)continue;const key=detach(k);const row=map.get(key)??{count:0,examples:[]};row.count++;if(row.examples.length<5)row.examples.push(path);map.set(key,row);}
  }
+ if(expectedRoutes)for(const [url,row] of expectedRoutes)if(!seen.has(url))errors.push({path:row.from,error:'expected redirect was not emitted'});
  for(const [url,row] of wanted)if(!seen.has(url))errors.push({path:row.path,error:'eligible route was not emitted'});
  const duplicates=map=>[...map].filter(([,r])=>r.count>1).map(([text,row])=>({text,...row})).sort((a,b)=>b.count-a.count);
  return {counts,errors,entries,duplicateTitles:duplicates(titles),duplicateDescriptions:duplicates(descriptions)};
