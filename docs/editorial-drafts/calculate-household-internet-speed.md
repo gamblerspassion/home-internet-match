@@ -10,6 +10,10 @@ featured: false
 
 Not sure which internet speed to buy? [Compare available plans near you](/check-availability/) and start with the number of activities your household performs at the same time.
 
+## Understand the speed on an internet plan
+
+Broadband is a general term for high-speed internet access. Download speed measures data arriving at your device, while upload speed measures data sent from it. Latency is the time a request takes to travel across the network and return. These measurements answer different questions: a faster download tier does not automatically mean faster uploads or less lag.
+
 ## Estimate your household's busiest hour
 
 Netflix recommends at least 15 Mbps for a 4K stream. Zoom lists 3 Mbps download and 3.8 Mbps upload for 1080p video. Add the activities happening simultaneously rather than multiplying by the number of devices you own.
