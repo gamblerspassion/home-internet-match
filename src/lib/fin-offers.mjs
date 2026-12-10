@@ -1,20 +1,21 @@
 /** Server-side source projection. Advertised guide rates and actual offer conditions, not live address quotes. */
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
-import {lowestAdvertisedOffer} from './offer-speed.mjs';
+import {lowestAdvertisedOffer,headlinePriceOffer} from './offer-speed.mjs';
+import {CURRENT_PARTNER_PRICE_GUIDE} from '../data/commercial/currentPartnerPriceGuide.mjs';
 const source=JSON.parse(readFileSync(resolve(process.cwd(),'src/data/commercial/fin-wired-offer-evidence.json'),'utf8'));
 const approved=JSON.parse(readFileSync(resolve(process.cwd(),'src/data/commercial/partner-approved-offers.json'),'utf8'));
 import {refreshPartnerEvidence} from './partner-promotion-refresh.mjs';
-// The October 26 approved schedule controls overlapping tiers. The separately researched
-// November 23 Brightspeed 200 Mbps select-market tier must not be erased by a whole-program override.
-// Source: Drive FIN_BRIGHTSPEED_INTERNET4ALL_PRICE_RECONCILIATION_445PASS_2026-11-23/READ_FIRST.md.
-const brightSource=source.programs.brightspeed,brightApproved=approved.programs.brightspeed;
-const bright200=brightSource.plans.find(p=>p.downloadMbps===200&&p.marketSpecificPromotion===true);
-if(!bright200||bright200.monthlyUsd!==29.99)throw Error('Brightspeed documented 200 Mbps offer is missing or requires reconciliation');
-const brightspeed={...brightApproved,plans:[bright200,...brightApproved.plans.filter(p=>p.downloadMbps!==200)],promotions:[...brightApproved.promotions,...brightSource.promotions.filter(p=>!brightApproved.promotions.some(q=>q.headline===p.headline))],marketPromotionReferences:brightSource.marketPromotionReferences};
-// Keep approved recurring rates authoritative. Preserve distinct documented promotional references.
-const optimum={...approved.programs.optimum,promotions:[...approved.programs.optimum.promotions,...source.programs.optimum.promotions.filter(p=>!approved.programs.optimum.promotions.some(q=>q.headline===p.headline))]};
-export const finOfferEvidence=refreshPartnerEvidence({...source.programs,...approved.programs,brightspeed,optimum});
+// FIN production commercial guide is the authoritative plan schedule. Older I4A
+// evidence remains available for contracts and benefits, not a second price override.
+const merged={...source.programs,...approved.programs};
+for(const [id,old] of Object.entries(merged)){
+ const guide=CURRENT_PARTNER_PRICE_GUIDE[id];
+ if(!guide)throw Error('Missing live FIN price guide '+id);
+ const descriptive=source.programs[id]||old;
+ merged[id]={...old,states:guide.states,plans:guide.plans.map(plan=>({...plan,publicTerms:plan.terms??guide.terms})),sourceUrl:guide.sourceUrl,verifiedOn:guide.verifiedOn,publicTerms:guide.terms,marketPromotionReferences:guide.marketPromotionReferences??[],promotions:[...old.promotions,...descriptive.promotions.filter(p=>!old.promotions.some(q=>q.headline===p.headline))]};
+}
+export const finOfferEvidence=refreshPartnerEvidence(merged);
 const optimumCable=JSON.parse(readFileSync(resolve(process.cwd(),'src/data/commercial/optimum-cable-offers.json'),'utf8'));
 const publicRecord=r=>({headline:r.headline,conditions:r.conditions});
 export function programEvidence(program){
@@ -38,7 +39,7 @@ export function guideOffers(p,mask,rule=0,state=''){
   (o.marketSpecificPromotion?'Select qualifying markets only. ':stateExample?'Published regional example; local rates may differ. ':'')+(o.publicTerms??e.publicTerms)));
 }
 export function priceHeadline(offers){
- const best=lowestAdvertisedOffer(offers);
+ const best=headlinePriceOffer(offers);
  return best?{startingPrice:best.monthlyPrice,startingPriceScope:best.priceScope,startingPriceNote:best.priceNote}:{startingPrice:null,startingPriceScope:offers[0]?.priceScope??null,startingPriceNote:offers[0]?.priceNote??null};
 }
 export function guideCheckoutPlans(p){const e=finOfferEvidence[p.program];if(!e)throw Error('Missing FIN guide '+p.program);return [...e.plans,...(p.slug==='optimum'?optimumCable.plans:[])].map(o=>({name:o.name,speed:o.downloadMbps}));}
