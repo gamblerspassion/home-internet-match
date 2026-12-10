@@ -14,12 +14,15 @@ export function inspect(html){
  const tags=[...head.matchAll(/<(?:link|meta)\b[^>]*>/gi)].map(m=>attrs(m[0]));
  return {canonicals:tags.filter(t=>t.rel==='canonical').map(t=>t.href),robots:tags.filter(t=>t.name==='robots').map(t=>t.content),description:tags.filter(t=>t.name==='description').map(t=>t.content),title:decode(head.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]?.trim()??''),redirect:tags.some(t=>t['http-equiv']?.toLowerCase()==='refresh')};
 }
-export function audit({pages,eligibility,origin=ORIGIN,preview=true}){
+export function audit({pages,eligibility,origin=ORIGIN,preview=true,legacyArticleSlugs=[]}){
  const wanted=new Map(eligibility.map(x=>[canon(origin,x.path),x]));
  if(wanted.size!==eligibility.length)throw Error('Duplicate eligibility path');
+ // Exact predecessor links should never remain in a rendered internal navigation path.
+ const oldArticleHref=legacyArticleSlugs.length?new RegExp('href=["\'](?:'+origin.replace(/[.*+?^${}()|[\]\\]/g,'\\ const seen=new Set(),errors=[],entries=[],counts=')+')?(/blog/(?:'+legacyArticleSlugs.join('|')+')/?)(?:[?#][^"\']*)?["\']','i'):null;
  const seen=new Set(),errors=[],entries=[],counts={rendered:0,eligible:0,excluded:0,redirects:0,notFound:0},titles=new Map(),descriptions=new Map();
  for(const {path,html} of pages){
   counts.rendered++;
+  if(oldArticleHref&&html.includes('/blog/')&&oldArticleHref.test(html))errors.push({path,error:'Internal link still points to migrated article',href:html.match(oldArticleHref)?.[1]});
   const url=canon(origin,path),v=inspect(html);
   if(seen.has(url))errors.push({path,error:'duplicate emitted route'});
   seen.add(url);
