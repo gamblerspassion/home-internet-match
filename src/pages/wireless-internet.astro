@@ -1,4 +1,5 @@
 ---
+import {articleHref} from '@lib/him-article-migration.mjs';
 import SearchBar from "@components/SearchBar.astro";
 import CommerceGraphic from "@components/CommerceGraphic.astro";
 import Base from '@layouts/Base.astro';
@@ -235,5 +236,5 @@ const schemas = [
     </div>
   </section>
 
-  <section class="section contextual-shopping"><div class="container"><h2>Choose the right wireless connection</h2><div class="contextual-links"><a href="/blog/wireless-home-internet/">Compare fixed wireless and cable <span aria-hidden="true">→</span></a><a href="/blog/satellite-internet-guide/">Compare satellite internet plans <span aria-hidden="true">→</span></a><a href="/blog/t-mobile-home-internet-review/">Choose a T-Mobile Home Internet plan <span aria-hidden="true">→</span></a></div></div></section>
+  <section class="section contextual-shopping"><div class="container"><h2>Choose the right wireless connection</h2><div class="contextual-links"><a href={articleHref('/blog/wireless-home-internet/')}>Compare fixed wireless and cable <span aria-hidden="true">→</span></a><a href={articleHref('/blog/satellite-internet-guide/')}>Compare satellite internet plans <span aria-hidden="true">→</span></a><a href={articleHref('/blog/t-mobile-home-internet-review/')}>Choose a T-Mobile Home Internet plan <span aria-hidden="true">→</span></a></div></div></section>
 </Base>
