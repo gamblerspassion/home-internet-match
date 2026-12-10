@@ -160,7 +160,7 @@ export function internet4AllMetadata(input,fallback={}){
  }
  if((family==='provider'||family==='deals-provider')&&providers.has(slug)){const p=providers.get(slug);return providerMeta(p,family==='deals-provider');}
  if(family==='comparison'||family==='historical-comparison'){const h=historicalEditorialGuide(path),names=h?h.options.map(o=>o.name):r.identity.split('|').map(x=>providers.get(x==='verizon'?'verizon-fios':x==='t-mobile-fiber'?'tmobile-fiber':x)?.name||label(x));return comparisonMeta(names,path);}
- if(family==='historical-provider'){const h=historicalEditorialGuide(path);if(h){const n=h.options[0].name;return meta(`${n}${/internet/i.test(n)?'':' Internet'} | Service Guide`,`Explore ${n} internet service, connection types and what to check before choosing a plan for your home.`);}}
- if(family==='historical-location'){const h=historicalLocationGuide(path);if(h)return meta(`Check Internet Near ${h.name}, ${h.state}`,`Explore home internet options near ${h.name}, ${h.state}. Check your service ZIP to compare providers and plans.`);}
+ if(family==='historical-provider'){const h=historicalEditorialGuide(path);if(h){const n=h.options[0].name;return meta(`${n}${/internet/i.test(n)?'':' Internet'} — Is It Right for Your Home?`,`Review ${n} connection options and service considerations. Compare the technology and plan terms for your household before checking availability.`);}}
+ if(family==='historical-location'){const h=historicalLocationGuide(path);if(h)return meta(`Find Home Internet in ${h.name}, ${h.state}`,`Shopping for internet near ${h.name}, ${h.state}? Use your service ZIP to explore local connections and compare plan choices for your household.`);}
  return meta(String(fallback.title||label(slug)||'Home Internet Match'),String(fallback.description||`Explore ${label(slug).toLowerCase()} and home internet shopping information from Home Internet Match.`));
 }
