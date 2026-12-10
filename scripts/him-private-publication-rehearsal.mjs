@@ -7,7 +7,7 @@ import {PRIVATE_OUTPUT,requirePreview} from '../src/lib/him-publication-mode.mjs
 import {SITE,listSeoDispositions,listRenderablePaths,getSeoDisposition,listProposedRedirects} from '../src/lib/seo-publication.mjs';
 import {audit,walkPages,planParts} from './him-publication-draft.mjs';
 import {writeLocalRedirects} from './him-local-redirects.mjs';
-import {localArticleRedirects} from '../src/lib/him-article-migration.mjs';
+import {localArticleRedirects,editorialMigrationActive,predecessorSlugs} from '../src/lib/him-article-migration.mjs';
 requirePreview();
 const root=resolve(PRIVATE_OUTPUT),evidence=resolve('evidence/private-publication');
 assert(!existsSync(root),'Use a clean private rehearsal output directory');
@@ -21,7 +21,7 @@ try{
  const eligibility=listSeoDispositions().filter(r=>r.decision==='INDEX').map(({path,family})=>({path,family}));
  const expected=new Set(listRenderablePaths()),seen=new Set();
  function* pages(){for(const row of walkPages(root)){seen.add(row.path);yield row;}}
- const report=audit({pages:pages(),eligibility,origin:SITE,preview:false});
+ const report=audit({pages:pages(),eligibility,origin:SITE,preview:false,legacyArticleSlugs:editorialMigrationActive?predecessorSlugs:[]});
  const missing=[...expected].filter(p=>!seen.has(p)),unexpected=[...seen].filter(p=>!expected.has(p));
  const summary={...report.counts,errors:report.errors,missing,unexpected,duplicateTitleGroups:report.duplicateTitles.length,duplicateDescriptionGroups:report.duplicateDescriptions.length,privateOnly:true};
  writeFileSync(join(evidence,'rendered-audit.json'),JSON.stringify(summary,null,2));
