@@ -15,6 +15,7 @@ import {listRecoveredCityPaths} from './recovered-city-shopping.mjs';
 import {listRecoveredNeighborhoodPaths} from './recovered-neighborhood-shopping.mjs';
 import {SITE_ORIGIN} from './site-identity.mjs';
 import {editorialMigrationActive,editorialRedirects,readSuccessorMetadata} from './him-article-migration.mjs';
+import {reviewedCommercialPages} from './him-reviewed-commerce.mjs';
 export const SITE=SITE_ORIGIN;
 export const normalizePath=p=>{if(typeof p!=='string'||!p.startsWith('/')||p.startsWith('//')||/[?#\\\s]/.test(p))return null;return p==='/404.html'?'/404':p.replace(/\/+$/,'')||'/';};
 export const canonicalFor=p=>{const path=normalizePath(p);if(!path)throw Error('Invalid canonical path '+p);return SITE+(path==='/'?'/':path+'/');};
@@ -156,6 +157,22 @@ for(const p of listViasatExpansionPaths()){
   const updated={...legacy,action:'RETAIN_INDEXABLE',reason:decisions.get(p).reason,destination:null};
   legacyRows[legacyRows.indexOf(legacy)]=updated;byLegacyPath.set(p,updated);
  }
+}
+// Promote only explicitly reviewed commercial guides and utilities. The original geographic inventory and all original digest locks stay unchanged.
+{
+ const beforeIndex=listIndexablePaths().length,beforeRenderable=listRenderablePaths().length;
+ for(const {path,family} of reviewedCommercialPages){
+  const d=decisions.get(path);
+  if(!d||d.family!==family||d.decision!=='NOINDEX_FOLLOW'||redirectSources.has(path))throw Error('Reviewed commercial route collision '+path);
+  index(path,family,'REVIEWED_COMMERCIAL_SHOPPING_CONTENT');
+  const legacy=byLegacyPath.get(path);
+  if(legacy){
+   if(legacy.action==='EXACT_REDIRECT')throw Error('Reviewed commercial route overrides historical redirect '+path);
+   const updated={...legacy,action:'RETAIN_INDEXABLE',reason:decisions.get(path).reason,destination:null};
+   legacyRows[legacyRows.indexOf(legacy)]=updated;byLegacyPath.set(path,updated);
+  }
+ }
+ if(listIndexablePaths().length!==beforeIndex+reviewedCommercialPages.length||listRenderablePaths().length!==beforeRenderable)throw Error('Unexpected reviewed commercial publication delta');
 }
 // Independent editorial overlay runs only after all inherited ledger locks have passed.
 if(editorialMigrationActive){
