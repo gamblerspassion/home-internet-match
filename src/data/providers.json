@@ -1376,14 +1376,30 @@
           "features": [
             "No contract on advertised packages"
           ]
+        },
+        {
+          "name": "Internet 2 Gig",
+          "speed": 2000,
+          "uploadSpeed": null,
+          "price": null,
+          "promoPrice": 80,
+          "priceScope": "select-market",
+          "priceNote": "$80/mo for 1 year for eligible new residential customers in select 2 Gig markets. Invincible WiFi included.",
+          "contract": "No contract on advertised packages",
+          "contractTerms": "Check new-customer eligibility and the regular rate after any promotion.",
+          "dataCap": null,
+          "features": [
+            "No contract on advertised packages",
+            "Invincible WiFi included"
+          ]
         }
       ],
-      "description": "Fiber and Cable internet with advertised download tiers up to 1 Gbps. No contract on advertised packages",
+      "description": "Fiber and cable internet with download tiers up to 2 Gbps in select markets. No annual contract.",
       "rating": null,
       "reviewCount": null,
       "pros": [
         "No contract on advertised packages",
-        "Plans up to 1 Gbps"
+        "Plans up to 2 Gbps in select markets"
       ],
       "cons": [
         "Offer eligibility and speed tiers vary by address."
