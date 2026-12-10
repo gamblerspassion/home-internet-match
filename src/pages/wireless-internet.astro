@@ -45,13 +45,13 @@ const comparisonData = [
 ];
 
 const faqs = [
-  { question: 'What is wireless home internet?', answer: 'Wireless home internet delivers broadband without physical cables to your home. This includes 5G home internet (uses cellular towers), fixed wireless (uses radio towers), and satellite internet (uses orbiting satellites). These technologies are increasingly popular alternatives to traditional cable and fiber connections.' },
+  { question: 'What is wireless home internet?', answer: 'A wireless subscription uses a cellular gateway, terrestrial radio receiver or satellite dish rather than a wired access line to your home. Compare the equipment, available plan and signal conditions at your service address.' },
   { question: 'Is wireless internet as fast as cable or fiber?', answer: 'Wireless performance depends on the network, signal and plan. Compare typical speeds, upload rates and latency for your address with the wired plans you can order.' },
   { question: 'What is the best wireless internet provider?', answer: `The best choice depends on your address, network capacity, equipment requirements and budget. Compare Viasat, AT&T Internet Air, T-Mobile Home Internet and Starlink where available.` },
   { question: 'Can I use wireless internet for gaming?', answer: 'For gaming, compare latency, packet loss and stability during busy hours. Fiber may be a good choice for frequent online gaming; test wireless or satellite at your home before switching.' },
   { question: 'Do I need a contract for wireless internet?', answer: 'T-Mobile Home Internet and AT&T Internet Air advertise no annual contract. Viasat Essentials requires a 24-month agreement; Unleashed and Unleashed Max have no long-term contract. Check current Starlink service and hardware terms directly. Promotional conditions and equipment obligations can vary.' },
   { question: 'Is wireless internet good for working from home?', answer: `Wireless can work well for remote work. Check upload performance, signal strength and connection stability during your usual working hours, including any VPN requirements.` },
-  { question: 'What is the difference between 5G home internet and mobile hotspot?', answer: '5G home internet uses a dedicated indoor gateway plugged into a wall outlet — it\'s designed for whole-home coverage with unlimited data. Mobile hotspots use a portable device with limited data. Home 5G is designed for residential use; compare typical plan speeds and data terms with your alternatives.' },
+  { question: 'What is the difference between 5G home internet and mobile hotspot?', answer: 'Residential cellular internet uses equipment intended for a fixed service location. A mobile hotspot is intended for portable connectivity. Check each plan\'s address restrictions, device support and data policy.' },
   { question: 'Can I get wireless internet in a rural area?', answer: `Fixed wireless and satellite may be useful in rural areas. Check your exact address and equipment requirements before choosing a plan.` },
 ];
 
@@ -93,7 +93,7 @@ const schemas = [
       <div id="wireless-plans"><SupplementalShopping options={supplemental} title="Shop 5G and satellite internet plans"/></div>
       <!-- Wireless Types -->
       <div class="reveal" style="margin-bottom: var(--space-3xl);">
-        <h2 class="text-center" style="margin-bottom: var(--space-xl);">Types of Wireless Internet</h2>
+        <h2 class="text-center" style="margin-bottom: var(--space-xl);">Choose your wireless connection type</h2>
         {wirelessTypes.map(wt => (
           <div class="card" style="padding: var(--space-xl); margin-bottom: var(--space-lg);">
             <div class="flex items-center gap-sm" style="margin-bottom: var(--space-md);">
@@ -129,8 +129,8 @@ const schemas = [
 
       <!-- Wireless vs Wired Comparison -->
       <div class="reveal" style="margin-bottom: var(--space-3xl);">
-        <h2 style="margin-bottom: var(--space-sm);">Wireless vs. Wired Internet: Complete Comparison</h2>
-        <p style="color: var(--text-secondary); margin-bottom: var(--space-lg);">Should you go wireless or stick with wired? Here's how every internet type compares head-to-head.</p>
+        <h2 style="margin-bottom: var(--space-sm);">Compare wireless and wired service characteristics</h2>
+        <p style="color: var(--text-secondary); margin-bottom: var(--space-lg);">Compare the practical differences in signal, equipment and connection performance before replacing a working wired line.</p>
         <div class="table-scroll">
           <table>
             <thead>
@@ -174,7 +174,7 @@ const schemas = [
 
       <!-- Who Should Choose Wireless -->
       <div class="reveal" style="margin-bottom: var(--space-3xl);">
-        <h2 style="margin-bottom: var(--space-lg);">Who Should Choose Wireless Internet?</h2>
+        <h2 style="margin-bottom: var(--space-lg);">When a wireless replacement makes sense</h2>
         <div class="grid grid-2" style="gap: var(--space-md);">
           <div class="card" style="padding: var(--space-lg);">
             <h3 style="color: var(--brand-green); font-size: var(--text-md); margin-bottom: var(--space-sm);">Great For</h3>
