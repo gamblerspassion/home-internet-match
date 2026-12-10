@@ -41,4 +41,22 @@ Before canceling, confirm the cancellation date, billing treatment for a partial
 
 Where practical, install and test the replacement before ending existing service. For renters and people expecting to move, ask whether an internet provider can serve the next address and what happens if it cannot.
 
+## Compare a short stay with a longer subscription
+
+A plan with a lower monthly rate can cost more if you need to leave early. For example, assume one hypothetical plan costs $40 per month with a $150 early termination charge if canceled at month six. Another costs $55 monthly with no early termination charge. Ignoring equipment and other fees, six months on the first plan costs $390 including the charge, versus $330 on the second.
+
+If you remain subscribed for twelve months and no termination charge applies at that point, the first plan's service cost would be $480 versus $660. The better choice depends on the actual agreement and how long you expect to stay.
+
+## Ask how cancellation interacts with promotional credits
+
+Some promotions require activation, payment of a specified bill, a redemption request or continued service through a particular date. Even if there is no annual service commitment, check whether leaving early cancels an unpaid reward or triggers a separate promotional charge. Do not assume that a price guarantee means the provider must reimburse you for unused months if you leave.
+
+If equipment was financed rather than rented, ask whether a remaining equipment balance becomes payable. For rented devices, record what must be returned, the deadline and the accepted return locations.
+
+## Create a cancellation record
+
+Save the account closure confirmation, effective cancellation date and equipment return receipt. If returning by shipment, retain the tracking number and the list of equipment sent. Review the final bill against the agreed cancellation date and ask the provider to explain unfamiliar charges. Keep access to billing records until the account has been settled.
+
+If you are moving, compare [apartment internet](/internet-for/apartments/) and the [moving guide](/movers/) before accepting a plan. If you are leaving because the current bill is too high, compare the total switching cost with [lower-priced options](/cheap-internet/) rather than focusing only on the replacement's headline rate.
+
 [Compare flexible internet plans](/no-contract-internet/) or [shop your service address](/check-availability/). The written agreement for your actual order governs the obligations.
