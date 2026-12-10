@@ -46,4 +46,19 @@ Use the [internet speed test](/speed-test/) on a wired device when possible, the
 
 Compare the total cost over the required service term, including promotional expiration, equipment, installation, and cancellation obligations. Keep any existing service active until the replacement works. If new infrastructure is being built nearby, ask for an estimated service-ready date but do not assume construction guarantees eligibility.
 
+## Compare the installation expense over the time you will use the service
+
+For a property requiring nonstandard wired construction, compare the upfront expense against the recurring cost of a workable alternative.
+
+| Hypothetical rural connection | Wired | Wireless or satellite |
+|---|---:|---:|
+| Monthly total | $55 | $85 |
+| Installation and equipment upfront | $750 | $150 |
+| First-year total | $1,410 | $1,170 |
+| Two-year total | $2,070 | $2,190 |
+
+The wired option in this example needs twenty months to recover the $600 additional upfront cost. These are hypothetical quotes. A shorter stay or a delayed construction date may make another connection more practical. If you need service for work, compare the cost of waiting with the cost of an interim connection.
+
+Ask whether a construction quote covers the entire route to the building or only part of it. Also check whether the planned connection can reach the room where your gateway will be placed. For homes with detached buildings, consider local network equipment separately from the internet subscription.
+
 [Check your ZIP](/check-availability/) to identify available shopping options and request confirmation at your service address.
