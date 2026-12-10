@@ -40,4 +40,20 @@ Test internet on the devices your household uses, especially work calls and stre
 
 If Fios is unavailable or the actual offer costs more than you want to pay, [compare other providers near your address](/check-availability/).
 
+## Compare the replacement tier with the internet you actually need
+
+At the advertised rates above, changing from Spectrum 500 to Fios 500 would add $25 per month, or $300 over the first year before equipment and other charges. Changing from Spectrum Gig to Fios Gig would add $20 monthly, or $240 over the same period. Those comparisons use new-customer examples, not the price on an existing Spectrum account.
+
+If you currently pay $90 per month for gigabit service but rarely download large files, an actual lower-speed Fios quote may still reduce your bill. Conversely, a household that needs substantial upload capacity may find a different connection worth a higher monthly rate. Compare the actual upload tiers and the FCC broadband facts labels instead of assuming the headline download speed is enough.
+
+## Check whether mobile discounts change the result
+
+Suppose a hypothetical Fios quote would cost $50 without a qualifying mobile account and $40 with it. If you already have the required mobile service, that could save $120 over twelve months. If obtaining the discount requires increasing your current mobile bill by $20, the combined cost would actually rise by $10 each month. Compare the complete household bill, including any Spectrum mobile or television terms affected by the switch.
+
+## Decide whether to transfer existing equipment or start fresh
+
+If the property already has Fios equipment, confirm with Verizon whether it can be reused and which gateway is needed. Check whether your own router is compatible with the service and features you intend to use. Spectrum equipment that must be returned is a separate obligation even if the new service uses different hardware.
+
+Save the new order confirmation and installation details, test the new connection on the devices you use, and confirm the old account's closure. For help selecting between the two providers, visit the [comparison directory](/compare/) or compare your current service rate through the [bill analyzer](/bill-analyzer/).
+
 [Request Verizon Fios installation](/provider/verizon-fios/) when you have confirmed the plan and service terms.
