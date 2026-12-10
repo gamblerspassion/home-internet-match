@@ -19,7 +19,7 @@ for(const id of Object.keys(finOfferEvidence)){
  assert.deepEqual(offers.map(o=>[o.name,o.downloadMbps,o.monthlyPrice]),expected,id);
  const market={slug:id,name:id,technologies:['fiber'],offers,...priceHeadline(offers)};
  const card=providerCardMetrics(market),original=toOriginalProvider(market);
- assert.equal(card.price,getPartnerStartingPrice(id,state).amount,id);
+ assert.equal(card.price,Math.min(...expected.map(o=>o[2])),id);
  assert.equal(card.speedMbps,getPartnerPublishedSpeedMbps(id,state),id);
  assert.equal(advertisedPrice(original),card.price,id);
  assert.equal(providerCardMetrics(original).speedMbps,card.speedMbps,id);
@@ -33,7 +33,7 @@ const shared={'att-air':'att-internet-air','tmobile-5g':'t-mobile-home-internet'
 for(const p of supplementalOffers()){
  const id=shared[p.slug];
  if(!id)continue;
- assert.equal(providerCardMetrics(p).price,getPartnerStartingPrice(id,'NY').amount);
+ assert.equal(providerCardMetrics(p).price,Math.min(...CURRENT_PARTNER_PRICE_GUIDE[id].plans.map(o=>o.monthlyUsd)));
  assert.deepEqual(p.offers.map(o=>[o.downloadMbps,o.monthlyPrice]),CURRENT_PARTNER_PRICE_GUIDE[id].plans.map(o=>[o.downloadMbps,o.monthlyUsd]));
  cases++;
 }

@@ -11,8 +11,8 @@ export function cardDownloadLabel(o){if(!o)return '';const label=offerDownloadLa
 export function providerTypicalDownload(p){const o=pricedOffer(p);return `${offerDownloadLabel(o)}${o?.speedEvidence?.kind==='network-baseline'?' burst speed':o?.speedEvidence?.kind==='address-variable'?'':o?.speedEvidence?' typical':''}`;}
 export function offerUploadLabel(o){const e=o?.speedEvidence;if(e?.uploadMinMbps&&e?.uploadMaxMbps)return `${e.uploadMinMbps}–${e.uploadMaxMbps} Mbps`;return formatDownloadMbps(o?.uploadMbps??o?.uploadSpeed);}
 
-/** FIN production contract: independent advertised maximum and starting price. */
-export function headlinePriceOffer(offers=[]){const standard=offers.filter(o=>!['select-market','regional-example'].includes(o.priceScope)&&!o.marketSpecificPromotion);return lowestAdvertisedOffer(standard)??lowestAdvertisedOffer(offers);}
+/** Independent maximum speed and lowest published plan rate. Market-specific offer terms remain attached. */
+export function headlinePriceOffer(offers=[]){return lowestAdvertisedOffer(offers);}
 export function providerCardMetrics(p){
  const offers=p?.offers??p?.plans??[],priced=headlinePriceOffer(offers);
  const types=p?.technologies??p?.types??[];
