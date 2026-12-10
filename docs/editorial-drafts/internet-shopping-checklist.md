@@ -1,6 +1,6 @@
 ---
-title: "Shopping for Home Internet? Five Checks Before You Order"
-description: "Compare local internet providers, plan prices, upload speeds, service terms and installation before choosing."
+title: "Compare Two Internet Quotes: A Checklist Before You Order"
+description: "Use a side-by-side worksheet to compare internet quotes, address eligibility, upload speeds, equipment, installation and renewal prices."
 date: 2026-12-10
 author: "Home Internet Match Team"
 category: "guides"
