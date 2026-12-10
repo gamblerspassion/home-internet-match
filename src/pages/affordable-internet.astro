@@ -15,8 +15,8 @@ const faqs=[{"q":"How do I compare plans?","a":"Search your ZIP, compare speed t
 const plans=partners.flatMap(p=>p.plans.filter(o=>isBudgetPrice(o.promoPrice)).map(o=>({name:p.name+' '+o.name,price:formatPrice(o.promoPrice),speed:formatSpeed(o.speed),contract:o.contract,color:'var(--brand-blue)',note:o.pricePrefix||'Advertised rate',terms:o.priceNote,slug:p.slug,plan:o.name}))).sort((a,b)=>Number(a.price.slice(1))-Number(b.price.slice(1)));
 ---
 <Base
-  title="Affordable Internet Plans — Low Cost Home Internet"
-  description="Search affordable internet plans and low-cost providers near you. Find affordable ISPs, budget-friendly home internet, and cheap internet options by ZIP."
+  title="Affordable Internet — Lower Your Monthly Internet Bill"
+  description="Find a home internet plan that fits your budget, compare introductory and ongoing costs, and shop alternatives to your current provider."
   schema={[
     generateBreadcrumbSchema([
       { name: 'Home', url: 'https://homeinternetmatch.com' },
@@ -31,18 +31,17 @@ const plans=partners.flatMap(p=>p.plans.filter(o=>isBudgetPrice(o.promoPrice)).m
       <Breadcrumb items={[{ name: 'Affordable Internet' }]} />
       <div class="commerce-hero budget-hero finish-hero"><div class="commerce-copy">
       <div class="badge reveal" style="margin-bottom:var(--space-md);">Save on Internet</div>
-      <h1 class="reveal">Affordable Internet Plans <span class="gradient-text">— Compare by Address</span></h1>
+      <h1 class="reveal">Find Internet That <span class="gradient-text">Fits Your Budget</span></h1>
       <p class="hero-subtitle reveal" style="max-width:640px;margin-inline:auto;">
-        An <strong>affordable internet plan</strong> fits your monthly budget after discounts, equipment and any introductory offer ends. 
-        Compare affordable plans from our provider network, then check assistance programs separately.
+        A lower internet bill starts with choosing a plan that fits your household. Compare monthly rates, equipment costs and what you pay after the promotion ends. If your current bill has gone up, shop alternatives in your ZIP.
       </p>
       <div class="commerce-search reveal" style="margin-top:var(--space-xl);">
         <SearchBar placeholder="Enter ZIP — find affordable plans near you" size="large" actionLabel="Search Plans" exactShopping/>
       </div>
       <div class="reveal" style="margin-top:var(--space-md);">
-        <a href="#get-connected" class="btn btn-cta">Request Help Choosing a Plan</a>
+        <a href="#get-connected" class="btn btn-cta">Find My Internet Plan</a>
       </div>
-    </div><aside class="finish-hero-aside"><strong>Compare your monthly bill</strong><p>See published prices and speed tiers.</p><a href="/bill-analyzer/">Analyze your bill →</a></aside></div>
+    </div><aside class="finish-hero-aside"><strong>Compare your monthly bill</strong><p>See whether another plan offers comparable speed for less.</p><a href="/bill-analyzer/">Analyze your bill →</a></aside></div>
     </div>
   </section>
 
@@ -69,7 +68,7 @@ const plans=partners.flatMap(p=>p.plans.filter(o=>isBudgetPrice(o.promoPrice)).m
   <!-- Affordable Plan Comparison -->
   <section class="section">
     <div class="container">
-      <h2 class="text-center reveal">Compare listed plans <span class="gradient-text">within a $50 budget</span></h2>
+      <h2 class="text-center reveal">Start with plans <span class="gradient-text">at $50/mo or less</span></h2>
       <p class="text-center reveal" style="max-width:560px;margin:var(--space-sm) auto var(--space-2xl);">
         These plans are ordered by advertised monthly price, not an overall value score. Check the total bill and speed you need. For dedicated price-first shopping, explore our lower-cost plan guide.
       </p>
