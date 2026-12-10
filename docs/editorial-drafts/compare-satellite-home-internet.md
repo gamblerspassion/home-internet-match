@@ -54,6 +54,14 @@ Our December 2025 FCC-derived lookup inventory matches Viasat Inc satellite repo
 
 Ask where the dish will be mounted, whether trees or buildings obstruct the view, whether the cable route needs extra work, and what the total installation and ongoing bill will be. Do not cancel a working connection until the replacement is installed and tested.
 
+## Compare a Starlink quote against the full satellite bill
+
+Do not compare a Viasat introductory service-only rate against a Starlink quote that includes hardware. Record the actual plan, equipment purchase or rental terms, any shipping or installation charges and the later recurring rate.
+
+For example, a hypothetical Starlink quote of $85 per month with $300 in upfront equipment would total $1,320 for the first year and $2,340 over two years if the price remained unchanged. Compare those figures with the Viasat subtotals above, replacing the hypothetical Starlink equipment charge with the actual checkout amount. Residential 100 Mbps and 200 Mbps options are offered in select areas, while Residential Max offers the highest available speeds and residential network priority. Check the [Starlink residential plans](https://starlink.com/us/service-plans) for the available offer at your location.
+
+For a rented property, confirm permission for mounting equipment. If you rely on remote work or interactive applications, consider response time and sustained performance separately from maximum download speed. [Compare all wireless options](/wireless-internet/) before paying for an installation if a terrestrial service may also reach your home.
+
 [Shop Viasat plans](/provider/viasat/) or [compare internet near your home](/check-availability/).
 
 Offer research: December 9, 2026. The calculations are illustrations based on published starting prices, not individual quotes.
