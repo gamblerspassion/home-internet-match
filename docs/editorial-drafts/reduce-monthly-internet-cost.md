@@ -45,4 +45,26 @@ Avoid paying for gigabit just because it is available. If the household mainly b
 
 Arrange the new installation before canceling your old connection when practical. Check the final billing and equipment return requirements.
 
+## Make a line-by-line plan to reduce your existing bill
+
+A hypothetical $95 internet bill might consist of $70 for service, $15 for equipment and $10 for optional services. Identify each charge before calling the provider. If an optional service is not useful and removing it does not affect other discounts, the bill could fall to $85 without changing internet speed.
+
+| Possible change | Illustrative monthly saving | Annual saving if unchanged |
+|---|---:|---:|
+| Remove an unused optional service | $10 | $120 |
+| Replace a $70 tier with a suitable $55 tier | $15 | $180 |
+| Obtain a qualifying $5 payment discount | $5 | $60 |
+
+The figures are examples, not promised discounts. Changes may interact: check whether the equipment or payment discount still applies after changing tiers. Ask for the resulting total rather than assuming every saving can be combined.
+
+## Questions to ask the current provider
+
+Explain that you are comparing your total bill with available local options. Ask which lower tiers are actually available to your account, whether changing the plan starts a new promotion or commitment, what equipment is required, and what the bill becomes when any offer expires. Write down the quoted rate and its effective date.
+
+If the provider offers a temporary discount, compare it with the cost of switching over the same period. A $15 discount for six months is worth $90, not $180 over twelve months. If the new plan would save more in the long run, confirm installation timing and any cancellation charges before moving.
+
+## Keep enough capacity while cutting expenses
+
+Test the connection during ordinary household use. If several people routinely saturate the existing tier, a lower tier may be frustrating even if it is cheaper. If only a distant room has problems, changing Wi-Fi placement may be more useful than buying additional line speed. Compare [lower-priced options](/cheap-internet/) and [assistance programs](/low-income-internet/) if the current bill is difficult to maintain.
+
 [Find a lower-priced plan and request service](/check-availability/). We may earn compensation on qualifying orders.
