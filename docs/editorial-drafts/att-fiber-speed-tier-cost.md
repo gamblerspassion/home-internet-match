@@ -42,4 +42,22 @@ Eligible customers can receive a 20% discount on eligible fiber service with qua
 
 Verify that the address receives fiber, not just another AT&T service. Arrange installation and ask about equipment, charges and when the introductory rate changes. Where practical, keep your existing internet until the fiber connection is installed and tested.
 
+## Calculate the cost after a promotional period
+
+The first-year service subtotal is only part of the decision. Ask for the regular rate, the AutoPay method required for the quoted rate, installation charges and any optional service costs. For example, if a hypothetical $35 introductory offer became $55 after twelve months, the two-year service subtotal would be $1,080. A hypothetical flat $45 offer would also cost $1,080 over two years, even though it costs $10 more during each of the first twelve months. Neither example is a prediction of AT&T's renewal rate.
+
+If the wireless discount applies, request the actual net price rather than estimating a second discount. A $10 monthly difference adds $120 to the first-year cost. Compare the total of both wireless and home internet accounts if retaining the discount requires a qualifying mobile plan.
+
+## Which installation arrangement applies to your address?
+
+An existing AT&T account does not necessarily mean the address is eligible for Fiber. Ask which technology the order will use. If the building already has a compatible fiber connection, the activation arrangement may differ from a first-time installation requiring a new line and optical equipment. Confirm whether a technician needs property access, permission for wiring or a new equipment location.
+
+For households using a home office or monitored devices, verify the new connection and equipment before canceling the previous service. Ask about any separate phone product or number transfer before ending an account that includes voice service.
+
+## Compare the right plan against the current bill
+
+If your current provider costs $80 per month and an actual replacement quote is $50 including required recurring equipment, the initial difference is $30 per month. With a hypothetical $90 in switching charges, payback would take three months. The first-year savings would be $270 if the monthly rates stayed unchanged.
+
+If you are switching from Spectrum, compare the actual upload tier and total monthly charge as well as the advertised download speed. Use the [switching guide](/switch/) and [bill analyzer](/bill-analyzer/) to calculate whether the change is worth making before placing the order.
+
 [Request AT&T Fiber service](/provider/att-fiber/) or [compare other options in your ZIP](/check-availability/). A ZIP match is not a guarantee of address-level eligibility.
