@@ -1,6 +1,7 @@
 /** Server-side source projection. Advertised guide rates and actual offer conditions, not live address quotes. */
 import {readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
+import {lowestAdvertisedOffer} from './offer-speed.mjs';
 const source=JSON.parse(readFileSync(resolve(process.cwd(),'src/data/commercial/fin-wired-offer-evidence.json'),'utf8'));
 const approved=JSON.parse(readFileSync(resolve(process.cwd(),'src/data/commercial/partner-approved-offers.json'),'utf8'));
 import {refreshPartnerEvidence} from './partner-promotion-refresh.mjs';
@@ -35,9 +36,7 @@ export function guideOffers(p,mask,rule=0,state=''){
   (o.marketSpecificPromotion?'Select qualifying markets only. ':stateExample?'Published regional example; local rates may differ. ':'')+(o.publicTerms??e.publicTerms)));
 }
 export function priceHeadline(offers){
- const standard=offers.filter(o=>o.priceScope==='published-guide');
- const candidates=(standard.length?standard:offers).filter(o=>Number.isFinite(o.monthlyPrice)&&o.monthlyPrice>0);
- const best=candidates.reduce((a,o)=>!a||o.monthlyPrice<a.monthlyPrice?o:a,null);
+ const best=lowestAdvertisedOffer(offers);
  return best?{startingPrice:best.monthlyPrice,startingPriceScope:best.priceScope,startingPriceNote:best.priceNote}:{startingPrice:null,startingPriceScope:offers[0]?.priceScope??null,startingPriceNote:offers[0]?.priceNote??null};
 }
 export function guideCheckoutPlans(p){const e=finOfferEvidence[p.program];if(!e)throw Error('Missing FIN guide '+p.program);return [...e.plans,...(p.slug==='optimum'?optimumCable.plans:[])].map(o=>({name:o.name,speed:o.downloadMbps}));}
