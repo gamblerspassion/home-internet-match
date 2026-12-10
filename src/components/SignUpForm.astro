@@ -2032,7 +2032,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function buildReview() {
     const data = new FormData(form);
     const provName = (providerSelect.options[providerSelect.selectedIndex]?.text || '').split(' — ')[0];
-    const planName = (data.get('plan') as string) || 'Best Available';
+    const planName = (data.get('plan') as string) || 'Agent-assisted plan selection';
     const situation = (document.getElementById('su-need') as HTMLSelectElement).options[(document.getElementById('su-need') as HTMLSelectElement).selectedIndex]?.text || '';
     const firstName = (data.get('first_name') as string) || '';
     const lastName  = (data.get('last_name') as string) || '';
@@ -2352,7 +2352,7 @@ document.addEventListener('DOMContentLoaded', () => {
         state,
         zip,
         provider: providerSelect.value==='other'?'Other / Not sure yet':(providerSelect.options[providerSelect.selectedIndex]?.text||''),
-        plan: planSelect.value || '',
+        plan: providerSelect.value==='other'?'Agent-assisted plan selection':planSelect.value,
         provider_slug: providerSelect.value,
         listed_price: confirmedOffer?.price!=null?String(confirmedOffer.price):undefined,
         listed_speed: confirmedOffer ? (planSelect.options[planSelect.selectedIndex]?.dataset.speedLabel || (confirmedOffer.speed ? formatBandwidth(confirmedOffer.speed):'')):undefined,
