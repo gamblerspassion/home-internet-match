@@ -1,4 +1,5 @@
 ---
+import {buyingGuidance} from '@lib/him-provider-buying-guidance.mjs';
 import {providerArticleLinks} from '@lib/him-article-related.mjs';
 import HimNationalProviderEditorial from '@components/HimNationalProviderEditorial.astro';
 import {nationalDirectoryEnabled} from '@lib/him-national-directory-preview.mjs';
@@ -197,13 +198,14 @@ const useCases = {
   'basic': ['web browsing and email', 'social media', 'SD video streaming', 'online shopping', 'light video calls'],
 };
 
+const guidance=buyingGuidance(provider.slug);
 const faqs=[
 {question:'Is '+provider.name+' available in my area?',answer:provider.name+' reports service in '+market.zipCount.toLocaleString()+' ZIP areas across '+market.stateCounts.length+' states. Search your ZIP to explore plans for your home.'},
 {question:'How much does '+provider.name+' internet cost?',answer:'Advertised plans start at '+formatPrice(minPrice)+'/mo. '+market.startingPriceNote},
 {question:'What is '+provider.name+'’s fastest plan?',answer:'Advertised download tiers reach '+formatSpeed(maxSpeed)+'. Compare the plans below and select the tier that fits your household.'},
 {question:'Does '+provider.name+' require a contract?',answer:provider.contract+'. '+provider.contractTerms},
 {question:'Does '+provider.name+' have mobile bundle offers?',answer:provider.bundles.length?provider.bundles.map(b=>b.headline+': '+b.conditions).join(' '):'Compare the internet plans and any optional services available for your address.'},
-{question:'How do I choose a plan?',answer:'Compare download tiers, monthly cost and offer conditions. Select a plan to request service through our existing order form.'}
+guidance?{question:guidance.question,answer:guidance.answer}:{question:'How do I choose a plan?',answer:'Compare download tiers, monthly cost and offer conditions. Select a plan to request service through our existing order form.'}
 ];
 const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetmatch.com/'},{name:'Providers',url:'https://homeinternetmatch.com/providers'},{name:provider.name,url:'https://homeinternetmatch.com/provider/'+provider.slug}]),generateFAQSchema(faqs)];
 
@@ -494,6 +496,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
       </nav>
 
 
+      {guidance&&<section class="card contextual-shopping" style="margin-bottom:var(--space-xl);padding:var(--space-lg)"><h2>{guidance.title}</h2><p>{guidance.body}</p><a href="#provider-plans">Compare the available tiers →</a></section>}
       {nationalEditorial?<HimNationalProviderEditorial provider={provider} market={market} entry={entry} listedRange={listedRange} maxSpeed={maxSpeed} maxUpload={maxUpload} topCityLinks={topCityLinks} relatedComparisons={relatedComparisons}>{hasMap&&<CoverageMap preselect={providerTileSlug!} height="440px"/>}</HimNationalProviderEditorial>:<>
       <!-- Description -->
       <div class="reveal provider-editorial-lead" style="margin-bottom: var(--space-2xl);">
