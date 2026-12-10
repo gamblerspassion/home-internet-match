@@ -26,7 +26,7 @@ const priceWinner=null; // Entry rates can represent different speeds, markets a
 const uploadWinner=aMaxUpload!=null&&bMaxUpload!=null?(aMaxUpload>bMaxUpload?providerA:bMaxUpload>aMaxUpload?providerB:null):null;
 const sharedStates=c.sharedStates,year=2026;
 const zipExamples=comparisonZipExamples(c);
-const related=comparisonDirectory().filter(p=>p.path!==c.path);
+const related=comparisonDirectory().filter(p=>p.path!==c.path).sort((a,b)=>Number([providerA.name,providerB.name].some(n=>b.name.split(' vs. ').includes(n)))-Number([providerA.name,providerB.name].some(n=>a.name.split(' vs. ').includes(n))));
 const faqs=[
 {question:'Is '+providerA.name+' or '+providerB.name+' better?',answer:'Compare the actual connection types and plans at your address. '+(speedWinner?speedWinner.name+' advertises the higher maximum download tier. ':'Both list the same maximum download tier. ')+(priceWinner?priceWinner.name+' lists a lower advertised starting rate. ':'Compare the listed starting rates.')},
 {question:'Which provider advertises faster internet?',answer:providerA.name+' offers tiers up to '+formatSpeed(aMaxSpeed)+' and '+providerB.name+' offers tiers up to '+formatSpeed(bMaxSpeed)+'.'},
@@ -38,8 +38,8 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
 ---
 
 <Base
-  title={`${providerA.name} vs ${providerB.name} — Which Is Better? (${year})`}
-  description={`${providerA.name} vs ${providerB.name}: compare plans, speeds, advertised rates, contract terms and overlapping service areas.`}
+  title={`${providerA.name} vs ${providerB.name} — Compare Plans & Prices (${year})`}
+  description={`Choosing between ${providerA.name} and ${providerB.name}? Compare monthly prices, speeds at matching tiers and contract terms, then shop plans for your address.`}
   schema={schemas} marketProviders={c.providers}
 >
   <section class="section him-matchup-page" style={`padding-top:var(--space-xl);${providerBrandStyle(providerA.slug).replaceAll("--him-provider-","--him-a-")};${providerBrandStyle(providerB.slug).replaceAll("--him-provider-","--him-b-")}`}>
@@ -55,10 +55,11 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
           <span class="gradient-text">{providerA.name}</span> vs <span class="gradient-text">{providerB.name}</span>
         </h1>
         <p style="font-size: var(--text-lg); color: var(--text-secondary); max-width: 650px; margin-inline: auto;">
-          Compare monthly rates, speed tiers and plan terms side by side. Enter your ZIP to shop local options.
-        </p><SearchBar exactShopping={true} mode="zip" placeholder="Enter your ZIP code"/>
+          Compare plans at the same speed, see monthly prices and decide which provider is right for your home. Enter your ZIP to shop local offers.
+        </p><SearchBar exactShopping={true} mode="zip" placeholder="Enter your ZIP code" actionLabel="Search Plans"/>
       </div></div>
 
+      <p class="text-sm text-secondary">We may earn compensation on qualifying orders.</p>
       <!-- VS Cards -->
       {resultDesignEnabled(Astro.url.pathname)&&<h2 class="him-pair-stage-title">Choose your internet provider</h2>}
       <div class:list={["reveal","pair-offers","finish-pair-offers","him-fight-ring",!resultDesignEnabled(Astro.url.pathname)&&"grid grid-2"]} style={resultDesignEnabled(Astro.url.pathname)?"display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-flow:row!important;align-items:stretch!important;gap:12px!important;margin-bottom:var(--space-2xl)":"margin-bottom:var(--space-2xl);gap:var(--space-lg);"}>
@@ -78,7 +79,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
           <div class={resultDesignEnabled(Astro.url.pathname)?"him-duel-stats":"stats-bar"} style="margin-top: var(--space-lg);">
             <div class={resultDesignEnabled(Astro.url.pathname)?"him-duel-fact":"stat-item"}>
               <div class={resultDesignEnabled(Astro.url.pathname)?"him-duel-value":"stat-value"} style={speedWinner === providerA ? 'color:var(--brand-green)' : ''}>{formatSpeed(aMaxSpeed)}</div>
-              <div class={resultDesignEnabled(Astro.url.pathname)?"him-duel-label":"stat-label"}>Top listed download tier</div>
+              <div class={resultDesignEnabled(Astro.url.pathname)?"him-duel-label":"stat-label"}>Fastest advertised tier</div>
             </div>
             <div class={resultDesignEnabled(Astro.url.pathname)?"him-duel-fact":"stat-item"}>
               <div class={resultDesignEnabled(Astro.url.pathname)?"him-duel-value":"stat-value"} style={priceWinner === providerA ? 'color:var(--brand-green)' : ''}>{listedPrice(aMinPrice)}</div>
@@ -89,9 +90,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
             </div>
           </div>
           {providerA.isPartner && (
-            <a href={`/provider/${providerA.slug}/#provider-plans`} class="btn btn-cta" style="margin-top: var(--space-lg);">
-              View {providerA.name} plans
-            </a>
+            <>{entryA&&<a href="#get-connected" data-signup-provider={providerA.slug} data-signup-plan={entryA.name} class="btn btn-cta" style="margin-top: var(--space-lg);">Order Now</a>}<a href="#compare-all-plans" class="btn btn-secondary" style="margin-top:var(--space-sm);">View {providerA.name} plans</a></>
           )}
         </div>
 
@@ -111,7 +110,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
           <div class={resultDesignEnabled(Astro.url.pathname)?"him-duel-stats":"stats-bar"} style="margin-top: var(--space-lg);">
             <div class={resultDesignEnabled(Astro.url.pathname)?"him-duel-fact":"stat-item"}>
               <div class={resultDesignEnabled(Astro.url.pathname)?"him-duel-value":"stat-value"} style={speedWinner === providerB ? 'color:var(--brand-green)' : ''}>{formatSpeed(bMaxSpeed)}</div>
-              <div class={resultDesignEnabled(Astro.url.pathname)?"him-duel-label":"stat-label"}>Top listed download tier</div>
+              <div class={resultDesignEnabled(Astro.url.pathname)?"him-duel-label":"stat-label"}>Fastest advertised tier</div>
             </div>
             <div class={resultDesignEnabled(Astro.url.pathname)?"him-duel-fact":"stat-item"}>
               <div class={resultDesignEnabled(Astro.url.pathname)?"him-duel-value":"stat-value"} style={priceWinner === providerB ? 'color:var(--brand-green)' : ''}>{listedPrice(bMinPrice)}</div>
@@ -122,9 +121,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
             </div>
           </div>
           {providerB.isPartner && (
-            <a href={`/provider/${providerB.slug}/#provider-plans`} class="btn btn-cta" style="margin-top: var(--space-lg);">
-              View {providerB.name} plans
-            </a>
+            <>{entryB&&<a href="#get-connected" data-signup-provider={providerB.slug} data-signup-plan={entryB.name} class="btn btn-cta" style="margin-top: var(--space-lg);">Order Now</a>}<a href="#compare-all-plans" class="btn btn-secondary" style="margin-top:var(--space-sm);">View {providerB.name} plans</a></>
           )}
         </div>
       </div>
@@ -192,7 +189,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
         </div>
       </div>
 
-      <section class="reveal" style="margin-bottom:var(--space-3xl)"><h2>Compare plans at the same advertised download speed</h2><p>These are published fixed tiers, not measured performance. Rates may have different regional eligibility and billing terms. ZIP overlap below is not proof that both plans serve the same home.</p>{sharedTiers.length?<div style="overflow-x:auto"><table class="compare-table"><thead><tr><th scope="col">Download</th><th scope="col">{providerA.name}</th><th scope="col">{providerB.name}</th></tr></thead><tbody>{sharedTiers.map(row=><tr><th scope="row">{listedSpeed(row.speed)}</th>{[{p:providerA,plans:row.a},{p:providerB,plans:row.b}].map(({p,plans})=><td>{plans.map(plan=><div style="margin-bottom:12px"><strong>{plan.name} · {listedPrice(plan.promoPrice)}</strong>{plan.uploadSpeed!=null&&<p>{listedSpeed(plan.uploadSpeed)} upload</p>}<p class="text-sm">{priceScopeLabel(plan.priceScope)}. {plan.priceNote}</p><a href="#get-connected" data-signup-provider={p.slug} data-signup-plan={plan.name} class="btn btn-cta btn-sm">Request this plan</a></div>)}</td>)}</tr>)}</tbody></table></div>:<p>No identical fixed download tier is listed in both catalogs. Compare their complete plan lists below.</p>}</section>
+      <section class="reveal" style="margin-bottom:var(--space-3xl)"><h2>Compare plans at the same advertised download speed</h2><p>Shopping at the same speed makes it easier to compare prices. Review each plan's offer terms, equipment and upload speed before choosing.</p>{sharedTiers.length?<div style="overflow-x:auto"><table class="compare-table"><thead><tr><th scope="col">Download</th><th scope="col">{providerA.name}</th><th scope="col">{providerB.name}</th></tr></thead><tbody>{sharedTiers.map(row=><tr><th scope="row">{listedSpeed(row.speed)}</th>{[{p:providerA,plans:row.a},{p:providerB,plans:row.b}].map(({p,plans})=><td>{plans.map(plan=><div style="margin-bottom:12px"><strong>{plan.name} · {listedPrice(plan.promoPrice)}</strong>{plan.uploadSpeed!=null&&<p>{listedSpeed(plan.uploadSpeed)} upload</p>}<p class="text-sm">{priceScopeLabel(plan.priceScope)}. {plan.priceNote}</p><a href="#get-connected" data-signup-provider={p.slug} data-signup-plan={plan.name} class="btn btn-cta btn-sm">Order Now</a></div>)}</td>)}</tr>)}</tbody></table></div>:<p>No identical fixed download tier is listed in both catalogs. Compare their complete plan lists below.</p>}</section>
       <!-- Provider differences -->
       <div class="grid grid-2 reveal him-pair-characteristics" style="margin-bottom: var(--space-3xl); gap: var(--space-lg);">
         <div class="card" style="padding: var(--space-xl);">
@@ -231,7 +228,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
 
       <!-- Plans Side by Side -->
       <div class="reveal" style="margin-bottom: var(--space-3xl);">
-        <h2 style="margin-bottom: var(--space-xl);">Plans Comparison</h2>
+        <h2 id="compare-all-plans" style="margin-bottom: var(--space-xl);">Choose your internet plan</h2>
         <div class="grid grid-2 him-pair-plan-columns" style="gap: var(--space-xl);">
           <div>
             <h3 style="margin-bottom: var(--space-md);">{providerA.name} Plans</h3>
@@ -244,7 +241,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
                   </div>
                   <div style="text-align:right;">
                     <div style="font-weight:700;font-size:var(--text-lg);">{listedPrice(plan.promoPrice)}</div>
-                    <p class="text-sm">{priceScopeLabel(plan.priceScope)}. {plan.priceNote}</p>{plan.contract&&<p class="text-sm">{plan.contract}</p>}{plan.contractTerms&&<p class="text-sm">{plan.contractTerms}</p>}{plan.dataCap&&<p class="text-sm">Data: {plan.dataCap}</p>}<a class="btn btn-cta btn-sm" href="#get-connected" data-signup-provider={providerA.slug} data-signup-plan={plan.name}>Get this plan</a>
+                    <p class="text-sm">{priceScopeLabel(plan.priceScope)}. {plan.priceNote}</p>{plan.contract&&<p class="text-sm">{plan.contract}</p>}{plan.contractTerms&&<p class="text-sm">{plan.contractTerms}</p>}{plan.dataCap&&<p class="text-sm">Data: {plan.dataCap}</p>}<a class="btn btn-cta btn-sm" href="#get-connected" data-signup-provider={providerA.slug} data-signup-plan={plan.name}>Order Now</a>
                   </div>
                 </div>
               </div>
@@ -261,7 +258,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
                   </div>
                   <div style="text-align:right;">
                     <div style="font-weight:700;font-size:var(--text-lg);">{listedPrice(plan.promoPrice)}</div>
-                    <p class="text-sm">{priceScopeLabel(plan.priceScope)}. {plan.priceNote}</p>{plan.contract&&<p class="text-sm">{plan.contract}</p>}{plan.contractTerms&&<p class="text-sm">{plan.contractTerms}</p>}{plan.dataCap&&<p class="text-sm">Data: {plan.dataCap}</p>}<a class="btn btn-cta btn-sm" href="#get-connected" data-signup-provider={providerB.slug} data-signup-plan={plan.name}>Get this plan</a>
+                    <p class="text-sm">{priceScopeLabel(plan.priceScope)}. {plan.priceNote}</p>{plan.contract&&<p class="text-sm">{plan.contract}</p>}{plan.contractTerms&&<p class="text-sm">{plan.contractTerms}</p>}{plan.dataCap&&<p class="text-sm">Data: {plan.dataCap}</p>}<a class="btn btn-cta btn-sm" href="#get-connected" data-signup-provider={providerB.slug} data-signup-plan={plan.name}>Order Now</a>
                   </div>
                 </div>
               </div>
@@ -289,6 +286,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
       {zipExamples.length>0&&<section class="card" style="margin-bottom:var(--space-xl)"><h2>Compare plans in areas where both providers report service</h2><p>These example ZIPs have records for both brands. Plans and service at the same street address must still be confirmed.</p><div class="flex flex-wrap gap-sm">{zipExamples.map(z=><a class="btn btn-secondary btn-sm" href={z.href}>{z.name}, {z.state} · {z.zip}</a>)}</div><p><a href="/check-availability/">Check availability at your street address</a></p></section>}
       <NationalProviderEvidence providers={[{slug:providerA.slug,name:providerA.name},{slug:providerB.slug,name:providerB.name}]}/>
 
+      <section class="card" style="margin-bottom:var(--space-xl)"><h2>Switch without losing your connection</h2><p>Compare your current bill with the new plan, arrange installation and test your new connection before canceling your old service.</p><div class="flex flex-wrap gap-sm"><a class="btn btn-cta" href="/bill-analyzer/">Compare My Bill</a><a class="btn btn-secondary" href="/switch/">How to Switch Providers</a><a class="btn btn-secondary" href="/deals/">Shop New Customer Deals</a></div></section>
       <!-- Other Comparisons -->
       <div class="reveal" style="margin-bottom: var(--space-3xl);">
         <h2 style="margin-bottom: var(--space-xl);">More Provider Comparisons</h2>
