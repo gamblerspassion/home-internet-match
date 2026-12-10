@@ -22,7 +22,7 @@ Home Internet Match may earn compensation on qualifying orders; featured placeme
 | Fios 2 Gig | $90 | $1,080 |
 | Fios 5 Gig | $100 | $1,200 |
 
-These catalog rates, reviewed December 10, 2026, reflect applicable discounts and market eligibility. The listed rates include a $10 AutoPay and paperless billing discount; mobile bundle and regional conditions may also affect pricing. The annual subtotals assume 12 months at the listed rate, not a guarantee. Equipment and other charges may apply. Confirm that the exact plan and price are offered at your address.
+These rates reflect applicable discounts and market eligibility. The listed rates include a $10 AutoPay and paperless billing discount; mobile bundle and regional conditions may also affect pricing. The annual subtotals assume 12 months at the listed rate, not a guarantee. Equipment and other charges may apply. Confirm that the exact plan and price are offered at your address.
 
 ## When is the higher Fios tier worthwhile?
 
@@ -34,9 +34,9 @@ The jump from 1 Gig to 2 Gig is $10 per month at the listed prices. But a faster
 
 ## Look for eligible service credits
 
-Our November 5 partner guide describes two months of service credits for qualifying new Fios accounts, applied to bills three and four after the first bill is paid and account requirements are met. Eligibility is limited and credits exclude taxes, fees and optional equipment. Verify the current offer in your order rather than subtracting credits from the listed plan price automatically.
+Verizon offers two months of service credits for qualifying new Fios accounts, applied to bills three and four after the first bill is paid and account requirements are met. Eligibility is limited and credits exclude taxes, fees and optional equipment. Verify the current offer in your order rather than subtracting credits from the listed plan price automatically.
 
-The guide also describes three-year price guarantees on eligible 300/500 Mbps tiers and five-year guarantees on qualifying gigabit and higher tiers. Confirm the guarantee that actually applies.
+Verizon also offers three-year price guarantees on eligible 300/500 Mbps tiers and five-year guarantees on qualifying gigabit and higher tiers. Confirm the guarantee that actually applies.
 
 ## Before installation
 
