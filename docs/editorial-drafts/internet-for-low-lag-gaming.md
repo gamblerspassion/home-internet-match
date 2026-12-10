@@ -1,6 +1,6 @@
 ---
-title: "Gaming Internet: Compare Fiber Plans for Lower-Lag Play"
-description: "Shop internet for gaming and compare latency, upload performance and download tiers for your household."
+title: "Is Gigabit Worth It for Gaming? Test Lag Before You Upgrade"
+description: "Separate slow game downloads from high latency, compare the time saved by faster tiers, and test your connection before choosing a new plan."
 date: 2026-12-10
 author: "Home Internet Match Team"
 category: "guides"
