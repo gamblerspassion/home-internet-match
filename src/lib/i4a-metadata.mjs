@@ -9,6 +9,7 @@ import {historicalEditorialGuide} from './historical-editorial-guides.mjs';
 import {historicalLocationGuide} from './historical-location-guides.mjs';
 import {getSeoDisposition,normalizePath} from './seo-publication.mjs';
 import {editorialMigrationActive,readSuccessorMetadata} from './him-article-migration.mjs';
+import {reviewedCommercialMetadata} from './him-reviewed-commerce.mjs';
 import {supplementalOffers} from './supplemental-catalog.mjs';
 import {getSupplementalMarket} from './supplemental-market.mjs';
 import {metroNetLegacyPlans} from './metronet-legacy.mjs';
@@ -94,7 +95,7 @@ function localMeta(f,place,rows,{provider,zip,area}={}){
 function providerMeta(p,deals=false){const h=strongest([p],{single:true});const base=`${p.name}${/internet|fiber|fios|starlink/i.test(p.name)?'':' Internet'}${deals?' Deals':''}`;
  const speeds=p.offers.filter(paired).map(o=>o.downloadMbps);const max=speeds.length?Math.max(...speeds):null;const typical=p.offers.find(o=>o.speedEvidence)?.speedEvidence;const typicalText=typical?.kind==='typical-range'?`Typical download ${typical.minMbps}–${typical.maxMbps} Mbps.`:typical?.kind==='typical-up-to'?`Typical download up to ${typical.maxMbps}+ Mbps.`:null;
  const d=desc(`${deals?'Shop deals from':'Compare'} ${p.name}${deals?'':' plans'}.`,planSentence(h.pick||h.entry),max?`Speeds up to ${speed(max)}.`:typicalText,deals?'See plan terms and shop offers.':'See plans, prices and coverage.');return meta(withHook(base,h.text),d);}
-function comparisonMeta(names,path){return meta(`${names.join(' vs. ')} — Who Gives You More?`,`Compare ${names.join(' and ')} prices, speeds and connection options. See the differences before choosing your next internet plan.`);}
+function comparisonMeta(names,path){return meta(`${names.join(' vs. ')} — Compare Plans & Prices`,`Compare ${names.join(' and ')} prices, speeds and connection options. See the differences before choosing your next internet plan.`);}
 const nationalOffers=offerRows(wired), low=nationalOffers[0], gig=nationalOffers.find(o=>o.technology==='fiber'&&o.downloadMbps===1000), max=Math.max(...nationalOffers.map(o=>o.downloadMbps||0));
 const noContract=offerRows(wired.filter(p=>/no annual contract/i.test(p.contract||'')))[0];
 Object.assign(staticPages,{
@@ -133,6 +134,14 @@ Object.assign(staticPages,{
  '/internet-types/5g':['5G Home Internet — Cut the Cord on Cable','Compare fixed wireless home internet, typical speed ranges, monthly rates and equipment. Find a wireless alternative.'],
  '/internet-types/satellite':['Satellite Internet — Get Connected Beyond Cable','Explore satellite internet for homes with limited wired options. Compare speeds, plan rates and equipment considerations.'],
  '/internet-types/fixed-wireless':['Fixed Wireless Internet — Another Way to Get Online','Learn how fixed wireless connects your home and compare published plans, speeds and costs with wired alternatives.']
+});
+Object.assign(staticPages,reviewedCommercialMetadata,{
+ '/deals':['Internet Deals Near You — Shop New Customer Offers','Compare eligible new-customer internet deals, monthly plan prices and promotions. Shop fiber, cable, 5G and satellite offers in your ZIP.'],
+ '/compare':['Compare Internet Providers — Plans, Prices & Speeds','Compare home internet providers at matching speed tiers. Review advertised rates and plan terms, then choose an option for your address.'],
+ '/wireless-internet':['Wireless Internet Plans — Shop 5G & Satellite','Compare Viasat, T-Mobile Home Internet, AT&T Internet Air and Starlink. Shop monthly prices, equipment, speeds and service terms.'],
+ '/movers':['Moving? Shop Internet for Your New Address','Compare fiber, cable, 5G and satellite plans for your new home. Choose a provider and request your preferred installation date.'],
+ '/cheap-internet':[`Cheap Internet Under $50 — Plans From ${dollars(low.monthlyPrice)}`,'Compare home internet offers at $50 or less in qualifying markets. Shop advertised speeds, monthly rates and equipment terms by ZIP.'],
+ '/resources':['Internet Buying Resources — Compare, Save & Switch','Use plan comparisons, bill analysis, speed tests and installation guides to choose the right internet plan for your home.']
 });
 // Keep inherited title mappings intact; independent articles supply their own titles.
 if(editorialMigrationActive){for(const p of readSuccessorMetadata())blog.set(p.path,meta(p.title,p.description));}
