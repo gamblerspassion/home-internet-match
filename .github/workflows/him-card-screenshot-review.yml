@@ -1,0 +1,38 @@
+name: HIM actual provider-card screenshots
+on:
+  push:
+    branches: [him-result-design-2026-12-09]
+    paths: ['.github/workflows/him-card-screenshot-review.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  screenshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      HIM_RESULT_DESIGN_PREVIEW: 'true'
+      HIM_RELEASE_AUTHORIZED: 'false'
+      HIM_ORDER_SUBMISSION_ENABLED: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run prebuild
+      - run: npm install --no-save --package-lock=false --no-audit --no-fund playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Render real Astro routes, no production build or deploy
+        run: |
+          mkdir -p evidence/card-review
+          ./node_modules/.bin/astro dev --host 127.0.0.1 --port 4173 > evidence/card-review/server.log 2>&1 &
+          for i in $(seq 1 60); do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 2; done
+          node qa/him-card-screenshot-review.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: him-actual-card-screenshots
+          path: evidence/card-review/
+          retention-days: 7
