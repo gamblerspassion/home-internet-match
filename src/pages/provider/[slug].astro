@@ -425,7 +425,7 @@ const schemas=[generateBreadcrumbSchema([{name:'Home',url:'https://homeinternetm
       <!-- Plans -->
       <div id="provider-plans" class="reveal" style="margin-bottom: var(--space-3xl);">
         <h2 style="margin-bottom: var(--space-xl);">{provider.name} Internet Plans</h2>
-        {provider.slug==='tmobile-fiber'&&<p style="margin-bottom:var(--space-md)">Looking for MetroNet? <a href="/provider/metronet/" style="color:var(--brand-blue);font-weight:700">Compare the legacy MetroNet plan lineup.</a></p>}
+        {provider.slug==='tmobile-fiber'&&<p class="him-legacy-plan-link" style="margin-bottom:var(--space-md)">Looking for MetroNet? <a href="/provider/metronet/" style="color:var(--brand-blue);font-weight:700">Compare the legacy MetroNet plan lineup.</a></p>}
         <div class="grid grid-3 provider-plan-lineup">
           {provider.plans.map((plan, i) => (
             <div class={`plan-card brand-plan-card `}>

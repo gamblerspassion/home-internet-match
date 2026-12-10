@@ -158,7 +158,10 @@ const schemas = schema
     const stickyCta = document.querySelector('.sticky-cta');
     if (stickyCta) {
       const updateSticky = () => {
-        const visible = (window.scrollY > 400 || Boolean(document.getElementById('ps-root')?.dataset.selectedZip)) && !document.getElementById('signup-modal')?.classList.contains('open');
+        const selectedZip = Boolean(document.getElementById('ps-root')?.dataset.selectedZip);
+        const redesignedResults = document.body.dataset.himResultDesign==='candidate' && Boolean(document.querySelector('#ps-results .him-match-stage'));
+        // Do not cover the first visible shopping cards merely because ZIP lookup finished.
+        const visible = (window.scrollY > 400 || (selectedZip && !redesignedResults)) && !document.getElementById('signup-modal')?.classList.contains('open');
         stickyCta.classList.toggle('visible', visible);
         document.body.classList.toggle('has-sticky-shopping-bar', visible);
       };
