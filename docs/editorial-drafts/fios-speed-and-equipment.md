@@ -42,4 +42,24 @@ Verizon also offers three-year price guarantees on eligible 300/500 Mbps tiers a
 
 Confirm Fios fiber availability for the exact address, whether an optical network terminal is already installed and what equipment you will receive. Ask about any installation fee and monthly equipment charges. Fios is not the same product as Verizon 5G Home Internet.
 
+## Understand why a discounted entry tier may be the better value
+
+The listed Fios 300 rate is subject to qualifying discounts and market conditions. Compare the actual 300 and 500 Mbps quotes before treating the $35 monthly difference in the table as available at your address. A household that receives a different entry-tier price may find a different upgrade premium.
+
+For example, if the actual 300 Mbps quote were $45 instead of $30 and the 500 Mbps quote remained $65, the difference would be $20 per month or $240 per year. The calculation is hypothetical and does not establish that either quote is available. Ask whether payment method, mobile service or a regional offer determines each rate.
+
+## Compare the installation and existing equipment
+
+A home previously connected to Fios may have an optical network terminal already installed. Ask whether it is compatible with the new service and whether the router must be replaced for the selected tier. A home receiving Fios for the first time may need a technician to establish the fiber connection and equipment location.
+
+For multi-gigabit service, confirm which Ethernet ports can deliver the selected speed and whether your devices have compatible adapters. A household with several active devices can share the connection, but a single 1 Gbps network port cannot use the full capacity of a 2 Gig or 5 Gig tier.
+
+## Compare a price guarantee with actual promotional savings
+
+A price guarantee and a bill credit solve different purchasing questions. The former concerns the eligible rate over a specified period; the latter reduces qualifying charges on particular bills. Review the terms for each, including what happens if you change plans or payment methods. Do not assume the guarantee covers every fee or optional service.
+
+For an illustrative $65 service rate, two full service credits would reduce the twelve-month service subtotal from $780 to $650 if all conditions were satisfied. The example is not a confirmation of eligibility. Compare your written quote with a competing fiber or cable offer using the [bill analyzer](/bill-analyzer/).
+
+If you are considering Fios as a replacement for Spectrum or another cable network, confirm address-level eligibility and arrange activation before ending the old service. See our [fiber shopping guide](/internet-types/fiber/) and [provider comparisons](/compare/).
+
 [Select a Verizon Fios plan](/provider/verizon-fios/) or [compare service options near your home](/check-availability/).
