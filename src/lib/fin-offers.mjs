@@ -4,7 +4,14 @@ import {resolve} from 'node:path';
 const source=JSON.parse(readFileSync(resolve(process.cwd(),'src/data/commercial/fin-wired-offer-evidence.json'),'utf8'));
 const approved=JSON.parse(readFileSync(resolve(process.cwd(),'src/data/commercial/partner-approved-offers.json'),'utf8'));
 import {refreshPartnerEvidence} from './partner-promotion-refresh.mjs';
-export const finOfferEvidence=refreshPartnerEvidence({...source.programs,...approved.programs});
+// The October 26 approved schedule controls overlapping tiers. The separately researched
+// November 23 Brightspeed 200 Mbps select-market tier must not be erased by a whole-program override.
+// Source: Drive FIN_BRIGHTSPEED_INTERNET4ALL_PRICE_RECONCILIATION_445PASS_2026-11-23/READ_FIRST.md.
+const brightSource=source.programs.brightspeed,brightApproved=approved.programs.brightspeed;
+const bright200=brightSource.plans.find(p=>p.downloadMbps===200&&p.marketSpecificPromotion===true);
+if(!bright200||bright200.monthlyUsd!==29.99)throw Error('Brightspeed documented 200 Mbps offer is missing or requires reconciliation');
+const brightspeed={...brightApproved,plans:[bright200,...brightApproved.plans.filter(p=>p.downloadMbps!==200)],promotions:[...brightApproved.promotions,...brightSource.promotions.filter(p=>!brightApproved.promotions.some(q=>q.headline===p.headline))],marketPromotionReferences:brightSource.marketPromotionReferences};
+export const finOfferEvidence=refreshPartnerEvidence({...source.programs,...approved.programs,brightspeed});
 const optimumCable=JSON.parse(readFileSync(resolve(process.cwd(),'src/data/commercial/optimum-cable-offers.json'),'utf8'));
 const publicRecord=r=>({headline:r.headline,conditions:r.conditions});
 export function programEvidence(program){
