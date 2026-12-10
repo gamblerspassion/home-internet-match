@@ -19,7 +19,7 @@ import { generateBreadcrumbSchema } from '@lib/utils';
       <div class="tool-workspace bill-workspace"><div class="tool-intro bill-intro"><h1>Compare your internet bill</h1><p>Enter your current bill and speed to find plans that could give you the same speed or faster for less each month.</p><div class="rebuild-tool-feature"><span class="rebuild-kicker">Your bill, in perspective</span><strong>Monthly cost <span>↔</span> Local offers</strong></div><div class="tool-explain"><strong>What you'll compare</strong><span>Monthly cost and advertised speed</span><span>Local offers and plan conditions</span><span>Potential monthly savings</span></div></div>
       <!-- Analyzer Form -->
       <div id="bill-form" class="card reveal tool-form">
-        <h3 style="margin-bottom:var(--space-lg);">Your Current Internet Plan</h3>
+        <h3 style="margin-bottom:var(--space-lg);">Enter your existing service details</h3>
         <div class="grid grid-2" style="display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:var(--space-md);">
           <div>
             <label class="form-label" for="current-provider">Current Provider</label>
@@ -229,7 +229,7 @@ import {lookupZip} from "@lib/client/static-market.mjs";
     }
 
     html += `
-      ${contract === 'yes' ? '<div class="card" style="margin-top:var(--space-lg);background:rgba(245,158,11,0.08);border-left:3px solid #f59e0b;"><p style="font-size:var(--text-sm);"><strong>You mentioned you\'re under contract.</strong> Check your early termination fee. Some new providers will buy out your contract — ask when you call.</p></div>' : ''}
+      ${contract === 'yes' ? '<div class="card" style="margin-top:var(--space-lg);background:rgba(245,158,11,0.08);border-left:3px solid #f59e0b;"><p style="font-size:var(--text-sm);"><strong>You mentioned you\'re under contract.</strong> Include any applicable termination charge in your switching calculation. Confirm the terms of a replacement offer before counting on a credit.</p></div>' : ''}
       <div class="text-center" style="margin-top:var(--space-xl);">
         <button id="analyze-again" class="btn btn-secondary">↩ Analyze Another Bill</button>
       </div>
