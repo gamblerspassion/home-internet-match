@@ -17,7 +17,7 @@ export function guideOffers(p,mask,rule=0,state=''){
  const fiber=Boolean(mask&1),cable=Boolean(mask&2);
  if(!fiber&&!cable)return [];
  const contract=programEvidence(p.program);
- const create=(plan,technology,scope,note)=>({name:plan.name,downloadMbps:plan.downloadMbps,technology,monthlyPrice:plan.monthlyUsd,priceScope:scope,priceNote:note,contract:contract.contract,contractTerms:contract.contractTerms,features:[contract.contract],checkout:{provider:p.slug,plan:plan.name}});
+ const create=(plan,technology,scope,note)=>({name:plan.name,downloadMbps:plan.downloadMbps,technology,monthlyPrice:plan.monthlyUsd,priceScope:scope,priceNote:note,contract:contract.contract,contractTerms:contract.contractTerms,features:[contract.contract,...(plan.features??[])],checkout:{provider:p.slug,plan:plan.name}});
  // The imported cable promotion is not in the approved October schedule.
  // Preserve the cable request option without advertising an unapproved rate.
  if(p.slug==='optimum'&&!fiber&&cable){
@@ -25,8 +25,8 @@ export function guideOffers(p,mask,rule=0,state=''){
  }
  if(!mixed&&!fiber)return [];
  const stateExample=e.states.length>0&&state&&!e.states.includes(state);
- return e.plans.map(o=>create(o,mixed?null:'fiber',o.marketSpecificPromotion?'select-market':stateExample?'regional-example':'published-guide',
-  (o.marketSpecificPromotion?'Select qualifying markets only. ':stateExample?'Published regional example; local rates may differ. ':'')+e.publicTerms));
+ return e.plans.filter(o=>!state||!o.eligibleStates||o.eligibleStates.includes(state)).map(o=>create(o,mixed?null:'fiber',o.marketSpecificPromotion?'select-market':stateExample?'regional-example':'published-guide',
+  (o.marketSpecificPromotion?'Select qualifying markets only. ':stateExample?'Published regional example; local rates may differ. ':'')+(o.publicTerms??e.publicTerms)));
 }
 export function priceHeadline(offers){
  const standard=offers.filter(o=>o.priceScope==='published-guide');
