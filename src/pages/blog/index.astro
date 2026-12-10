@@ -62,7 +62,7 @@ const schemas = [
           {categories.map(cat => {
             const count = posts.filter(p => p.data.category === cat.slug).length;
             return count > 0 ? (
-              <a href={`/blog/category/${cat.slug}`} class="tag" style="text-decoration:none;">
+              <a href={`/blog/category/${cat.slug}/`} class="tag" style="text-decoration:none;">
                 {cat.label} ({count})
               </a>
             ) : null;
@@ -76,7 +76,7 @@ const schemas = [
           <h2 style="margin-bottom: var(--space-xl);">Featured Articles</h2>
           <div class="grid grid-2 rebuild-featured" style="gap: var(--space-lg);">
             {featuredPosts.map(post => (
-              <a href={`/blog/${post.slug}`} class="card" style="padding: var(--space-xl); text-decoration: none; display: flex; flex-direction: column;">
+              <a href={`/blog/${post.slug}/`} class="card" style="padding: var(--space-xl); text-decoration: none; display: flex; flex-direction: column;">
                 <div class="badge badge-blue" style="align-self: flex-start; margin-bottom: var(--space-md);">Featured</div>
                 <h3 style="color: var(--text-primary); margin-bottom: var(--space-sm); font-size: var(--text-xl);">{post.data.title}</h3>
                 <p style="color: var(--text-secondary); font-size: var(--text-sm); flex: 1;">{post.data.description}</p>
@@ -92,12 +92,12 @@ const schemas = [
         </div>
       )}
 
-      <!-- All Posts -->
+      <!-- Remaining Posts -->
       <div class="reveal" style="margin-bottom: var(--space-3xl);">
-        <h2 style="margin-bottom: var(--space-xl);">All Articles</h2>
+        <h2 style="margin-bottom: var(--space-xl);">More Buying Guides</h2>
         <div class="rebuild-article-list" style="display: flex; flex-direction: column; gap: var(--space-md);">
           {recentPosts.map(post => (
-            <a href={`/blog/${post.slug}`} class="card" style="padding: var(--space-lg); text-decoration: none; display: flex; align-items: center; gap: var(--space-lg);">
+            <a href={`/blog/${post.slug}/`} class="card" style="padding: var(--space-lg); text-decoration: none; display: flex; align-items: center; gap: var(--space-lg);">
               <div style="flex: 1; min-width: 0;">
                 <h3 style="color: var(--text-primary); margin-bottom: var(--space-xs); font-size: var(--text-lg);">{post.data.title}</h3>
                 <p style="color: var(--text-secondary); font-size: var(--text-sm); margin-bottom: var(--space-sm);">{post.data.description}</p>
