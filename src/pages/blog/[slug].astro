@@ -3,7 +3,8 @@ import Base from '@layouts/Base.astro';
 import Breadcrumb from '@components/Breadcrumb.astro';
 import StickyCallBar from '@components/StickyCallBar.astro';
 import {getEditorialPosts} from '@lib/him-article-collection';
-import {localArticleRedirects} from '@lib/him-article-migration.mjs';
+import {localArticleRedirects,editorialMigrationActive} from '@lib/him-article-migration.mjs';
+import {relatedArticleSlugs} from '@lib/him-article-related.mjs';
 import {articleShoppingTargets} from '@lib/him-editorial-shopping.mjs';
 import {getSeoDisposition} from '@lib/seo-publication.mjs';
 import { generateBreadcrumbSchema, generateFAQSchema } from '@lib/utils';
@@ -33,9 +34,10 @@ function formatDate(date: Date): string {
 // FAQ schema: use post-specific FAQs if defined, otherwise generate contextual defaults
 const blogFaqs = post.data.faqs ?? [];
 
+const relatedSlugs=editorialMigrationActive?(relatedArticleSlugs[post.slug as keyof typeof relatedArticleSlugs]??[]):[];
 const allPosts = (await getEditorialPosts())
   .filter(p => !p.data.draft && p.slug !== post.slug)
-  .sort((a,b)=>{const relevance=(p:any)=>3*Number(p.data.category===post.data.category)+p.data.tags.filter((tag:string)=>post.data.tags.some((t:string)=>t.toLowerCase()===tag.toLowerCase())).length;return relevance(b)-relevance(a)||(b.data.updated??b.data.date).valueOf()-(a.data.updated??a.data.date).valueOf();})
+  .sort((a,b)=>{const relevance=(p:any)=>3*Number(p.data.category===post.data.category)+p.data.tags.filter((tag:string)=>post.data.tags.some((t:string)=>t.toLowerCase()===tag.toLowerCase())).length;const order=(s:string)=>relatedSlugs.includes(s)?relatedSlugs.indexOf(s):Infinity;return (relatedSlugs.length?(order(a.slug)-order(b.slug)||0):0)||relevance(b)-relevance(a)||(b.data.updated??b.data.date).valueOf()-(a.data.updated??a.data.date).valueOf();})
   .slice(0, 3);
 
 const schemas = [
@@ -126,7 +128,7 @@ const schemas = [
           <h2 style="margin-bottom: var(--space-xl);">Related buying guides</h2>
           <div class="grid grid-3 finish-related-articles" style="gap: var(--space-lg);">
             {allPosts.map(related => (
-              <a href={`/blog/${related.slug}`} class="card" style="padding: var(--space-lg); text-decoration: none;">
+              <a href={`/blog/${related.slug}/`} class="card" style="padding: var(--space-lg); text-decoration: none;">
                 <h4 style="color: var(--text-primary); margin-bottom: var(--space-xs);">{related.data.title}</h4>
                 <p style="font-size: var(--text-sm); color: var(--text-secondary);">{related.data.description}</p>
                 <span style="display:block;margin-top:var(--space-sm);font-size:var(--text-xs);color:var(--text-tertiary);">{formatDate(related.data.date)}</span>
