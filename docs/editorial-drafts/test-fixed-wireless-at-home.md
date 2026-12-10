@@ -1,6 +1,6 @@
 ---
-title: "Can Fixed Wireless Replace Your Cable Internet?"
-description: "Compare fixed wireless service with cable using an address check, evening speed tests, gateway placement and total monthly cost."
+title: "Before Dropping Cable: Test 5G Home Internet in Five Steps"
+description: "Test fixed wireless at your home during busy hours, compare gateway placement and actual monthly costs, and decide whether to replace cable."
 date: 2026-12-09
 author: "Home Internet Match Team"
 category: "technology"
