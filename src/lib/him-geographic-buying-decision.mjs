@@ -5,7 +5,8 @@ const area=n=>n===1?'ZIP area':'ZIP areas';
 const names=rows=>[...new Set(rows.map(p=>p.name).filter(Boolean))].join(', ');
 export function geographicBuyingDecision({family,zips,zipRows,providerName=null}){
  const total=zips.length,postalSet=new Set(zips);
- if(!total||postalSet.size!==total||zipRows.length!==total||new Set(zipRows.map(r=>r.zip)).size!==total||zipRows.some(r=>!postalSet.has(r.zip)))throw Error('Invalid local buying scope');
+ if(postalSet.size!==total||zipRows.length!==total||new Set(zipRows.map(r=>r.zip)).size!==total||zipRows.some(r=>!postalSet.has(r.zip)))throw Error('Invalid local buying scope');
+ if(!total)return {kind:'no-postal-scope',heading:'Start with your service address',text:'Enter the postal code for your home to compare reported networks and available plan options.',zip:null};
  const ranked=[...zipRows].sort((a,b)=>b.providers.length-a.providers.length||a.zip.localeCompare(b.zip));
  const positive=ranked.filter(r=>r.providers.length>0),multiple=positive.filter(r=>r.providers.length>1);
  const fiber=positive.filter(r=>r.providers.some(p=>p.fiber)),cable=positive.filter(r=>r.providers.some(p=>p.cable));
@@ -15,7 +16,7 @@ export function geographicBuyingDecision({family,zips,zipRows,providerName=null}
   if(!sample)return {kind:'provider-unmatched',heading:'Check the service address first',text:'No matching wired partner observation appears within the associated postal scope. Confirm the provider’s exact-address eligibility before choosing a plan.',zip:null};
   return {kind:'provider-footprint',heading:'Where to check '+providerName+' first',text:providerName+' has partner service observations in '+fmt(positive.length)+' of '+fmt(total)+' associated '+area(total)+'. '+label(sample.zip)+' is one of the reported areas.'+(positive.length<total?' Other associated postal areas have no matching partner observation in this inventory.':'')+' Use your own service ZIP and street address; a report does not establish service at every home.',zip:sample.zip};
  }
- if(!positive.length)return {kind:'no-wired-report',heading:'Check other connection options',text:'None of the '+fmt(total)+' associated '+area(total)+' has a matching wired partner observation in this inventory. This does not mean wired service is unavailable. Check your address and compare any wireless or satellite options shown.',zip:total===1?zips[0]:null};
+ if(!positive.length)return {kind:'no-wired-report',heading:'Check other connection options',text:(total===1?'This ZIP area has no matching wired partner observation in this inventory.':'None of the '+fmt(total)+' associated ZIP areas has a matching wired partner observation in this inventory.')+' This does not mean wired service is unavailable. Check your address and compare any wireless or satellite options shown.',zip:total===1?zips[0]:null};
  const sample=both[0]??multiple[0]??fiber[0]??cable[0]??positive[0];
  const low=ranked.at(-1);
  if(total>1&&ranked[0].providers.length!==low.providers.length){
