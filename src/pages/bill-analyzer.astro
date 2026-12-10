@@ -4,10 +4,8 @@ import CommerceGraphic from "@components/CommerceGraphic.astro";
 import Base from '@layouts/Base.astro';
 import Breadcrumb from '@components/Breadcrumb.astro';
 import StickyCallBar from '@components/StickyCallBar.astro';
-import { getPartnerProviders, formatSpeed, formatPrice } from '@lib/providers';
 import { generateBreadcrumbSchema } from '@lib/utils';
 
-const partners = getPartnerProviders();
 ---
 <Base
   title="Internet Bill Analyzer — Find a Lower Monthly Rate"
@@ -20,7 +18,7 @@ const partners = getPartnerProviders();
 
       <div class="tool-workspace bill-workspace"><div class="tool-intro bill-intro"><h1>Compare your internet bill</h1><p>Enter your current bill and speed to find plans that could give you the same speed or faster for less each month.</p><div class="rebuild-tool-feature"><span class="rebuild-kicker">Your bill, in perspective</span><strong>Monthly cost <span>↔</span> Local offers</strong></div><div class="tool-explain"><strong>What you'll compare</strong><span>Monthly cost and advertised speed</span><span>Local offers and plan conditions</span><span>Potential monthly savings</span></div></div>
       <!-- Analyzer Form -->
-      <div id="bill-form" data-partners={JSON.stringify(partners.map(p=>({name:p.name,slug:p.slug,logo:p.logo,plans:p.plans})))} class="card reveal tool-form">
+      <div id="bill-form" class="card reveal tool-form">
         <h3 style="margin-bottom:var(--space-lg);">Your Current Internet Plan</h3>
         <div class="grid grid-2" style="display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:var(--space-md);">
           <div>
@@ -93,7 +91,6 @@ import {lookupZip} from "@lib/client/static-market.mjs";
 
   if (!providerEl || !speedEl || !priceEl || !zipEl || !analyzeBtn || !billFormEl || !resultsEl) return;
 
-  const partners=JSON.parse(billFormEl.dataset.partners||'[]');
   let contract = 'unsure';
 
   zipEl.addEventListener('input', () => {
@@ -131,7 +128,7 @@ import {lookupZip} from "@lib/client/static-market.mjs";
       return;
     }
 
-    if (zip && !/^\d{5}$/.test(zip)) {
+    if (!/^\d{5}$/.test(zip)) {
       alert('Please enter a valid 5-digit ZIP code.');
       zipEl.focus();
       return;
@@ -150,8 +147,8 @@ import {lookupZip} from "@lib/client/static-market.mjs";
   async function analyze(currentProvider, speed, price, zip, contract) {
     // Cost per Mbps
     const costPerMbps = price / speed;
-    let candidates=partners;
-    if(zip){try{const market=await lookupZip(zip);if(!market){alert('Please check your ZIP code and try again.');return;}candidates=market.providers.map(p=>({name:p.name,slug:p.slug,logo:p.logo,plans:p.offers.map(o=>({name:o.name,speed:o.downloadMbps,promoPrice:o.monthlyPrice,priceNote:o.priceNote}))}));}catch{alert('Could not load local offers. Please try again.');return;}}
+    let candidates=[];
+    try{const market=await lookupZip(zip);if(!market){alert('Please check your ZIP code and try again.');return;}candidates=market.providers.map(p=>({name:p.name,slug:p.slug,logo:p.logo,plans:p.offers.filter(o=>!o.speedEvidence).map(o=>({name:o.name,speed:o.downloadMbps,promoPrice:o.monthlyPrice,priceNote:o.priceNote}))}));}catch{alert('Could not load local offers. Please try again.');return;}
     const comparable=candidates.flatMap(p=>p.plans).filter(o=>Number.isFinite(o.promoPrice)&&o.promoPrice>0&&Number.isFinite(o.speed)&&o.speed>=speed);
     const avgCostPerMbps=comparable.length?comparable.reduce((a,o)=>a+o.promoPrice/o.speed,0)/comparable.length:0;
     
@@ -177,21 +174,8 @@ import {lookupZip} from "@lib/client/static-market.mjs";
     });
     betterDeals.sort((a, b) => b.savings - a.savings);
 
-    // Calculate verdict
-    let verdict, verdictColor;
-    if(!avgCostPerMbps){verdict='Compare your internet options';verdictColor='var(--brand-blue)';}else if (costPerMbps > avgCostPerMbps * 2) {
-      verdict = 'Above listed comparable rates';
-      verdictColor = 'var(--brand-red)';
-    } else if (costPerMbps > avgCostPerMbps * 1.3) {
-      verdict = 'Above listed comparable rates';
-      verdictColor = '#f59e0b';
-    } else if (costPerMbps > avgCostPerMbps * 0.8) {
-      verdict = 'Similar cost per Mbps';
-      verdictColor = 'var(--brand-blue-light)';
-    } else {
-      verdict = 'Below listed comparable rates';
-      verdictColor = 'var(--brand-green)';
-    }
+    // A cost-per-Mbps statistic is not evidence that a customer is overpaying.
+    const verdict=betterDeals.length?'Lower advertised service rates found':comparable.length?'No lower comparable advertised rate found':'Compare your internet options';
 
     const topDeal = betterDeals[0];
     const maxSave = topDeal ? topDeal.savings : 0;
@@ -200,7 +184,7 @@ import {lookupZip} from "@lib/client/static-market.mjs";
       <section class="finish-result-summary result-analysis" aria-label="Your bill analysis">
         <div class="result-lead">
           <span class="result-kicker"><span class="result-dot" aria-hidden="true"></span> YOUR BILL ANALYSIS</span>
-          ${maxSave > 0 ? `<div class="result-speed-line"><svg class="result-symbol" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M10 14v40h44" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".4"/><path d="m16 23 14 12 10-8 13 15m0 0H42m11 0V31" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h2 class="result-number">$${maxSave.toFixed(2)}<span>/mo</span></h2></div><div class="result-caption"><strong>Potential monthly savings</strong><p>Compare equipment fees and promotion terms</p></div>` : `<h2 class="result-verdict">${verdict}</h2><div class="result-caption"><p>Compare your current bill with advertised rates.</p></div>`}
+          ${maxSave > 0 ? `<div class="result-speed-line"><svg class="result-symbol" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M10 14v40h44" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".4"/><path d="m16 23 14 12 10-8 13 15m0 0H42m11 0V31" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h2 class="result-number">$${maxSave.toFixed(2)}<span>/mo</span></h2></div><div class="result-caption"><strong>Difference from your current bill</strong><p>Advertised service rate before additional charges</p></div>` : `<h2 class="result-verdict">${verdict}</h2><div class="result-caption"><p>Compare your current bill with advertised rates.</p></div>`}
         </div>
         <div class="result-profile">
           <h3>${maxSave > 0 ? verdict : 'Your current plan'}</h3>
@@ -210,13 +194,13 @@ import {lookupZip} from "@lib/client/static-market.mjs";
             <div><dt>Your cost/Mbps</dt><dd>$${costPerMbps.toFixed(2)}</dd></div>
             <div><dt>Comparable offer average/Mbps</dt><dd>${comparable.length ? "$"+avgCostPerMbps.toFixed(2) : "—"}</dd></div>
           </dl>
-          <p class="result-disclaimer">${zip?'Compare plans in your ZIP.':'National offers — check your ZIP.'} Fees and eligibility may affect savings.</p>
+          <p class="result-disclaimer">Compare wired plans reported in your ZIP. Fees, renewal rates and eligibility may affect savings.</p>
         </div>
       </section>
     `;
 
     if (betterDeals.length > 0) {
-      html += `<h3 style="margin:var(--space-xl) 0 var(--space-lg);">${betterDeals.length} Lower-priced ${zip?'ZIP':'national'} ${betterDeals.length === 1 ? 'plan' : 'plans'}</h3>`;
+      html += `<h3 style="margin:var(--space-xl) 0 var(--space-lg);">${betterDeals.length} Lower-priced local ${betterDeals.length === 1 ? 'plan' : 'plans'}</h3>`;
       betterDeals.slice(0, 5).forEach((d, i) => {
         html += `
           <div class="card finish-result-offer" style="margin-bottom:var(--space-md);${i === 0 ? 'border-left:3px solid var(--brand-green);' : ''}">
