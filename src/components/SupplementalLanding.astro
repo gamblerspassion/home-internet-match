@@ -12,7 +12,7 @@ import StateNeighborhoodDirectory from './StateNeighborhoodDirectory.astro';
 import {neighborhoodLinks} from '@lib/him-neighborhood-directory.mjs';
 import ProviderCitySales from './ProviderCitySales.astro';
 import {postalShoppingUrl} from '../lib/geographic-scope.mjs';
-import {providerTypicalDownload} from '@lib/offer-speed.mjs';
+import {providerTypicalDownload,providerCardMetrics} from '@lib/offer-speed.mjs';
 import Breadcrumb from '@components/Breadcrumb.astro';
 import SearchBar from '@components/SearchBar.astro';
 import GeographicZipOffers from '@components/GeographicZipOffers.astro';
@@ -64,7 +64,7 @@ const breadcrumbs=[{name:'Internet Providers',url:'/providers/'},...(p&&local?[{
    {!p&&<><strong>Find plans for your home</strong><SearchBar placeholder="ZIP code or city"/></>}
   </div>
  </div>
- {duel&&<div class="him-compact-duel" aria-label="Compare the two providers">{options.map(o=><article style={providerBrandStyle(o.slug)}>{o.logo&&<img src={o.logo} alt={o.name+" logo"} width="140" height="52"/>}<h2>{o.name}</h2><p>{tech(o.slug)}</p><strong>${o.startingPrice}/mo</strong><small>{providerTypicalDownload(o)} · starting rate</small></article>)}</div>}
+ {duel&&<div class="him-compact-duel" aria-label="Compare the two providers">{options.map(o=><article style={providerBrandStyle(o.slug)}>{o.logo&&<img src={o.logo} alt={o.name+" logo"} width="140" height="52"/>}<h2>{o.name}</h2><p>{tech(o.slug)}</p><strong>${o.startingPrice}/mo</strong><small>{providerCardMetrics(o).speedLabel} · starting rate shown separately</small></article>)}</div>}
  <nav class="shop-jump" aria-label="On this page"><a href="#plans">Plans &amp; pricing</a>{local&&<a href="#local-options">Local options</a>}<a href="#equipment">Equipment &amp; setup</a><a href="#faq">FAQs</a></nav>
  <GeographicZipOffers zips={c.family==='city'?c.displayedZips.map((v:any)=>v.zip):[]} name={c.name||''} state={c.st||''} stateName={c.stateName||''}>
  <section id="plans" class="shop-section"><h2>{p?`${p.name} plans${local?' in '+label:''}`:`Compare internet plans${local?' in '+label:''}`}</h2>
