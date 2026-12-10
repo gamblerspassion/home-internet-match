@@ -23,7 +23,8 @@ export const editorialRedirects=articleMigration.entries.map(r=>({from:r.from.re
 const successorByPredecessor=new Map(editorialRedirects.map(r=>[r.from,r.to]));
 export function articleHref(href,active=editorialMigrationActive){
  if(!active||typeof href!=='string')return href;
- const [path,suffix='']=href.split(/(?=[?#])/s,2);
+ const [,path,suffix='']=href.match(/^([^?#]*)([?#].*)?$/s)??[];
+ if(path===undefined)return href;
  return successorByPredecessor.has(path.replace(/\/$/,''))?successorByPredecessor.get(path.replace(/\/$/,''))+suffix:href;
 }
 const categories=new Set(['guides','comparisons','news','tips','deals','technology','moving']);
