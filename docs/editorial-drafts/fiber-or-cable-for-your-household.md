@@ -1,6 +1,6 @@
 ---
-title: "Fiber vs. Cable Internet: Compare Plans Before You Switch"
-description: "Compare fiber and cable pricing, upload capabilities and speed tiers for your home before ordering a new connection."
+title: "Fiber vs. Cable: Is Faster Upload Worth a Higher Bill?"
+description: "Compare fiber and cable upload times, equipment and switching payback to decide whether a different connection justifies its cost."
 date: 2026-12-10
 author: "Home Internet Match Team"
 category: "comparisons"
