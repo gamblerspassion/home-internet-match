@@ -27,7 +27,7 @@ A plan can have no long-term service contract while still requiring equipment to
 
 Viasat is a useful example: its Essentials plan requires a 24-month agreement, while Unleashed and Unleashed Max are advertised without a long-term contract. These plans also have introductory pricing and equipment lease charges. See [Viasat's current plan information](https://www.viasat.com/satellite-internet/plans/) and [our plan comparison](/provider/viasat/). Research date: December 9, 2026.
 
-Our dated commercial catalog also lists no annual contract for [AT&T Internet Air](/provider/att-air/) and [T-Mobile Home Internet](/provider/tmobile-5g/). Confirm the current agreement, equipment rules and any promotional restrictions at your address. Do not assume that all products from a provider have identical terms.
+No annual contracts are advertised for [AT&T Internet Air](/provider/att-air/) and [T-Mobile Home Internet](/provider/tmobile-5g/). Confirm the current agreement, equipment rules and any promotional restrictions at your address. Do not assume that all products from a provider have identical terms.
 
 ## Plan for the cost of leaving
 
