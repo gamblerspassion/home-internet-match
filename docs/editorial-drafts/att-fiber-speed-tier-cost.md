@@ -20,7 +20,7 @@ We may earn compensation on qualifying orders, which may influence featured plac
 | Internet 500 | $50 | $600 |
 | Internet 1 Gig | $60 | $720 |
 
-These are introductory rates for eligible new customers with applicable discounts, for 12 months. Taxes and fees may be additional. Figures are from the Home Internet Match commercial catalog reviewed December 10, 2026; verify the current offer, available tiers and regular rate at your address. [View AT&T Fiber offers](/provider/att-fiber/).
+These are introductory rates for eligible new customers with applicable discounts, for 12 months. Taxes and fees may be additional. Confirm your address to see available tiers and ongoing pricing. [View AT&T Fiber offers](/provider/att-fiber/).
 
 ## Choose your plan based on what you actually do
 
@@ -36,7 +36,7 @@ For example, an ideal 50 GB transfer at 300 Mbps takes roughly 22 minutes, compa
 
 ## Already have AT&T wireless?
 
-Our catalog includes a potential 20% discount on eligible fiber service with qualifying AT&T wireless service. Confirm account eligibility, the qualifying plan, and whether the advertised price already reflects any discount. Do not subtract an additional discount from a price without checking the actual quote.
+Eligible customers can receive a 20% discount on eligible fiber service with qualifying AT&T wireless service. Confirm account eligibility, the qualifying plan, and whether the advertised price already reflects any discount. Do not subtract an additional discount from a price without checking the actual quote.
 
 ## Switching from cable or older AT&T internet
 
