@@ -48,4 +48,17 @@ Confirm the new provider’s return and cancellation rules, whether your old pro
 
 A wired connection may still be preferable for frequent large uploads or latency-sensitive applications. Fixed wireless may be a good fit if it meets the needs of the household at a lower full monthly cost. The outcome depends on the actual connection, not the technology name.
 
+## Use your test results to make a go-or-no-go decision
+
+Suppose a household measures 180 Mbps download and 22 Mbps upload in the morning, but 35 Mbps download and 4 Mbps upload on several busy evenings. These are hypothetical test results. If two people regularly make 1080p Zoom calls in the evening, the combined upstream recommendation alone is 7.6 Mbps. The evening measurement suggests that this connection may not meet that particular simultaneous workload, despite a strong morning result.
+
+| Observation | Next decision |
+|---|---|
+| Performance remains adequate throughout normal use | Compare the full bill and switching costs |
+| Only Wi-Fi in a distant room is poor | Test local coverage improvements |
+| Gateway throughput repeatedly drops during work hours | Keep cable while investigating other options |
+| Upload or latency is inadequate for critical applications | Compare fiber, cable or another wireless provider |
+
+Use the results as a record of the actual connection rather than as a guarantee of future performance. Check whether your provider allows a gateway return and whether the relevant deadline permits enough testing. If you decide against the service, follow the return instructions and retain confirmation. If you switch, verify the new provider's first bill against the quoted recurring rate.
+
 [Compare wireless and satellite offers](/wireless-internet/) or [check internet plans near you](/check-availability/).
