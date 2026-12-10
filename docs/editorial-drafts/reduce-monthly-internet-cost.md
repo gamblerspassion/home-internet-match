@@ -17,7 +17,7 @@ If your internet bill has increased, you may be able to switch to a lower-priced
 | [Kinetic](/provider/kinetic/) | Fiber 100 | $19.99 |
 | [Frontier](/provider/frontier/) | Fiber 200 | $29.99 |
 | [Spectrum](/provider/spectrum/) | Advantage 100 | $30 |
-| [T-Mobile Fiber](/provider/tmobile-fiber/) | 300 Mbps | $35 |
+| [T-Mobile Fiber](/provider/tmobile-fiber/) | Fiber 300 Mbps | $35 |
 
 Rates apply to qualifying customers and addresses; payment discounts, equipment charges and promotional terms apply as shown on each plan page.
 
