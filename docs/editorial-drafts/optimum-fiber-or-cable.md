@@ -41,4 +41,27 @@ For example, the listed $35 Fiber 300 service rate totals $420 for 12 months bef
 
 Fiber 500 costs $120 more per year than Fiber 300 at the listed rates. Gigabit costs $240 more. If the household does not regularly use that additional capacity, the lower tier may be the better purchase. Check home equipment compatibility before selecting multi-gig.
 
+## Match the quoted Optimum product to the equipment at your home
+
+If you already have Optimum cable internet, ask whether a fiber upgrade uses an existing fiber line or requires a new optical terminal and gateway. If the provider offers only cable at your address, compare the actual cable rate and uploads rather than assuming the fiber price table applies. A home with an active coax outlet may have different installation requirements from a home receiving fiber for the first time.
+
+For a rental, ask about the building's service options and permission for new wiring. Before any appointment, confirm whether your current equipment will be replaced and which devices must be returned.
+
+## Compare the speed premium with your real workload
+
+| Advertised fiber tier | Ideal time for a 20 GB download | Additional annual service cost vs. 300 Mbps |
+|---|---:|---:|
+| 300 Mbps | 8 min 53 sec | — |
+| 500 Mbps | 5 min 20 sec | $120 |
+| 1 Gig | 2 min 40 sec | $240 |
+| 2 Gig | 1 min 20 sec | $360 |
+
+The calculation uses decimal gigabytes and the published rates above, excluding overhead, server limits and other charges. A single device needs compatible network equipment to use more than 1 Gbps. Several active devices can also share capacity, so evaluate the whole household rather than buying a multi-gig tier for a single occasional download.
+
+## Check the payment discount against the ordinary bill
+
+If a plan advertised at $35 includes a $10 qualifying payment discount and you cannot meet that requirement, the service rate would be $45 before any other charges, assuming the quoted discount is the only difference. That adds $120 over a year. Check whether paperless billing and the payment method are required together. Request the exact rate for your preferred payment arrangement and confirm what happens after the price-lock period.
+
+For a current Optimum customer, compare the actual change offer with the rate of a competing provider rather than assuming new-customer terms apply. Use the [bill analyzer](/bill-analyzer/) and [fiber shopping guide](/internet-types/fiber/) to compare available alternatives. Order a replacement only after checking the complete rate and installation requirements.
+
 [Request Optimum service](/provider/optimum/) or [compare competing internet options at your address](/check-availability/).
