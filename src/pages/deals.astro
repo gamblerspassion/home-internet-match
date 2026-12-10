@@ -11,7 +11,7 @@ import { generateBreadcrumbSchema, generateFAQSchema } from '@lib/utils';
 const year = new Date().getFullYear();
 const month = new Date().toLocaleString('en-US', { month: 'long' });
 const partners = getPartnerProviders();
-const faqs=[{"question":"How do I compare plans?","answer":"Search your ZIP, compare speed tiers and published offer prices, and select the plan that fits your home."},{"question":"What determines the total monthly cost?","answer":"Review the published offer conditions, payment discounts, equipment charges, taxes and regular rate after the introductory period."},{"question":"What speed should I choose?","answer":"Consider simultaneous streaming, work calls and large downloads. A 100–300 Mbps plan can suit many households; higher tiers can help homes with heavier concurrent use."},{"question":"Do I need a contract?","answer":"Read the service term and any promotional requirements for the provider and plan you select."},{"question":"How do I get connected?","answer":"Choose your provider and plan, then complete our service request form. Our team can help with the order and installation arrangements."}];
+const faqs=[{"question":"When does a new-customer discount start?","answer":"Check the activation date and the first bill. Some discounts reduce the monthly service rate immediately, while separate credits may post later."},{"question":"Is the largest promotion always the cheapest offer?","answer":"No. Compare the total cost over the time you expect to keep service, including the rate after the promotion and any equipment or installation charges."},{"question":"Can I combine internet and mobile discounts?","answer":"Ask which combination of plans and payment methods qualifies. Compare both bills before assuming the bundle reduces your total spending."},{"question":"Can an existing customer get the advertised deal?","answer":"New-customer promotions may have eligibility restrictions. Check the offer for your account and address before placing a request."},{"question":"How do I request a promotional plan?","answer":"Select the provider and exact speed tier, then submit your service address and preferred installation date. Review the offer terms when finalizing the order."}];
 
 import {lowestAdvertisedPlan,isAdvertisedPrice} from '@lib/him-budget-plans.mjs';
 const dealProviders=[...partners].sort((a,b)=>(lowestAdvertisedPlan(a)?.promoPrice??Infinity)-(lowestAdvertisedPlan(b)?.promoPrice??Infinity));
@@ -129,8 +129,8 @@ const lowest=rates.length?Math.min(...rates):null;
             <h3 style="color:var(--brand-red);margin-bottom:var(--space-sm);">Has your internet bill increased?</h3>
             <p style="color:var(--text-secondary);margin-bottom:var(--space-md);">Compare your bill with your plan terms and broadband label. Check whether a promotional period ended, fees changed or your provider changed its rate. Ask about cancellation terms before switching.</p>
             <ul style="color:var(--text-secondary);font-size:var(--text-sm);padding-left:var(--space-lg);display:flex;flex-direction:column;gap:8px;">
-              <li>Review the notice you received — was it clear and timely?</li>
-              <li>Contact your provider's billing department and reference the rate change notice</li>
+              <li>Find the date your new rate took effect and the amount of the change.</li>
+              <li>Ask billing to identify which discount expired or charge changed.</li>
               <li>Ask the provider to explain any early termination fee or available waiver</li>
               <li>If a billing issue remains unresolved, review the <a href="https://consumercomplaints.fcc.gov/">FCC consumer complaint process</a></li>
             </ul>
@@ -148,7 +148,7 @@ const lowest=rates.length?Math.min(...rates):null;
   <!-- Save money tips -->
   <section class="section" style="background:var(--bg-secondary);">
     <div class="container">
-      <h2 class="text-center reveal" style="margin-bottom:var(--space-xl);">6 Ways to <span class="gradient-text">Lower Your Internet Bill</span></h2>
+      <h2 class="text-center reveal" style="margin-bottom:var(--space-xl);">Six checks before <span class="gradient-text">accepting a promotion</span></h2>
       <div class="grid grid-1" style="max-width:700px;margin:0 auto;">
         {[
           { num: '1', title: 'Switch to a new provider', desc: 'Compare the advertised offer with your actual bill, ongoing rate, equipment and eligibility before switching.' },
@@ -213,7 +213,7 @@ const lowest=rates.length?Math.min(...rates):null;
         <a href="/no-contract-internet" class="card text-center reveal" style="padding: var(--space-lg); text-decoration: none;">
           <div style="margin-bottom:var(--space-sm);"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 019.9-1"/></svg></div>
           <h4 style="font-size: var(--text-base);">No-Contract Plans</h4>
-          <p style="font-size: var(--text-sm); color: var(--text-secondary); margin-top: var(--space-xs);">Cancel anytime, no early fees</p>
+          <p style="font-size: var(--text-sm); color: var(--text-secondary); margin-top: var(--space-xs);">Compare flexible service terms</p>
         </a>
         <a href="/bill-analyzer" class="card text-center reveal" style="padding: var(--space-lg); text-decoration: none;">
           <div style="margin-bottom:var(--space-sm);"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
@@ -228,7 +228,7 @@ const lowest=rates.length?Math.min(...rates):null;
         <a href="/switch" class="card text-center reveal" style="padding: var(--space-lg); text-decoration: none;">
           <div style="margin-bottom:var(--space-sm);"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg></div>
           <h4 style="font-size: var(--text-base);">Switch Provider</h4>
-          <p style="font-size: var(--text-sm); color: var(--text-secondary); margin-top: var(--space-xs);">Hassle-free provider switching</p>
+          <p style="font-size: var(--text-sm); color: var(--text-secondary); margin-top: var(--space-xs);">Plan your change of provider</p>
         </a>
         <a href="/affordable-internet" class="card text-center reveal" style="padding: var(--space-lg); text-decoration: none;">
           <div style="margin-bottom:var(--space-sm);"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
