@@ -1,6 +1,6 @@
 ---
-title: "Internet for Working From Home: Shop Plans With Reliable Upload"
-description: "Compare home office internet plans for video calls, uploads and remote work, then check availability at your address."
+title: "How Much Upload Speed Do You Need to Work From Home?"
+description: "Compare upload times, concurrent meetings and backup connection costs. Identify what your home office needs before choosing a replacement internet plan."
 date: 2026-12-10
 author: "Home Internet Match Team"
 category: "guides"
