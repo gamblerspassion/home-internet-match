@@ -1,6 +1,6 @@
 ---
-title: "Moving Soon? Get Internet Set Up at Your New Home"
-description: "Find internet plans at your new address and request installation before moving day."
+title: "Transfer or Switch Internet When Moving? Compare the Costs"
+description: "Calculate the cost of transferring your internet or ordering a new plan. Use a move-in timeline to arrange installation and equipment returns."
 date: 2026-12-10
 author: "Home Internet Match Team"
 category: "moving"
