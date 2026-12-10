@@ -20,7 +20,7 @@ Home Internet Match may earn compensation on qualifying orders; featured placeme
 | Premier 500 | $40 | Fios 500 Mbps | $65 |
 | Internet Gig | $60 | Fios 1 Gig | $80 |
 
-These are selected catalog offers reviewed December 10, 2026, not an address-specific comparison. Spectrum prices are typically introductory for eligible new customers. Listed Fios rates include qualifying AutoPay and paperless billing discounts, and regional and mobile bundle eligibility can affect the actual price. Verify equipment, fees and ongoing rates.
+New-customer promotional rates vary by address. Spectrum prices are typically introductory for eligible new customers. Listed Fios rates include qualifying AutoPay and paperless billing discounts, and regional and mobile bundle eligibility can affect the actual price. Verify equipment, fees and ongoing rates.
 
 The lowest Fios headline matches Spectrum's lowest listed headline, but the plans have different download tiers. A household that does not need gigabit should compare the lower tiers before paying for a more expensive plan.
 
@@ -28,7 +28,7 @@ The lowest Fios headline matches Spectrum's lowest listed headline, but the plan
 
 Compare the total charge on your current bill against a written quote for the new service. Include any overlap between installations, equipment charges and the final old-provider bill. For example, reducing a $90 monthly bill to $60 would save $360 over 12 months. An additional $75 in switching expenses reduces that saving to $285. Use your own numbers.
 
-Check whether you qualify for any current Fios service credits or price guarantee. Our November 5 partner guide includes two months of service credits for certain eligible new customers, subject to account and billing conditions. Verify the offer rather than assuming it applies.
+Check whether you qualify for any current Fios service credits or price guarantee. Verizon offers two months of service credits for certain eligible new customers, subject to account and billing conditions. Verify the offer rather than assuming it applies.
 
 [Check Fios availability and select a plan](/provider/verizon-fios/).
 
