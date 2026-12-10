@@ -60,11 +60,11 @@ const schemas = [
           Fastest <span class="gradient-text">Internet Providers</span> in {year}
         </h1>
         <p class="hero-subtitle" style="max-width: 680px; margin-inline: auto;">
-          Compare {speedRanked.length} listed wired partners by highest advertised fixed download tier. These are published plan speeds, not measured performance or address eligibility.
+          Shop gigabit and multi-gig internet for faster downloads, busy households and large uploads. Compare speed and price together, then find the fastest plans available for your address.
         </p>
-        <div class="conversion-zip"><SearchBar size="large" placeholder="Enter ZIP code"/></div>
-        <a href="#get-connected" class="btn btn-cta mt-xl" style="font-size: var(--text-lg);">
-          Find Fastest Plans
+        <div class="conversion-zip"><SearchBar size="large" placeholder="Enter ZIP code" actionLabel="Search Plans" exactShopping/></div>
+        <a href="#gigabit-plans" class="btn btn-cta mt-xl" style="font-size: var(--text-lg);">
+          Compare Gigabit Plans
         </a>
       </div>
 
@@ -84,7 +84,7 @@ const schemas = [
       </div>
 
       <!-- Fastest Plans Table -->
-      <div class="card reveal" style="margin-bottom: var(--space-3xl); overflow: hidden;">
+      <div id="gigabit-plans" class="card reveal" style="margin-bottom: var(--space-3xl); overflow: hidden;">
         <div style="padding: var(--space-xl) var(--space-xl) var(--space-md);">
           <h2>Gigabit & Multi-Gig Plans</h2>
           <p class="text-secondary">Listed wired plans with 1 Gbps or faster fixed advertised download speeds. Compare the terms for each tier.</p>
@@ -180,19 +180,20 @@ const schemas = [
             </thead>
             <tbody>
               <tr><td>Email & Browsing</td><td>5-15 Mbps</td><td>Any basic plan</td></tr>
-              <tr><td>HD Streaming (one device)</td><td>15-25 Mbps</td><td>25-50 Mbps plan</td></tr>
-              <tr><td>4K Streaming (one device)</td><td>25-35 Mbps</td><td>50-100 Mbps plan</td></tr>
-              <tr><td>Video Calls (Zoom/Teams)</td><td>5-10 Mbps up & down</td><td>50+ Mbps, fiber preferred</td></tr>
-              <tr><td>Online Gaming</td><td>25-50 Mbps + low ping</td><td>100+ Mbps fiber</td></tr>
+              <tr><td>1080p Netflix (one stream)</td><td>5 Mbps</td><td>100 Mbps for everyday household use</td></tr>
+              <tr><td>4K Netflix (one stream)</td><td>15 Mbps</td><td>100–300 Mbps for concurrent use</td></tr>
+              <tr><td>1080p Zoom video calls</td><td>3.8 Mbps up / 3 Mbps down</td><td>100–300 Mbps; compare upload speeds</td></tr>
+              <tr><td>Online Gaming</td><td>Stable connection and low latency</td><td>Fiber for low latency and fast game downloads</td></tr>
               <tr><td>Multiple 4K Streams + Gaming</td><td>100-200 Mbps</td><td>200-300 Mbps plan</td></tr>
               <tr><td>Large Family (6+ devices)</td><td>200-500 Mbps</td><td>500 Mbps plan</td></tr>
               <tr><td>Content Creation / Streaming</td><td>300+ Mbps symmetrical</td><td>Gigabit fiber</td></tr>
-              <tr><td>Smart Home (20+ devices)</td><td>300-500 Mbps</td><td>500 Mbps - 1 Gig plan</td></tr>
+              <tr><td>Smart Home (20+ devices)</td><td>Depends on concurrent traffic and cameras</td><td>Compare upload capacity and Wi-Fi coverage</td></tr>
             </tbody>
           </table>
         </div>
       </div>
 
+      <p class="text-secondary">Streaming and video call figures are per active session: <a href="https://help.netflix.com/en/node/306" target="_blank" rel="noopener noreferrer">Netflix</a> and <a href="https://support.zoom.com/hc/en/article?id=zm_kb&amp;sysparm_article=KB0066166" target="_blank" rel="noopener noreferrer">Zoom</a>. Household plan suggestions include room for simultaneous use. <a href="/check-availability/">Find your local speed options.</a></p>
       <!-- Related -->
       <div class="reveal" style="margin-bottom: var(--space-3xl);">
         <h2 style="margin-bottom: var(--space-lg);">Related Guides</h2>
@@ -219,5 +220,5 @@ const schemas = [
 
     </div>
   </section>
-  <StickyCallBar text="Get the fastest speeds — sign up for free help" />
+  <StickyCallBar text="Find the fastest internet for your home" />
 </Base>
