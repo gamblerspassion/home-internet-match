@@ -1,6 +1,6 @@
 ---
-title: "Internet and Mobile Deals: Can You Lower Both Bills?"
-description: "Compare internet and mobile bundles, understand qualifying discounts and find a home internet plan that lowers your total monthly cost."
+title: "Internet and Mobile Bundles: Compare Your 24-Month Cost"
+description: "Calculate the two-year cost of keeping internet and mobile separate or bundling them, including introductory credits and renewal rates."
 date: 2026-12-10
 author: "Home Internet Match Team"
 category: "deals"
