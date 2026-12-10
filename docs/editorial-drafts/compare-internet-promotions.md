@@ -21,7 +21,7 @@ A free month, a gift card and a monthly discount are not equivalent. The best wa
 | Gift card or rebate | Amount actually received | Redemption, waiting period, eligibility and expiration |
 | Bundle discount | Reduction in the combined bill | Incremental cost of any required mobile or TV service |
 
-Use the [deals page](/deals/) for the current commercial offers in our catalog. Check the provider's own offer terms and confirm that your specific address and plan qualify. A benefit described on a national page is not a promise of eligibility.
+[Shop internet deals](/deals/) and confirm the promotion for your selected plan and service address.
 
 ## A worked comparison: free month versus a lower rate
 
