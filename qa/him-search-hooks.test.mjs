@@ -27,3 +27,5 @@ test('never invent benefits or price when no evidence exists',()=>{
 test('price remains primary in long geographic titles',()=>{
  const h=strongest(rows(plan(55,5000)));assert.match(priceTitle('A Very Long Geographic Place Name, TX Internet Providers',h,{compact:'A Very Long Geographic Place Name, TX Internet'}),/\$55\/mo$/);
 });
+
+test('single benefit flows without an unnecessary comma',()=>{const h=strongest(rows(plan(55,5000)));assert.equal(shoppingDescription('Shop fiber internet',h),'Shop fiber internet with speeds up to 5 Gig. Order online in minutes.');});

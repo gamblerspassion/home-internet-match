@@ -13,13 +13,12 @@ import {editorialMigrationActive,readSuccessorMetadata} from './him-article-migr
 import {reviewedCommercialMetadata} from './him-reviewed-commerce.mjs';
 import {supplementalOffers} from './supplemental-catalog.mjs';
 import {getSupplementalMarket} from './supplemental-market.mjs';
-import {metroNetLegacyPlans} from './metronet-legacy.mjs';
+import {partnerPromotion} from './partner-promotion-refresh.mjs';
+import {guideCommercialOptions} from './guide-commercial-options.mjs';
 import {dollars,speed,offerRows,strongest,shoppingDescription,priceTitle} from './him-search-hooks.mjs';
 const wired=getNationalAdvertisedMarket();
 const providers=new Map([...wired,...supplementalOffers()].map(x=>[x.slug,x]));
 const label=s=>s.split('-').map(w=>w? w[0].toUpperCase()+w.slice(1):'').join(' ');
-const price=p=>Number.isFinite(p?.startingPrice)&&p.startingPrice>0?'$'+p.startingPrice.toFixed(2).replace(/\.00$/,'')+'/mo':null;
-const desc=(...sentences)=>sentences.filter(Boolean).join(' ');
 const meta=(title,description)=>({title,description});
 const staticPages={
  '/': ['Shop Home Internet Plans Near You | Home Internet Match','Find a better home internet plan. Compare prices and speeds from fiber, cable, 5G and satellite providers, then check your ZIP to get connected.'],
@@ -77,68 +76,209 @@ function providerMeta(p,deals=false){
  const h=strongest([p]),brand=`${p.name}${/internet|fiber|fios|starlink/i.test(p.name)?'':' Internet'}`;
  const base=brand+(deals?' Deals':' Plans');
  const title=priceTitle(base,{...h,text:h.entry?`From ${dollars(h.entry.monthlyPrice)}`:'Plans & Pricing'});
- const lead=deals?`Shop ${brand} deals for new customers`:`Shop ${brand}`;
- return meta(title,shoppingDescription(lead,h));
+ const promo=partnerPromotion(p.slug),today=new Date().toISOString().slice(0,10);
+ const twoMonths=promo&&promo.reviewBy>=today&&p.promotions?.some(o=>o.headline===promo.headline)&&/two months of service on us/i.test(promo.headline);
+ if(twoMonths&&h.max){
+  const offer=deals?`Eligible new customers can get two months of ${brand} service on us. Shop speeds up to ${speed(h.max)} and order online in minutes.`:`Shop ${brand} with speeds up to ${speed(h.max)} and two months of service on us for eligible new customers. Order online in minutes.`;
+  return meta(title,offer);
+ }
+ const order=p.slug!=='starlink';
+ const lead=deals?`Shop ${brand} deals`:`Shop ${brand}`;
+ return meta(title,shoppingDescription(lead,h,{order}));
 }
-function comparisonMeta(names,path){return meta(`${names.join(' vs. ')} | Plans, Prices & Speeds`,`Compare ${names.join(' and ')} at matching speeds. See monthly rates, plan benefits and which provider offers more for your money.`);}
+function comparisonMeta(names,path){
+ const a=names[0],b=names[1];
+ return meta(`${names.join(' vs. ')} | Plans, Prices & Speeds`,`Choosing between ${a} and ${b}? Compare monthly prices, download speeds and plan benefits before you switch.`);
+}
 const nationalOffers=offerRows(wired), low=nationalOffers[0], max=Math.max(...nationalOffers.filter(o=>!o.speedEvidence).map(o=>o.downloadMbps||0));
 const noContract=offerRows(wired.filter(p=>/no annual contract/i.test(p.contract||'')))[0];
-Object.assign(staticPages,{
- '/': [`Internet Plans Near You — From ${dollars(low.monthlyPrice)}`,`Find your internet match. Plans from ${dollars(low.monthlyPrice)} and speeds up to ${speed(max)} in qualifying areas. Compare providers and shop by ZIP.`],
- '/providers':['Internet Providers — More Speed for Your Money','Compare home internet providers, real monthly prices and speed tiers. Shop fiber, cable, 5G and satellite plans in one place.'],
- '/internet-providers':['Internet Providers Near You — Find Your City & ZIP','Find internet plans where you live. Compare providers, monthly prices and speeds by city, state or ZIP code.'],
- '/check-availability':['What Internet Can You Get? Check Your ZIP','Enter your ZIP to see reported local internet providers, plan prices and speeds. Find a better fit for your home and budget.'],
- '/deals':['Internet Deals — Get More Speed for Less','Compare internet offers, monthly prices, speed upgrades and plan benefits. Find a deal that makes sense for your home.'],
- '/compare':['Compare Internet Providers — Who Gives You More?','Compare internet providers side by side. See prices, speeds, connection types and plan terms before making your next move.'],
- '/cheap-internet':[`Cheap Internet Plans — From ${dollars(low.monthlyPrice)}`,`Shop low-cost home internet plans from ${dollars(low.monthlyPrice)}. Compare prices and speeds to find a plan that fits your budget.`],
- '/affordable-internet':['Pay Less for Home Internet — Affordable Plans','Find affordable internet without paying for speed you do not need. Compare lower-cost plans, monthly prices and assistance options.'],
- '/best-internet':['Best Internet for Your Home? Find Your Perfect Plan','Find the right home internet speed for streaming, working and gaming. Compare real plan prices and choose what fits your household.'],
- '/fastest-internet':[`Fastest Internet Plans — Up to ${speed(max)} Fiber`,`Compare gigabit and multi-gig fiber internet. Explore plans up to ${speed(max)}, monthly prices and providers before you upgrade.`],
- '/high-speed-internet':['High-Speed Internet — Upgrade Your Speed, Not Your Bill','Compare high-speed fiber and cable internet plans, monthly prices and speed tiers for busy households. Find your next upgrade.'],
- '/home-internet':['Home Internet Plans — More Speed, More Choices','Shop home internet by provider, price and speed. Compare fiber, cable, 5G and satellite options for your household.'],
- '/broadband-internet':['Broadband Internet — Find the Right Connection for Less','Compare broadband technologies, speeds and plan prices. See the difference between fiber, cable and wireless internet.'],
- '/internet-types':['Fiber vs. Cable vs. 5G — Which Internet Is Right for You?','Compare internet connection types, speeds, equipment and installation. Find the technology that works for your home.'],
- '/wireless-internet':['Wireless Home Internet — Go Beyond Cable','Compare T-Mobile Home Internet, AT&T Internet Air and Starlink. See monthly prices, speed ranges and equipment before choosing.'],
- '/internet-for':['Internet for Your Home — Get the Speed You Actually Need','Choose internet for your household, from streaming and gaming to remote work and school. Compare speeds and monthly plans.'],
- '/low-income-internet':['Low-Income Internet — Find Lower-Cost Plans','Explore affordable internet plans and assistance programs. Compare entry-level prices and eligibility requirements to lower your bill.'],
- '/no-contract-internet':[`No-Contract Internet — Plans From ${dollars(noContract.monthlyPrice)}`,'Compare flexible home internet plans without annual contracts. Review prices, speeds and cancellation terms before switching.'],
- '/movers':['Moving? Get Internet Set Up Before Moving Day','Compare internet providers at your new ZIP, choose a plan and request installation. Make your move with one less thing to worry about.'],
- '/quiz':['Stop Paying for Speed You Don’t Need — Internet Quiz','Find your recommended internet speed based on your household, devices and budget. Take the quick quiz and compare matching plans.'],
- '/coverage-map':['Who Offers Internet Near You? See the Coverage Map','Explore reported internet provider coverage by state. Choose a provider, view its footprint and check your ZIP for local plans.'],
- '/bill-analyzer':['Paying Too Much for Internet? Compare Your Bill','Enter your monthly internet bill, speed and ZIP to compare local advertised rates. See what a comparable plan could cost.'],
- '/speed-test':['Free Internet Speed Test — Measure Your Connection','Measure download, upload, ping and jitter. Compare wired and Wi-Fi results, understand the numbers and find a plan that fits your household.'],
- '/internet-affordability-index':['Where Is Internet Cheapest in America?','Explore the Home Internet Match affordability index and compare published internet prices across regions. See how local choices affect cost.'],
- '/internet-monopoly-report':['How Much Internet Choice Do Americans Really Have?','See how internet provider choice differs across local broadband markets. Explore reported network competition and find local plans.'],
- '/bill-shock':['Internet Bill Shock? See How to Compare Your Rate','Understand introductory pricing, recurring charges and plan terms. Compare your current internet bill with advertised rates.'],
- '/resources':['Internet Buying Guide — Get More Speed for Less','Use internet shopping tools, speed tests, bill comparisons and guides to choose your next plan with confidence.'],
- '/blog':['Internet Shopping Guides — Compare Plans, Prices & Providers','Shop smarter with internet buying guides, provider comparisons, monthly cost worksheets, speed advice and installation checklists.'],
- '/provider/metronet':[`MetroNet Internet Plans — Legacy Rates From $${metroNetLegacyPlans[0].monthlyPrice}/mo`,`Compare MetroNet’s legacy fiber plans: ${metroNetLegacyPlans.map(p=>`${speed(p.downloadMbps)} for ${dollars(p.monthlyPrice)}`).join(', ')}. Shop current T-Mobile Fiber offers.`],
- '/internet-types/fiber':[`Fiber Internet Plans — Up to ${speed(max)}`, 'Find the fiber plan that fits your home. Compare entry prices, gigabit and multi-gig speeds, and check service in your ZIP.'],
- '/internet-types/cable':['Cable Internet — Compare Gigabit Plans & Prices','See cable internet speed tiers, monthly rates and how cable compares with fiber. Find an internet plan for your household.'],
- '/internet-types/dsl':['DSL Internet — Is It Still Worth Paying For?','Learn how DSL works, compare its limitations and explore fiber, cable or wireless alternatives for your home.'],
- '/internet-types/5g':['5G Home Internet — Cut the Cord on Cable','Compare fixed wireless home internet, typical speed ranges, monthly rates and equipment. Find a wireless alternative.'],
- '/internet-types/satellite':['Satellite Internet — Get Connected Beyond Cable','Explore satellite internet for homes with limited wired options. Compare speeds, plan rates and equipment considerations.'],
- '/internet-types/fixed-wireless':['Fixed Wireless Internet — Another Way to Get Online','Learn how fixed wireless connects your home and compare published plans, speeds and costs with wired alternatives.']
-});
+
 Object.assign(staticPages,reviewedCommercialMetadata,{
- '/deals':['Internet Deals Near You — Shop New Customer Offers','Compare eligible new-customer internet deals, monthly plan prices and promotions. Shop fiber, cable, 5G and satellite offers in your ZIP.'],
- '/compare':['Compare Internet Providers — Plans, Prices & Speeds','Compare home internet providers at matching speed tiers. Review advertised rates and plan terms, then choose an option for your address.'],
- '/wireless-internet':['Wireless Internet Plans — Shop 5G & Satellite','Compare Viasat, T-Mobile Home Internet, AT&T Internet Air and Starlink. Shop monthly prices, equipment, speeds and service terms.'],
- '/movers':['Moving? Shop Internet for Your New Address','Compare fiber, cable, 5G and satellite plans for your new home. Choose a provider and request your preferred installation date.'],
- '/cheap-internet':[`Cheap Internet Under $50 — Plans From ${dollars(low.monthlyPrice)}`,'Compare home internet offers at $50 or less in qualifying markets. Shop advertised speeds, monthly rates and equipment terms by ZIP.'],
- '/resources':['Internet Buying Resources — Compare, Save & Switch','Use plan comparisons, bill analysis, speed tests and installation guides to choose the right internet plan for your home.']
+  "/providers": [
+    "Compare Internet Providers | Plans, Prices & Speeds",
+    "Compare leading internet providers in one place. Explore the latest advertised rates, speeds and special offers before you order."
+  ],
+  "/internet-providers": [
+    "Internet Providers by City, State & ZIP Code",
+    "Find internet providers where you live. Explore local prices, available speeds and new-customer deals across thousands of cities and ZIP codes."
+  ],
+  "/check-availability": [
+    "Internet Availability by ZIP Code | Find Providers",
+    "Enter your ZIP code to discover local internet providers, compare advertised prices and speeds, and shop offers for your home."
+  ],
+  "/get-connected": [
+    "Order Home Internet Online | Get Connected",
+    "Choose your provider and internet plan, enter your service address and request your preferred installation date. Submit your order online."
+  ],
+  "/compare": [
+    "Compare Internet Plans | Prices, Speeds & Offers",
+    "See how leading providers stack up at matching speeds. Compare monthly rates, service benefits and new-customer deals in one place."
+  ],
+  "/affordable-internet": [
+    "Affordable Home Internet | Lower Your Monthly Bill",
+    "Explore lower-cost internet, payment discounts and assistance programs. Find options that fit your household budget."
+  ],
+  "/best-internet": [
+    "Best Home Internet Plans | Find the Right Speed",
+    "Find internet for streaming, gaming, remote work and busy households. Compare speeds, prices and service benefits before you order."
+  ],
+  "/high-speed-internet": [
+    "High-Speed Internet Plans | Shop Gigabit & Multi-Gig",
+    "Upgrade your home internet for smoother streaming, faster downloads and connected devices. Explore gigabit speeds and new-customer deals."
+  ],
+  "/home-internet": [
+    "Home Internet Plans | Shop New-Customer Deals",
+    "Setting up service or ready to switch? Shop home internet offers, explore faster speeds and choose a plan for your household."
+  ],
+  "/broadband-internet": [
+    "Broadband Internet Providers | Plans & Pricing",
+    "Explore broadband internet options, from wired networks to wireless service. Compare monthly rates, download speeds and installation options."
+  ],
+  "/internet-types": [
+    "Internet Types Compared | Fiber, Cable, 5G & More",
+    "See how fiber, cable, DSL, 5G and satellite compare on speed, reliability, cost and installation. Choose the right connection for your home."
+  ],
+  "/internet-for": [
+    "Internet Plans for Every Household | Find Your Fit",
+    "Shop internet for gamers, students, remote workers, seniors and busy families. Find speeds and monthly rates suited to your household."
+  ],
+  "/low-income-internet": [
+    "Low-Income Internet | Affordable Plans & Assistance",
+    "Explore affordable internet options, Lifeline and provider assistance programs. See how qualifying households may lower their monthly bill."
+  ],
+  "/quiz": [
+    "How Much Internet Speed Do I Need? Take the Quiz",
+    "Answer a few questions about your devices, streaming, gaming and work habits. Find a recommended speed and explore matching internet plans."
+  ],
+  "/coverage-map": [
+    "Internet Coverage Map | Explore Provider Service Areas",
+    "Explore reported broadband coverage across the country. See which providers serve different markets and find internet options in your ZIP."
+  ],
+  "/disconnected-internet": [
+    "Need Internet at Home? Explore Your Options",
+    "Find out why some homes lack broadband and explore wired, wireless and satellite connections that may serve your area."
+  ],
+  "/internet-affordability-index": [
+    "Internet Affordability Index | Compare Regional Prices",
+    "Explore how published internet prices and provider choices differ across the country. See how location influences the cost of home internet."
+  ],
+  "/internet-monopoly-report": [
+    "Internet Provider Competition | Local Broadband Report",
+    "Explore where households have more broadband choices and where competition is limited. See how provider availability differs across markets."
+  ],
+  "/bill-shock": [
+    "Internet Bill Went Up? Find Out Why & Compare Rates",
+    "Understand expiring promotions, equipment charges and recurring fees. Compare your current internet bill with advertised rates before switching."
+  ],
+  "/resources": [
+    "Internet Shopping Tools & Guides | Compare, Save & Switch",
+    "Test your internet speed, compare your monthly bill and explore installation guides. Get the information you need before ordering service."
+  ],
+  "/blog": [
+    "Internet Buying Guides | Prices, Speeds & Savings",
+    "Explore practical advice on internet providers, monthly costs, switching service, speed needs and installation. Make your next order count."
+  ],
+  "/switch": [
+    "Switch Internet Providers | Shop Better Deals",
+    "Ready for faster internet or a lower bill? Shop new-customer offers and request installation before canceling your current service."
+  ],
+  "/bill-analyzer": [
+    "Internet Bill Analyzer | Compare Your Monthly Rate",
+    "See how your current internet bill compares with advertised local offers at similar speeds. Discover where you could save before you switch."
+  ],
+  "/speed-test": [
+    "Free Internet Speed Test | Download, Upload & Ping",
+    "Test your internet speed in seconds. Measure download, upload, latency and jitter to see how your connection performs."
+  ],
+  "/internet-types/dsl": [
+    "DSL Internet Alternatives | Upgrade Your Connection",
+    "Ready to replace slow DSL? Explore fiber, cable, 5G and satellite alternatives, with faster speeds and new-customer offers."
+  ],
+  "/internet-types/fixed-wireless": [
+    "Fixed Wireless Internet | Connect Without Cable",
+    "Explore home internet that does not require a new cable or fiber line. Compare monthly prices, gateway equipment and setup options."
+  ],
+  "/internet-for/seniors": [
+    "Internet for Seniors | Shop Affordable Home Plans",
+    "Stay connected with family, stream your favorite shows and browse online. Explore affordable internet, equipment and installation options."
+  ],
+  "/internet-for/low-income": [
+    "Affordable Internet for Low-Income Households",
+    "Shop lower-cost home internet and learn whether you qualify for Lifeline or provider assistance. Find options that fit a tight monthly budget."
+  ],
+  "/internet-for/rural": [
+    "Rural Internet Providers | Shop 5G & Satellite",
+    "Live outside the cable or fiber network? Explore satellite, 5G home internet and available wired service. Compare prices and installation options."
+  ],
+  "/internet-for/gaming": [
+    "Best Internet for Gaming | Fast Downloads & Low Lag",
+    "Shop fiber and cable internet for online gaming, large downloads and live streaming. Compare speeds, upload capacity and monthly prices."
+  ],
+  "/internet-for/streaming": [
+    "Best Internet for Streaming | Shop Fast Home Plans",
+    "Stream movies, sports and TV across multiple devices. Find the speed your household needs and compare monthly prices before ordering."
+  ],
+  "/internet-for/apartments": [
+    "Internet for Apartments | Shop Move-In Deals",
+    "Set up internet for your apartment or switch to a better offer. Compare providers, monthly rates and installation options for your unit."
+  ],
+  "/internet-for/students": [
+    "Internet for Students | Affordable Home Plans",
+    "Stay connected for online classes, assignments and shared housing. Shop affordable internet and compare monthly costs and equipment."
+  ],
+  "/internet-for/work-from-home": [
+    "Best Internet for Working From Home | Shop Fast Plans",
+    "Shop internet for video meetings, cloud apps and large file uploads. Compare fiber and cable speeds and monthly rates for your home office."
+  ],
+  "/internet-for/large-households": [
+    "Internet for Large Households | Shop Gigabit Plans",
+    "Keep the whole household connected while everyone streams, games or works online. Compare higher-speed internet and monthly prices."
+  ],
+  "/internet-for/smart-home": [
+    "Internet for Smart Homes | Shop Fast Connections",
+    "Keep cameras, doorbells, smart devices and everyday Wi-Fi connected. Compare upload speeds, internet prices and equipment options."
+  ],
+  "/switch/spectrum-alternatives": [
+    "Spectrum Internet Alternatives | Shop New-Customer Deals",
+    "Ready to switch from Spectrum? Explore fiber, cable and 5G alternatives for a lower monthly bill, faster uploads or a different connection."
+  ],
+  "/switch/xfinity-alternatives": [
+    "Xfinity Internet Alternatives | Find a Better Deal",
+    "Shop alternatives to Xfinity for faster uploads, a lower bill or a different network. Compare replacement plans before you cancel service."
+  ],
+  "/switch/att-alternatives": [
+    "AT&T Internet Alternatives | Shop Replacement Plans",
+    "Explore alternatives to AT&T Fiber, older wired service and Internet Air. Compare monthly prices, speeds and new-customer offers."
+  ],
+  "/switch/cox-alternatives": [
+    "Cox Internet Alternatives | Shop Better Internet Deals",
+    "Explore fiber, cable and wireless alternatives to Cox. Compare advertised rates, speeds and new-customer offers before you switch."
+  ],
+  "/switch/frontier-alternatives": [
+    "Frontier Internet Alternatives | Compare & Switch",
+    "Ready to replace DSL or switch fiber providers? Shop competing internet offers and compare monthly costs, speeds and service benefits."
+  ]
 });
-// Commercial landing pages use the same price source as their shopping cards.
+// Dynamic commercial prices are derived from the same offers shown on each destination.
 const national=strongest([...wired,...supplementalOffers()]);
-const fiber=strongest(wired.map(p=>({...p,offers:p.offers.filter(o=>o.technology==='fiber')})));
-const budget=strongest([...wired,...supplementalOffers()].map(p=>({...p,offers:p.offers.filter(o=>o.monthlyPrice>0&&o.monthlyPrice<50)})));
-const marketTitle=(base,h)=>priceTitle(base,{...h,text:h.entry?'From '+dollars(h.entry.monthlyPrice):'Plans & Deals'});
+const catalog=JSON.parse(readFileSync(resolve('src/data/providers.json'),'utf8')).providers;
+const budget=strongest(catalog.map(p=>({...p,plans:p.plans.filter(o=>typeof o.promoPrice==='number'&&o.promoPrice>0&&o.promoPrice<=50)})));
+const guideHook=slug=>strongest(guideCommercialOptions(slug).options.map(p=>({...p,offers:p.offers.filter(o=>p.startingPrice!==null&&o.monthlyPrice>=p.startingPrice)})));
+const fiber=guideHook('fiber'),cable=guideHook('cable'),wireless=guideHook('5g'),satellite=guideHook('satellite');
+const marketTitle=(base,h)=>priceTitle(base,{...h,text:h.entry?'From '+dollars(h.entry.monthlyPrice):'Plans & Pricing'});
 Object.assign(staticPages,{
  '/':[priceTitle('Internet Providers in Your Area',national),shoppingDescription('Shop the best home internet deals',national)],
  '/deals':[marketTitle('Best Internet Deals & Promotions',national),'Discover special offers for new internet customers, introductory discounts and service credits from leading providers. Order online in minutes.'],
- '/cheap-internet':[marketTitle('Cheap Internet Plans Under $50',budget),shoppingDescription('Shop internet deals under $50/mo',budget)],
+ '/cheap-internet':[budget.entry?'Cheap Internet Plans | Starting at '+dollars(budget.entry.monthlyPrice):'Cheap Internet Plans | Shop Affordable Offers',`Lower your monthly internet bill with affordable plans${budget.max?', speeds up to '+speed(budget.max):''}${budget.savings?' and new-customer savings':''}. Order online in minutes.`],
  '/movers':[marketTitle('Internet Service for Your New Home',national),'Shop new-customer internet deals for your new home. Choose your speed, order online and request installation before move-in day.'],
- '/internet-types/fiber':[priceTitle('Fiber Internet Providers',fiber),shoppingDescription('Shop fiber internet',fiber)]
+ '/internet-types/fiber':[priceTitle('Fiber Internet Providers',fiber),`Upgrade to fiber internet${fiber.max?' with speeds up to '+speed(fiber.max):''}. Enjoy fast uploads and explore new-customer offers. Order online in minutes.`],
+ '/internet-types/cable':[marketTitle('Cable Internet Providers',cable),'Shop cable internet from Spectrum, Xfinity and Optimum. Compare advertised speeds and monthly rates, then explore special offers for new customers.'],
+ '/internet-types/5g':[marketTitle('5G Home Internet Plans',wireless),'Shop T-Mobile Home Internet and AT&T Internet Air. Explore unlimited data options, included gateway equipment and simple home setup.'],
+ '/internet-types/satellite':[marketTitle('Satellite Internet Plans',satellite),'Shop satellite internet from Viasat and Starlink. Explore service beyond traditional wired networks, monthly prices and installation options.'],
+ '/wireless-internet':['Wireless Internet Plans | Shop 5G & Satellite','Explore home internet without a new cable line. Compare 5G and satellite monthly rates, data options, equipment and new-customer offers.'],
+ '/fastest-internet':[`Fastest Internet Plans | Speeds Up to ${speed(max)}`,'Shop gigabit and multi-gig internet for gaming, streaming, large downloads and connected homes. Compare prices and new-customer offers.'],
+ '/no-contract-internet':[`No-Contract Internet | Plans From ${dollars(noContract.monthlyPrice)}`,'Shop home internet without an annual service commitment. Compare monthly rates, speeds and cancellation terms before you order.'],
+ '/provider/metronet':[`MetroNet Internet | Legacy Plans & T-Mobile Fiber`,`Explore MetroNet’s legacy fiber rates and current T-Mobile Fiber offers. Compare speeds and monthly prices before choosing your next plan.`]
 });
 // Keep inherited title mappings intact; independent articles supply their own titles.
 if(editorialMigrationActive){for(const p of readSuccessorMetadata())blog.set(p.path,meta(p.title,p.description));}
@@ -151,7 +291,7 @@ export function internet4AllMetadata(input,fallback={}){
   if(c.family==='comparison')return comparisonMeta(c.options.map(o=>o.name),path);
   if(p)return providerMeta(p,c.family==='deals-provider');
  }
- if(family==='cheap-state'){const state=expansionStateDirectory().find(x=>x.state===slug.toUpperCase()||x.name.toLowerCase().replace(/\s+/g,'-')===slug);const st=state?.name||label(slug),market=state?getStateMarket(state.state):null;const h=strongest((market?.providers??[]).map(p=>({...p,offers:p.offers.filter(o=>o.monthlyPrice>0&&o.monthlyPrice<50)})),{local:true});return meta(priceTitle(`Cheap Internet in ${st}`,h),shoppingDescription(`Shop affordable internet deals in ${st}`,h));}
+ if(family==='cheap-state'){const state=expansionStateDirectory().find(x=>x.state===slug.toUpperCase()||x.name.toLowerCase().replace(/\s+/g,'-')===slug);const st=state?.name||label(slug),market=state?getStateMarket(state.state):null;const h=strongest((market?.providers??[]).map(p=>({...p,offers:p.offers.filter(o=>o.monthlyPrice>0&&o.monthlyPrice<=55)})),{local:true});return meta(priceTitle(`Cheap Internet in ${st}`,h),shoppingDescription(`Shop affordable internet deals in ${st}`,h));}
  const r=getRouteRecord(path);if(r&&['city','neighborhood','zip','state','provider-city','provider-state'].includes(family)){
   const m=getTemplateMarket(path);if(m){const p=family.startsWith('provider-')?m.providers[0]:null;const place=family.endsWith('state')?label(slug):family==='neighborhood'?`${m.name}, ${getRouteRecord(r.parent)?.name||m.name}, ${r.state}`:`${m.name}, ${r.state}`;return localMeta(family,place,!family.startsWith('provider-')&&['city','neighborhood','zip'].includes(family)?[...m.providers,...getSupplementalMarket(m.zipCodes)]:m.providers,{provider:p,zip:family==='zip'?r.market:null,area:family==='neighborhood'});}
  }
