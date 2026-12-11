@@ -196,6 +196,9 @@ if(editorialMigrationActive){
  }
  if(listIndexablePaths().length!==beforeIndex-6+categoryDelta||listRenderablePaths().length!==beforeRenderable-6)throw Error('Unexpected independent editorial publication delta');
 }
+// Independent launch: retire the inherited assistance alias after the immutable historical inventory checks.
+if(decisions.get('/provider-programs')?.decision!=='REDIRECT')throw Error('Unexpected retired assistance alias');
+set('/provider-programs','support','WITHHELD','INDEPENDENT_LAUNCH_RETIRED_ALIAS');
 export function listLegacySeoDispositions(){return legacyRows;}
 export function listProposedRedirects(){return approved;}
 export function listUnresolvedPositivePaths(){return release.unresolvedHistoricalPositivePaths;}
