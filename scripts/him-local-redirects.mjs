@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {readFileSync,writeFileSync} from 'node:fs';
+import {readFileSync,writeFileSync,existsSync,unlinkSync} from 'node:fs';
 import {join} from 'node:path';
 import {SITE,getSeoDisposition} from '../src/lib/seo-publication.mjs';
 import {publicationLocalRedirects} from '../src/lib/him-article-migration.mjs';
@@ -19,6 +19,7 @@ export function localRedirectRules(){
 }
 export function writeLocalRedirects(root){
  const rules=localRedirectRules();
+ if(!rules.length){const p=join(root,'_redirects');if(existsSync(p))unlinkSync(p);return 0;}
  for(const r of rules){
   const html=readFileSync(join(root,r.from.slice(1),'index.html'),'utf8'),v=inspectHtml(html);
   assert(v.redirect&&v.refreshTargets.length===1&&v.refreshTargets[0],r.from+' missing redirect HTML');
