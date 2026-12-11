@@ -57,8 +57,14 @@ export function audit({pages,eligibility,origin=ORIGIN,preview=true,legacyArticl
 export function planParts(entries,origin=ORIGIN){
  const groups=new Map(),seen=new Set();
  for(const {url,family} of entries){const u=new URL(url);if(u.origin!==origin||u.search||u.hash||!u.pathname.endsWith('/')||seen.has(url)||! /^[a-z][a-z0-9-]*$/.test(family))throw Error('Invalid sitemap URL or family: '+url);seen.add(url);const g=groups.get(family)??[];g.push(url);groups.set(family,g);}
+ // Stable, deterministic sitemap partition: first 28,000 URLs, then the remainder.
+ // Keep a 50,000 hard limit for future growth, as required by the sitemap protocol.
+ const ordered=[...groups].sort(([a],[b])=>a.localeCompare(b)).flatMap(([,urls])=>urls.sort());
  const parts=[];
- for(const [family,urls] of [...groups].sort(([a],[b])=>a.localeCompare(b))){urls.sort();for(let i=0;i<urls.length;i+=10000){const file='sitemap-'+family+(urls.length>10000?'-'+(1+i/10000):'')+'.xml';const chunk=urls.slice(i,i+10000);parts.push({file,urls:chunk,xml:'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+chunk.map(u=>'<url><loc>'+esc(u)+'</loc></url>').join('')+'</urlset>'});}}
+ for(let offset=0,i=1;offset<ordered.length;i++){
+  const limit=i===1?28000:50000,chunk=ordered.slice(offset,offset+limit),file='sitemap-'+i+'.xml';
+  parts.push({file,urls:chunk,xml:'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+chunk.map(u=>'<url><loc>'+esc(u)+'</loc></url>').join('')+'</urlset>'});offset+=chunk.length;
+ }
  return {parts,index:'<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+parts.map(p=>'<sitemap><loc>'+esc(origin+'/'+p.file)+'</loc></sitemap>').join('')+'</sitemapindex>'};
 }
 export function* walkPages(root,dir=root){for(const e of readdirSync(dir,{withFileTypes:true})){const p=join(dir,e.name);if(e.isDirectory())yield* walkPages(root,p);else if(e.name==='index.html'||(dir===root&&e.name==='404.html'))yield {path:e.name==='404.html'?'/404':'/'+relative(root,dir).split(sep).join('/'),html:readFileSync(p,'utf8')};}}

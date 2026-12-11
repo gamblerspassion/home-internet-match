@@ -36,4 +36,4 @@ try{
  assert(!readFileSync(join(root,'robots.txt'),'utf8').includes('Disallow: /\n'));
  Object.assign(summary,{sitemapUrls:eligibility.length,sitemapParts:parts.parts.map(p=>({file:p.file,count:p.urls.length})),activeLocalRedirects,inheritedRedirectsNotActivated:listProposedRedirects().length-localArticleRedirects().length,defaultDeployDirectoryUntouched:true,orderSubmissionEnabled:false});
  writeFileSync(join(evidence,'summary.json'),JSON.stringify(summary,null,2));console.log(JSON.stringify(summary,null,2));
-}finally{rmSync(root,{recursive:true,force:true});}
+}finally{if(process.env.HIM_RETAIN_PRIVATE_AUDIT_OUTPUT!=='true')rmSync(root,{recursive:true,force:true});}
