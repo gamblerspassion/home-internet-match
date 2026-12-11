@@ -14,7 +14,7 @@ Considering EarthLink for your home? [Compare internet providers in your ZIP](/c
 
 | Provider | Selected plan | Monthly service from |
 |---|---|---:|
-| [Kinetic](/provider/kinetic/) | Fiber 100 | $19.99 |
+| [Kinetic](/provider/kinetic/) | Fiber 100 | $24.99 |
 | [Frontier](/provider/frontier/) | Fiber 200 | $29.99 |
 | [Spectrum](/provider/spectrum/) | Internet Advantage 100 | $30 |
 | [T-Mobile Fiber](/provider/tmobile-fiber/) | Fiber 300 Mbps | $35 |

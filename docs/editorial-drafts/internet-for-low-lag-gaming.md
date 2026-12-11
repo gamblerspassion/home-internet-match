@@ -14,7 +14,7 @@ Looking for internet that can handle online gaming and large updates? [Compare f
 
 | Provider | Plan | Monthly service from |
 |---|---|---:|
-| [Kinetic](/provider/kinetic/) | Fiber 1 Gig | $39.99 |
+| [Kinetic](/provider/kinetic/) | Fiber 1 Gig | $59.99 |
 | [Frontier](/provider/frontier/) | Fiber 500 | $44.99 |
 | [T-Mobile Fiber](/provider/tmobile-fiber/) | Fiber 1 Gig | $55 |
 

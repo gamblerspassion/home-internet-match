@@ -14,7 +14,7 @@ Tired of slow DSL? [Compare internet providers in your ZIP](/check-availability/
 
 | Provider | Plan | Monthly starting rate |
 |---|---|---:|
-| [Kinetic](/provider/kinetic/) | Fiber 100 | $19.99 |
+| [Kinetic](/provider/kinetic/) | Fiber 100 | $24.99 |
 | [Frontier](/provider/frontier/) | Fiber 200 | $29.99 |
 | [AT&T Fiber](/provider/att-fiber/) | Internet 300 | $35 |
 

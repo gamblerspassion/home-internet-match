@@ -14,7 +14,7 @@ Ready to upgrade to fiber? [Find internet plans in your ZIP](/check-availability
 
 | Provider | Plan | Monthly starting rate |
 |---|---|---:|
-| [Kinetic](/provider/kinetic/) | Fiber 100 | $19.99 |
+| [Kinetic](/provider/kinetic/) | Fiber 100 | $24.99 |
 | [Frontier](/provider/frontier/) | Fiber 200 | $29.99 |
 | [Verizon Fios](/provider/verizon-fios/) | 300 Mbps | $30 |
 | [AT&T Fiber](/provider/att-fiber/) | Internet 300 | $35 |

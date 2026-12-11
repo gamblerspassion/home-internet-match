@@ -32,9 +32,9 @@ Sources: [Netflix speed recommendations](https://help.netflix.com/en/node/306) a
 
 | Tier | Example plan | Monthly service from |
 |---|---|---:|
-| 100 Mbps | [Kinetic Fiber 100](/provider/kinetic/) | $19.99 |
+| 100 Mbps | [Kinetic Fiber 100](/provider/kinetic/) | $24.99 |
 | 300 Mbps | [T-Mobile Fiber 300 Mbps](/provider/tmobile-fiber/) | $35 |
-| 1 Gig | [Kinetic Fiber 1 Gig](/provider/kinetic/) | $39.99 |
+| 1 Gig | [Kinetic Fiber 1 Gig](/provider/kinetic/) | $59.99 |
 
 Qualifying address, new-customer and applicable AutoPay requirements apply. Equipment, taxes and fees may be additional.
 

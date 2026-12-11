@@ -8,13 +8,13 @@ tags: ["affordable internet","internet under $50","budget"]
 featured: false
 ---
 
-Looking for internet under $50? Shop fiber and cable offers from $19.99/mo at eligible addresses. [Shop affordable internet in your ZIP](/check-availability/) to find plans you can request. A service rate under $50 does not guarantee a total bill below $50.
+Looking for internet under $50? Shop fiber and cable offers from $24.99/mo at eligible addresses. [Shop affordable internet in your ZIP](/check-availability/) to find plans you can request. A service rate under $50 does not guarantee a total bill below $50.
 
 ## Internet plans advertised under $50
 
 | Provider | Plan | Listed monthly service rate |
 |---|---|---:|
-| [Kinetic](/provider/kinetic/) | Fiber 100 | $19.99 |
+| [Kinetic](/provider/kinetic/) | Fiber 100 | $24.99 |
 | [Frontier](/provider/frontier/) | Fiber 200 | $29.99 |
 | [Spectrum](/provider/spectrum/) | Internet Advantage 100 | $30 |
 | [Verizon Fios](/provider/verizon-fios/) | Fios 300 Mbps | $30 |
@@ -67,7 +67,7 @@ Use the service rate to calculate how much you can spend on required equipment a
 
 | Advertised service rate | Remaining monthly budget before other charges |
 |---:|---:|
-| $19.99 | $30.01 |
+| $24.99 | $25.01 |
 | $29.99 | $20.01 |
 | $30 | $20 |
 | $35 | $15 |

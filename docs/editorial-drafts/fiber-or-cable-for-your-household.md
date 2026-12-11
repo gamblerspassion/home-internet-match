@@ -14,7 +14,7 @@ Thinking about switching from cable to fiber? [Compare internet plans at your ZI
 
 | Speed | Fiber example | Cable-provider example |
 |---|---|---|
-| Entry | [Kinetic Fiber 100](/provider/kinetic/) — $19.99/mo | [Spectrum Advantage 100](/provider/spectrum/) — $30/mo |
+| Entry | [Kinetic Fiber 100](/provider/kinetic/) — $24.99/mo | [Spectrum Advantage 100](/provider/spectrum/) — $30/mo |
 | 500 Mbps | [Frontier Fiber 500](/provider/frontier/) — $44.99/mo | [Spectrum Premier 500](/provider/spectrum/) — $40/mo |
 | 1 Gig | [T-Mobile Fiber 1 Gig](/provider/tmobile-fiber/) — $55/mo | [Spectrum Internet Gig](/provider/spectrum/) — $60/mo |
 

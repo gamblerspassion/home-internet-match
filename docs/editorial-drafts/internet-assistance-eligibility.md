@@ -14,7 +14,7 @@ Looking for a lower internet bill? [Compare affordable internet plans near your 
 
 | Provider | Selected plan | Monthly service from |
 |---|---|---:|
-| [Kinetic](/provider/kinetic/) | Fiber 100 | $19.99 |
+| [Kinetic](/provider/kinetic/) | Fiber 100 | $24.99 |
 | [Spectrum](/provider/spectrum/) | Internet Advantage 100 | $30 |
 | [T-Mobile Fiber](/provider/tmobile-fiber/) | Fiber 300 Mbps | $35 |
 
