@@ -1,0 +1,9 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {strongest,benefits} from '../src/lib/him-search-hooks.mjs';
+const plan=(monthlyPrice,downloadMbps,extra={})=>({monthlyPrice,downloadMbps,technology:'fiber',...extra});
+const rows=(...offers)=>[{name:'Test Provider',slug:'test',offers}];
+test('lowest price wins rather than arbitrarily selecting a gigabit or 500 Mbps plan',()=>{const h=strongest(rows(plan(29.99,100),plan(40,500),plan(60,1000),plan(120,8000)));assert.equal(h.text,'Plans From $29.99/mo');assert.equal(h.max,8000);assert.deepEqual(benefits(h),['Plans from $29.99/mo.','Compare speeds up to 8 Gig.']);});
+test('multi-gig maximum wins when entry price is above the low-price threshold',()=>{const h=strongest(rows(plan(35,300),plan(60,1000),plan(100,5000)));assert.equal(h.text,'Up to 5 Gig');assert.equal(h.entry.monthlyPrice,35);assert.deepEqual(benefits(h),['Compare speeds up to 5 Gig.','Plans from $35/mo.']);});
+test('does not promote typical wireless ranges, burst speeds, copper or unpriced plans as fixed speeds',()=>{const h=strongest(rows(plan(50,300,{technology:'5g',speedEvidence:{kind:'typical-range',maxMbps:498}}),plan(39.99,200,{technology:'satellite',speedEvidence:{kind:'network-baseline',burstMbps:200}}),plan(40,100,{technology:'dsl'}),plan(null,8000)));assert.equal(h.text,'Plans From $39.99/mo');assert.equal(h.max,0);});
+test('select-market price is qualified; expired and historical offers excluded',()=>{const h=strongest(rows(plan(1,100,{historicalPrice:true}),plan(2,100,{offerExpiration:'2000-01-01'}),plan(29.99,200,{marketSpecificPromotion:true})));assert.equal(h.text,'Plans From $29.99/mo');assert.deepEqual(benefits(h),['Plans from $29.99/mo in select areas.']);});
+test('no invented numeric benefit',()=>assert.equal(strongest(rows()).text,'Find Your Internet Match'));
