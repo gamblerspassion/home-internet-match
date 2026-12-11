@@ -1,5 +1,6 @@
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
+import {isIndexable} from '../src/lib/seo-publication.mjs';
 import {mkdirSync,writeFileSync} from 'node:fs';
 import {listZipCodes,getZipMarket} from '../src/lib/commercial-market.mjs';
 import {getSupplementalMarket} from '../src/lib/supplemental-market.mjs';
@@ -27,7 +28,7 @@ try{
    try{
     const res=await page.goto(origin+path,{waitUntil:'domcontentloaded',timeout:60000});assert.equal(res.status(),200,path);
     assert.equal(await page.locator('body').getAttribute('data-him-result-design'),'candidate');
-    assert.match(await page.locator('meta[name=robots]').getAttribute('content'),/noindex/);
+    const robots=await page.locator('meta[name=robots]').getAttribute('content');if(process.env.HIM_AUDIT_PRIVATE_STATIC==='true')assert.equal(robots,isIndexable(new URL(path,origin).pathname)?'index, follow':'noindex, follow');else assert.match(robots,/noindex/);
     await fn(row);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
     assert.deepEqual(errors,[]);
    }catch(e){row.failure=String(e);failures.push(row);}finally{page.off('pageerror',onError);results.push(row);console.log('RESULT_CHECKOUT',JSON.stringify(row));}

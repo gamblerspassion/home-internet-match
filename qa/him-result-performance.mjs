@@ -4,6 +4,7 @@ import {chromium} from 'playwright';
 import {mkdirSync,writeFileSync} from 'node:fs';
 import {listTemplatePaths} from '../src/lib/template-market.mjs';
 import assert from 'node:assert/strict';
+import {isIndexable} from '../src/lib/seo-publication.mjs';
 const origin='http://127.0.0.1:4173';
 const pick=(family,preferred)=>{const p=listTemplatePaths(family);return (p.find(x=>x===preferred)||p.find(x=>x.includes('spectrum'))||p[0])+'/';};
 const routes=[['homepage','/'],['state-directory','/internet-providers/'],['large-city','/internet-providers/new-york-ny/'],['supplemental-state','/internet-providers/hawaii/'],['supplemental-provider-state','/provider/tmobile-5g/texas/'],['state','/internet-providers/ohio/'],['city','/internet-providers/cincinnati-oh/'],['neighborhood','/internet-providers/oh/cincinnati-avondale/'],['zip','/internet-providers/zip/01002/'],['zip-results','/zip-results/?zip=45238'],['availability','/check-availability/'],['provider','/provider/spectrum/'],['provider-state',pick('provider-state','/provider/spectrum/ohio')],['provider-city','/provider/spectrum/cincinnati-oh/'],['comparison',pick('comparison','/compare/spectrum-vs-brightspeed')],['directory','/providers/']];
@@ -19,7 +20,7 @@ for(const [name,path] of routes){
   if(name.startsWith('supplemental-'))assert(html.includes('data-supplemental-editorial='),'Missing supplemental editorial layout '+path);
   if(name==='provider')assert(html.includes('him-national-provider-editorial'),'Missing national profile');
   if(name==='state-directory')assert(html.includes('data-state-directory='),'Missing state directory');
-  assert(/noindex,\s*nofollow/.test(html),'Preview indexing guard missing');
+  if(process.env.HIM_AUDIT_PRIVATE_STATIC==='true'){const expected=isIndexable(new URL(path,origin).pathname)?'index, follow':'noindex, follow';assert(html.includes('content="'+expected+'"'),'Private static robots mismatch: '+path);}else assert(/noindex,\s*nofollow/.test(html),'Preview indexing guard missing');
   chrome=await launch({chromePath:chromium.executablePath(),chromeFlags:['--headless=new','--no-sandbox','--disable-dev-shm-usage','--proxy-server=http://127.0.0.1:9','--proxy-bypass-list=127.0.0.1;localhost']});
   const run=await lighthouse(origin+path,{port:chrome.port,output:'json',logLevel:'error',onlyCategories:['performance'],formFactor:'mobile',maxWaitForLoad:60000});
   const lhr=run.lhr;
