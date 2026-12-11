@@ -2,8 +2,9 @@
 import {readFileSync,readdirSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {getRouteRecord} from './geographic-routes.mjs';
-import {getTemplateMarket} from './template-market.mjs';
-import {getNationalAdvertisedMarket} from './commercial-market.mjs';
+import {getTemplateMarket,listTemplatePaths} from './template-market.mjs';
+import {listRecoveredCityPaths} from './recovered-city-shopping.mjs';
+import {getNationalAdvertisedMarket,getStateMarket} from './commercial-market.mjs';
 import {supplementalLocalContext,getSupplementalExpansionFamily,expansionStateDirectory} from './supplemental-local.mjs';
 import {historicalEditorialGuide} from './historical-editorial-guides.mjs';
 import {historicalLocationGuide} from './historical-location-guides.mjs';
@@ -13,7 +14,7 @@ import {reviewedCommercialMetadata} from './him-reviewed-commerce.mjs';
 import {supplementalOffers} from './supplemental-catalog.mjs';
 import {getSupplementalMarket} from './supplemental-market.mjs';
 import {metroNetLegacyPlans} from './metronet-legacy.mjs';
-import {dollars,speed,offerRows,strongest,benefits} from './him-search-hooks.mjs';
+import {dollars,speed,offerRows,strongest,shoppingDescription,priceTitle} from './him-search-hooks.mjs';
 const wired=getNationalAdvertisedMarket();
 const providers=new Map([...wired,...supplementalOffers()].map(x=>[x.slug,x]));
 const label=s=>s.split('-').map(w=>w? w[0].toUpperCase()+w.slice(1):'').join(' ');
@@ -56,24 +57,30 @@ const staticPages={
 };
 const blog=new Map();for(const file of readdirSync(resolve('src/content/blog')).filter(f=>f.endsWith('.md'))){const f=readFileSync(resolve('src/content/blog',file),'utf8').split('---')[1];const val=k=>f.match(new RegExp('^'+k+':\\s*(.+)$','m'))?.[1].trim().replace(/^['"]|['"]$/g,'');const t=val('title'),d=val('description');if(t&&d)blog.set('/blog/'+file.slice(0,-3),meta(t.replace(/\s+(?:in|for) 2027\b/g,'').replace(/2027 buyer's guide/g,'buyer’s guide').replace(/2027 guide/g,'buyer’s guide').replace(/\s{2,}/g,' ').trim(),d));}
 const categories={guides:['Internet Buying & Setup Guides','Find practical help choosing a provider, comparing plan prices and getting your home connected.'],comparisons:['Internet Provider & Technology Comparisons','Compare connection types, plan costs and speed needs before choosing your next home internet service.'],deals:['Internet Deals Articles & Savings Guides','Explore plan offers, ways to reduce your internet bill and questions to ask before ordering.'],moving:['Moving & Internet Setup Guides','Get ready for moving day with tips for ordering internet, scheduling setup and testing your new connection.'],technology:['Home Internet Technology Explained','Learn how different internet connections work and compare equipment, speeds and installation needs.'],tips:['Home Internet Tips & Troubleshooting','Get practical tips for Wi-Fi, household speed needs and making better use of your internet plan.'],news:['Internet Industry News & Updates','Read updates about broadband and home internet services.']};
-// One compelling hook per title; describe both extremes separately, not a fictitious paired plan.
-const withHook=(base,hook)=>`${base} — ${hook}`;
+// Identical price-first title structure for every geographic market. Keep full geography when needed for uniqueness.
+const cityNames=new Map();
+for(const path of new Set([...listTemplatePaths('city'),...listRecoveredCityPaths()])){
+ const r=getRouteRecord(path);if(!r?.name)continue;
+ const key=r.name.toLowerCase(),states=cityNames.get(key)||new Set();states.add(r.state);cityNames.set(key,states);
+}
 function localMeta(f,place,rows,{provider,zip,area}={}){
- const h=strongest(provider?[provider]:rows),brand=provider?.name;
- const location=zip?`ZIP ${zip} (${place})`:place;
- const base=provider?`${brand}${/internet|fiber|fios|starlink/i.test(brand)?'':' Internet'} in ${place}`:zip?`Internet in ${zip} | ${place}`:area?`${place} Internet`:`${place} Internet Providers`;
- let title=withHook(base,h.text);
- if(title.length>65){const compact=provider?`${brand} in ${place}`:zip?`${zip} Internet | ${place}`:`${place} Internet`;title=withHook(compact,h.mode==='price'?`From ${dollars(h.entry.monthlyPrice)}`:h.text);}
- const start=provider?`Find the right ${brand} plan in ${location}.`:`Find your internet match in ${location}.`;
- const full=desc(start,...benefits(h),'Shop the right plan for your home.');
- const short=desc(start,...benefits(h),'Check your ZIP.');
- return meta(title,full.length<=165?full:short);
+ const h=strongest(provider?[provider]:rows,{local:true}),brand=provider?.name;
+ const name=place.replace(/, [A-Z]{2}$/,'');
+ const location=zip?`${place} (${zip})`:f==='city'&&cityNames.get(name.toLowerCase())?.size===1?name:place;
+ const providerName=brand&&`${brand}${/internet|fiber|fios|starlink/i.test(brand)?'':' Internet'}`;
+ const base=provider?`${providerName} in ${place}`:zip?`${zip} Internet Providers | ${place}`:area?`${place} Internet`:`${place} Internet Providers`;
+ const compact=provider?`${brand} in ${place}`:zip?`${zip} Internet`: `${place} Internet`;
+ const lead=provider?`Shop ${providerName} in ${location}`:`Shop the best internet deals in ${location}`;
+ return meta(priceTitle(base,h,{compact}),shoppingDescription(lead,h));
 }
 function providerMeta(p,deals=false){
- const h=strongest([p]),base=`${p.name}${/internet|fiber|fios|starlink/i.test(p.name)?'':' Internet'}${deals?' Deals':''}`;
- return meta(withHook(base,h.text),desc(`Find the right ${p.name} plan for your home.`,...benefits(h),'Compare plans and check availability.'));
+ const h=strongest([p]),brand=`${p.name}${/internet|fiber|fios|starlink/i.test(p.name)?'':' Internet'}`;
+ const base=brand+(deals?' Deals':' Plans');
+ const title=priceTitle(base,{...h,text:h.entry?`From ${dollars(h.entry.monthlyPrice)}`:'Plans & Pricing'});
+ const lead=deals?`Shop ${brand} deals for new customers`:`Shop ${brand}`;
+ return meta(title,shoppingDescription(lead,h));
 }
-function comparisonMeta(names,path){return meta(`${names.join(' vs. ')} — Who Gives You More?`,`Compare ${names.join(' and ')} prices, speeds and plan terms. Find the connection that fits your home and budget.`);}
+function comparisonMeta(names,path){return meta(`${names.join(' vs. ')} | Plans, Prices & Speeds`,`Compare ${names.join(' and ')} at matching speeds. See monthly rates, plan benefits and which provider offers more for your money.`);}
 const nationalOffers=offerRows(wired), low=nationalOffers[0], max=Math.max(...nationalOffers.filter(o=>!o.speedEvidence).map(o=>o.downloadMbps||0));
 const noContract=offerRows(wired.filter(p=>/no annual contract/i.test(p.contract||'')))[0];
 Object.assign(staticPages,{
@@ -121,6 +128,18 @@ Object.assign(staticPages,reviewedCommercialMetadata,{
  '/cheap-internet':[`Cheap Internet Under $50 — Plans From ${dollars(low.monthlyPrice)}`,'Compare home internet offers at $50 or less in qualifying markets. Shop advertised speeds, monthly rates and equipment terms by ZIP.'],
  '/resources':['Internet Buying Resources — Compare, Save & Switch','Use plan comparisons, bill analysis, speed tests and installation guides to choose the right internet plan for your home.']
 });
+// Commercial landing pages use the same price source as their shopping cards.
+const national=strongest([...wired,...supplementalOffers()]);
+const fiber=strongest(wired.map(p=>({...p,offers:p.offers.filter(o=>o.technology==='fiber')})));
+const budget=strongest([...wired,...supplementalOffers()].map(p=>({...p,offers:p.offers.filter(o=>o.monthlyPrice>0&&o.monthlyPrice<50)})));
+const marketTitle=(base,h)=>priceTitle(base,{...h,text:h.entry?'From '+dollars(h.entry.monthlyPrice):'Plans & Deals'});
+Object.assign(staticPages,{
+ '/':[priceTitle('Internet Providers in Your Area',national),shoppingDescription('Shop the best home internet deals',national)],
+ '/deals':[marketTitle('Best Internet Deals & Promotions',national),'Discover special offers for new internet customers, introductory discounts and service credits from leading providers. Order online in minutes.'],
+ '/cheap-internet':[marketTitle('Cheap Internet Plans Under $50',budget),shoppingDescription('Shop internet deals under $50/mo',budget)],
+ '/movers':[marketTitle('Internet Service for Your New Home',national),'Shop new-customer internet deals for your new home. Choose your speed, order online and request installation before move-in day.'],
+ '/internet-types/fiber':[priceTitle('Fiber Internet Providers',fiber),shoppingDescription('Shop fiber internet',fiber)]
+});
 // Keep inherited title mappings intact; independent articles supply their own titles.
 if(editorialMigrationActive){for(const p of readSuccessorMetadata())blog.set(p.path,meta(p.title,p.description));}
 export function internet4AllMetadata(input,fallback={}){
@@ -132,7 +151,7 @@ export function internet4AllMetadata(input,fallback={}){
   if(c.family==='comparison')return comparisonMeta(c.options.map(o=>o.name),path);
   if(p)return providerMeta(p,c.family==='deals-provider');
  }
- if(family==='cheap-state'){const st=expansionStateDirectory().find(x=>x.state===slug.toUpperCase())?.name||slug.toUpperCase();return meta(`Cheap Internet in ${st} — Find a Better Deal`,`Compare low-cost internet plans in ${st}. Review monthly prices, entry-level speeds and ways to get more for your money.`);}
+ if(family==='cheap-state'){const state=expansionStateDirectory().find(x=>x.state===slug.toUpperCase()||x.name.toLowerCase().replace(/\s+/g,'-')===slug);const st=state?.name||label(slug),market=state?getStateMarket(state.state):null;const h=strongest((market?.providers??[]).map(p=>({...p,offers:p.offers.filter(o=>o.monthlyPrice>0&&o.monthlyPrice<50)})),{local:true});return meta(priceTitle(`Cheap Internet in ${st}`,h),shoppingDescription(`Shop affordable internet deals in ${st}`,h));}
  const r=getRouteRecord(path);if(r&&['city','neighborhood','zip','state','provider-city','provider-state'].includes(family)){
   const m=getTemplateMarket(path);if(m){const p=family.startsWith('provider-')?m.providers[0]:null;const place=family.endsWith('state')?label(slug):family==='neighborhood'?`${m.name}, ${getRouteRecord(r.parent)?.name||m.name}, ${r.state}`:`${m.name}, ${r.state}`;return localMeta(family,place,!family.startsWith('provider-')&&['city','neighborhood','zip'].includes(family)?[...m.providers,...getSupplementalMarket(m.zipCodes)]:m.providers,{provider:p,zip:family==='zip'?r.market:null,area:family==='neighborhood'});}
  }
