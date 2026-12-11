@@ -67,7 +67,7 @@ const faqs = [
               const maxUpload = getMaxUpload(p);
               const minPrice = getMinPrice(p);
               const isFastest = maxSpeed > 1999;
-              const isCheapest = minPrice!==null&&minPrice<=40;
+              const isCheapest = minPrice!==null&&40>=minPrice;
               const entry=lowestAdvertisedPlan(p);
               return (
                 <tr>
