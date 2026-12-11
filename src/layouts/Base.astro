@@ -37,7 +37,7 @@ const {
   title: originalTitle,
   description: originalDescription = 'Compare home internet partner plans in your ZIP. Check advertised pricing, speeds, offer terms and service at your address.',
   canonical,
-  ogImage = '/OG-Image.png',
+  ogImage = '/him-social.png',
   noindex = false,
   noSuffix = true,
   schema,
@@ -54,6 +54,7 @@ const siteName = SITE_NAME;
 const fullTitle = formatSiteTitle(title, siteName, noSuffix);
 const canonicalUrl = canonicalFor(Astro.url.pathname);
 if(canonical && new URL(canonical,SITE).href!==canonicalUrl) throw Error('Conflicting canonical for '+Astro.url.pathname);
+const socialImage = new URL(ogImage,SITE).href;
 const indexable=!noindex&&isIndexable(Astro.url.pathname);
 const robots=publicationRobots(indexable);
 const schemas = schema
@@ -71,8 +72,10 @@ const schemas = schema
 
   <link rel="canonical" href={canonicalUrl} />
 
-  <!-- Preview identity -->
+  <!-- Home Internet Match identity -->
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon-48x48.png" sizes="48x48" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
   <link rel="manifest" href="/site.webmanifest" />
 
   <meta name="robots" content={robots} />
@@ -83,11 +86,18 @@ const schemas = schema
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonicalUrl} />
   <meta property="og:site_name" content={siteName} />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:image" content={socialImage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Home Internet Match — compare home internet plans" />
 
   <!-- Twitter -->
-  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={fullTitle} />
   <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={socialImage} />
+  <meta name="twitter:image:alt" content="Home Internet Match — compare home internet plans" />
 
   <!-- Preload fonts — non-blocking to avoid render-blocking LCP penalty -->
 

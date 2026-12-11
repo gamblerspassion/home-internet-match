@@ -1,0 +1,16 @@
+---
+import {SITE_ORIGIN} from '@lib/site-identity.mjs';
+const {target}=Astro.props;
+if(typeof target!=='string'||!/^\/blog\/[a-z0-9-]+\/$/.test(target))throw Error('Invalid article redirect');
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Article moved | Home Internet Match</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta http-equiv="refresh" content={'0;url='+target} />
+  <link rel="canonical" href={SITE_ORIGIN+target} />
+</head>
+<body><p>This article has moved. <a href={target}>Read the updated guide</a>.</p></body>
+</html>

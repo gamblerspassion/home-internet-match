@@ -34,7 +34,7 @@ export function generateWebsiteSchema() {
     '@type': 'WebSite',
     name: 'Home Internet Match',
     url: 'https://homeinternetmatch.com/',
-    description: 'Compare wired internet partner plans, advertised prices and service areas.',
+    description: 'Compare fiber, cable, 5G and satellite home internet plans, advertised prices and service areas.',
   };
 }
 
@@ -76,8 +76,8 @@ export function generateOrganizationSchema() {
     '@type': 'Organization',
     name: 'Home Internet Match',
     url: 'https://homeinternetmatch.com',
-    logo: 'https://homeinternetmatch.com/him-logo.webp',
-    description: 'Compare wired internet plans and service areas from participating providers.',
+    logo: 'https://homeinternetmatch.com/him-organization-logo.png',
+    description: 'Compare home internet plans and service areas from participating providers.',
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'Customer Service',

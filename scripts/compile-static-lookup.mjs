@@ -1,3 +1,4 @@
+import './him-brand-assets.mjs';
 import {writeResearchCardInputs} from './compile-research-card-inputs.mjs';
 import {writeNetworkReports} from './compile-network-reports.mjs';
 import {writeGeographicNavigation} from './compile-geographic-navigation.mjs';
