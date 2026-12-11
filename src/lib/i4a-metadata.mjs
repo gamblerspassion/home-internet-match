@@ -290,7 +290,7 @@ Object.assign(staticPages,{
 // Keep inherited title mappings intact; independent articles supply their own titles.
 if(editorialMigrationActive){for(const p of readSuccessorMetadata())blog.set(p.path,meta(p.title,p.description));}
 // Shorten only metadata; preserve the reviewed article content and URL.
-for(const [path,title] of Object.entries({'/blog/earthlink-network-and-billing':'EarthLink Internet | Compare Fiber & Wireless Alternatives','/blog/internet-assistance-eligibility':'Low-Income Internet | Affordable Plans & Assistance','/blog/switch-spectrum-to-verizon-fios':'Switch From Spectrum to Verizon Fios | Plans From $30/mo'})){if(blog.has(path))blog.set(path,{...blog.get(path),title});}
+for(const [path,title] of Object.entries({'/blog/earthlink-network-and-billing':'EarthLink Internet | Compare Fiber & Wireless Alternatives','/blog/internet-assistance-eligibility':'Low-Income Internet: Who Qualifies for Assistance?','/blog/switch-spectrum-to-verizon-fios':'Switch From Spectrum to Verizon Fios | Plans From $30/mo'})){if(blog.has(path))blog.set(path,{...blog.get(path),title});}
 export function internet4AllMetadata(input,fallback={}){
  const path=normalizePath(input), family=getSeoDisposition(path)?.family, slug=path.split('/').at(-1);
  if(staticPages[path])return meta(...staticPages[path]);if(blog.has(path))return blog.get(path);if(path.startsWith('/blog/category/')&&categories[slug])return meta(...categories[slug]);
