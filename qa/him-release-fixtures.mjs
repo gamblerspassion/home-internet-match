@@ -30,7 +30,7 @@ for(const [name,pages,error] of cases)assert(audit({...options,pages}).errors.so
 assert.equal(planParts(clean.entries).parts.flatMap(p=>p.urls).length,1);
 assert.equal(planParts(clean.entries).parts[0].urls[0],ORIGIN+target);
 assert.throws(()=>planParts([...clean.entries,...clean.entries]));
-assert.equal(publicationLocalRedirects().length,articleMigration.activation==='active'?38:1);
+assert.deepEqual(publicationLocalRedirects(),[]);
 assert.equal(publicationMode({}),'preview');
 assert.equal(publicationRobots(true,{}),'noindex, nofollow');
 assert.equal(publicationMode({HIM_PRIVATE_PUBLICATION_REHEARSAL:'true'}),'private-rehearsal');
