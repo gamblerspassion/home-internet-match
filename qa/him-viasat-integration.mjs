@@ -66,7 +66,7 @@ for(const path of routes){
 }
 assert.equal(routeCounts.national,1);assert.equal(routeCounts.state,51);assert(routeCounts.city>0);
 assert.equal(listIndexablePaths().length,54712);
-assert.equal(listRenderablePaths().length,56812+routes.length-1+31);
+assert.equal(listRenderablePaths().length,56812+routes.length-1-6);
 assert.equal(providerCitySales(v).plans.length,3);
 validateSupplementalExpansion();
 console.log('VIASAT_GEOGRAPHIC',JSON.stringify({...routeCounts,renderable:listRenderablePaths().length,indexable:listIndexablePaths().length}));

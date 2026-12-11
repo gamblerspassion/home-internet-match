@@ -40,5 +40,6 @@ export function readSuccessorMetadata(){
   return {slug:s,path,title,description,category,words};
  });
 }
-export function localArticleRedirects(){return editorialMigrationActive?editorialRedirects.slice():[];}
+// Old source slugs are reference-only mappings for internal link normalization, not public redirects.
+export function localArticleRedirects(){return [];}
 export function publicationLocalRedirects(){return [{from:'/provider-programs',to:'/low-income-internet/',status:301},...localArticleRedirects()];}

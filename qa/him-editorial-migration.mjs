@@ -48,9 +48,10 @@ const redirects=new Map(listProposedRedirects().map(r=>[r.from,r.to]));
 for(const r of editorialRedirects){
  const target=r.to.replace(/\/$/,'');
  if(editorialMigrationActive){
-  assert.equal(getSeoDisposition(r.from)?.decision,'REDIRECT');
+  assert.equal(getSeoDisposition(r.from)?.decision,'WITHHELD');
+  assert(!listRenderablePaths().includes(r.from),'Reference article must not be generated');
   assert.equal(getSeoDisposition(target)?.decision,'INDEX');
-  assert.equal(redirects.get(r.from),r.to);
+  assert(!redirects.has(r.from),'Reference article must not become a public redirect');
   assert(!redirects.has(target),'Successor redirect chain');
  }else{
   assert.equal(getSeoDisposition(r.from)?.decision,'INDEX');

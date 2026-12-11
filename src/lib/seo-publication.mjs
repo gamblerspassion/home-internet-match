@@ -184,11 +184,8 @@ if(editorialMigrationActive){
  }
  for(const r of editorialRedirects){
   if(decisions.get(r.from)?.family!=='blog'||!isIndex(r.from)||redirectSources.has(r.from)||!successors.has(normalizePath(r.to)))throw Error('Invalid editorial predecessor '+r.from);
-  const legacy=byLegacyPath.get(r.from);
-  if(legacy?.action==='EXACT_REDIRECT')throw Error('Inherited editorial redirect collision '+r.from);
-  set(r.from,'blog','REDIRECT',r.reason);
-  if(legacy){const updated={...legacy,action:'EXACT_REDIRECT',reason:r.reason,destination:r.to};legacyRows[legacyRows.indexOf(legacy)]=updated;byLegacyPath.set(r.from,updated);}
-  approved.push(r);redirectSources.add(r.from);
+  // Independent new-site article inventory: don't emit inherited source URLs.
+  set(r.from,'blog','WITHHELD','UNPUBLISHED_REFERENCE_ARTICLE');
  }
  for(const p of posts)index(p.path,'blog','INDEPENDENT_EDITORIAL_ARTICLE');
  for(const cat of ['guides','comparisons','news','tips','deals','technology','moving']){
@@ -197,7 +194,7 @@ if(editorialMigrationActive){
   if(now)index(path,'blog-category','NONEMPTY_INDEPENDENT_ARTICLE_CATEGORY');
   else utility(path,'blog-category','EMPTY_CATEGORY');
  }
- if(listIndexablePaths().length!==beforeIndex-6+categoryDelta||listRenderablePaths().length!==beforeRenderable+31)throw Error('Unexpected independent editorial publication delta');
+ if(listIndexablePaths().length!==beforeIndex-6+categoryDelta||listRenderablePaths().length!==beforeRenderable-6)throw Error('Unexpected independent editorial publication delta');
 }
 export function listLegacySeoDispositions(){return legacyRows;}
 export function listProposedRedirects(){return approved;}
