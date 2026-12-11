@@ -20,10 +20,10 @@ export function benefits(h){
  return [h.entry?`Plans from ${dollars(h.entry.monthlyPrice)}${h.entry.priceScope==='select-market'||h.entry.marketSpecificPromotion?' in select areas':''}.`:null,h.max?`Compare speeds up to ${speed(h.max)}.`:null].filter(Boolean);
 }
 const joinBenefits=items=>items.length<2?items.join(''):items.length===2?items.join(' and '):items.slice(0,-1).join(', ')+' and '+items.at(-1);
-export function shoppingDescription(lead,h,{order=true,limit=155}={}){
+export function shoppingDescription(lead,h,{order=true,limit=155,comma=true}={}){
  const items=[h.max?`speeds up to ${speed(h.max)}`:null,h.unlimited?'unlimited data':null,h.savings?'special savings for new customers':null].filter(Boolean);
  const end=order?' Order online in minutes.':'';
- const make=xs=>lead+(xs.length?(xs.length===1?' with ':', with ')+joinBenefits(xs):'')+'.'+end;
+ const make=xs=>lead+(xs.length?(xs.length===1||!comma?' with ':', with ')+joinBenefits(xs):'')+'.'+end;
  let result=make(items);
  if(result.length>limit&&items.includes('unlimited data'))result=make(items.filter(x=>x!=='unlimited data'));
  if(result.length>limit&&result.includes('special savings for new customers'))result=result.replace('special savings for new customers','new-customer savings');

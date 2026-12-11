@@ -82,9 +82,16 @@ function providerMeta(p,deals=false){
   const offer=deals?`Eligible new customers can get two months of ${brand} service on us. Shop speeds up to ${speed(h.max)} and order online in minutes.`:`Shop ${brand} with speeds up to ${speed(h.max)} and two months of service on us for eligible new customers. Order online in minutes.`;
   return meta(title,offer);
  }
+ const wirelessCopy={
+  'starlink':deals?'Explore Starlink residential satellite internet offers. Compare speed tiers, monthly rates and equipment costs for your home.':'Shop Starlink satellite internet for homes beyond the cable or fiber network. Compare residential plans, monthly rates and equipment.',
+  'viasat':deals?'Explore Viasat introductory rates for new customers, unlimited high-speed data options and professional installation. Order online in minutes.':'Get connected beyond the cable network with Viasat satellite internet. Explore unlimited high-speed data options and professional installation.',
+  'att-air':deals?'Shop AT&T Internet Air with unlimited data, an included All-Fi Hub and simple self-setup. Order online in minutes.':'Get home internet without a cable or fiber line. Shop AT&T Internet Air with unlimited data and an included All-Fi Hub.',
+  'tmobile-5g':deals?'Shop T-Mobile Home Internet with unlimited data options, included gateway equipment and eligible mobile-line savings. Order online in minutes.':'Shop T-Mobile Home Internet with unlimited data options and an included gateway. Enjoy simple home setup and order online in minutes.'
+ };
+ if(wirelessCopy[p.slug])return meta(title,wirelessCopy[p.slug]);
  const order=p.slug!=='starlink';
  const lead=deals?`Shop ${brand} deals`:`Shop ${brand}`;
- return meta(title,shoppingDescription(lead,h,{order}));
+ return meta(title,shoppingDescription(lead,h,{order,comma:false}));
 }
 function comparisonMeta(names,path){
  const a=names[0],b=names[1];
@@ -282,6 +289,8 @@ Object.assign(staticPages,{
 });
 // Keep inherited title mappings intact; independent articles supply their own titles.
 if(editorialMigrationActive){for(const p of readSuccessorMetadata())blog.set(p.path,meta(p.title,p.description));}
+// Shorten only metadata; preserve the reviewed article content and URL.
+for(const [path,title] of Object.entries({'/blog/earthlink-network-and-billing':'EarthLink Internet | Compare Fiber & Wireless Alternatives','/blog/internet-assistance-eligibility':'Low-Income Internet | Affordable Plans & Assistance','/blog/switch-spectrum-to-verizon-fios':'Switch From Spectrum to Verizon Fios | Plans From $30/mo'})){if(blog.has(path))blog.set(path,{...blog.get(path),title});}
 export function internet4AllMetadata(input,fallback={}){
  const path=normalizePath(input), family=getSeoDisposition(path)?.family, slug=path.split('/').at(-1);
  if(staticPages[path])return meta(...staticPages[path]);if(blog.has(path))return blog.get(path);if(path.startsWith('/blog/category/')&&categories[slug])return meta(...categories[slug]);
@@ -297,7 +306,15 @@ export function internet4AllMetadata(input,fallback={}){
  }
  if((family==='provider'||family==='deals-provider')&&providers.has(slug)){const p=providers.get(slug);return providerMeta(p,family==='deals-provider');}
  if(family==='comparison'||family==='historical-comparison'){const h=historicalEditorialGuide(path),names=h?h.options.map(o=>o.name):r.identity.split('|').map(x=>providers.get(x==='verizon'?'verizon-fios':x==='t-mobile-fiber'?'tmobile-fiber':x)?.name||label(x));return comparisonMeta(names,path);}
- if(family==='historical-provider'){const h=historicalEditorialGuide(path);if(h){const n=h.options[0].name;return meta(`${n}${/internet/i.test(n)?'':' Internet'} — Is It Right for Your Home?`,`Review ${n} connection options and service considerations. Compare the technology and plan terms for your household before checking availability.`);}}
+ if(family==='historical-provider'){const h=historicalEditorialGuide(path);if(h){const n=h.options[0].name;const specific={
+ 'altafiber':['altafiber Internet | Fioptics Plans & Alternatives','Explore altafiber Fioptics, upload speeds and equipment costs. Compare fiber service with other internet options for your home.'],
+ 'consolidated-communications':['Consolidated Communications | Fidium Brand Transition','Learn how Consolidated Communications is transitioning to Fidium. Review your existing service, account terms and home internet alternatives.'],
+ 'fidium':['Fidium Fiber Internet | Plans & Alternatives','Explore Fidium fiber, symmetrical speeds and equipment costs. Compare monthly rates and other fiber options before switching.'],
+ 'geolinks':['GeoLinks Internet | Fixed Wireless & Alternatives','Explore GeoLinks fixed wireless service, antenna installation and equipment requirements. Compare other internet options for your home.'],
+ 'lumen':['Lumen Internet | Consumer Service Changes','Learn what Lumen’s consumer fiber sale means for existing customers. Explore the provider transition and residential internet alternatives.'],
+ 'mediacom':['Mediacom Internet | Xtream & Bolt Alternatives','Explore Mediacom Xtream wired internet and Bolt fixed wireless. Compare data terms, equipment and other connections before switching.'],
+ 'verizon':['Verizon Home Internet | Fios vs. 5G Home','Explore the differences between Verizon Fios and cellular home internet. Compare connection types, coverage and available Fios offers.']
+ };return specific[slug]?meta(...specific[slug]):meta(n+' | Internet Options & Alternatives','Explore '+n+' service, connection types and installation requirements. Compare internet options for your home.');}}
  if(family==='historical-location'){const h=historicalLocationGuide(path);if(h)return meta(`Find Home Internet in ${h.name}, ${h.state}`,`Shopping for internet near ${h.name}, ${h.state}? Use your service ZIP to explore local connections and compare plan choices for your household.`);}
  return meta(String(fallback.title||label(slug)||'Home Internet Match'),String(fallback.description||`Explore ${label(slug).toLowerCase()} and home internet shopping information from Home Internet Match.`));
 }

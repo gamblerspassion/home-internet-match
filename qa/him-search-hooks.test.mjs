@@ -29,3 +29,5 @@ test('price remains primary in long geographic titles',()=>{
 });
 
 test('single benefit flows without an unnecessary comma',()=>{const h=strongest(rows(plan(55,5000)));assert.equal(shoppingDescription('Shop fiber internet',h),'Shop fiber internet with speeds up to 5 Gig. Order online in minutes.');});
+
+test('provider copy omits the unnecessary introductory comma',()=>{const h=strongest(rows(plan(35,5000,{priceNote:'New-customer offer'})));assert.equal(shoppingDescription('Shop AT&T Fiber',h,{comma:false}),'Shop AT&T Fiber with speeds up to 5 Gig and special savings for new customers. Order online in minutes.');});
