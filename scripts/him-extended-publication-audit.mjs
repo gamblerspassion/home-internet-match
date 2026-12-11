@@ -5,15 +5,14 @@ import {readFileSync,writeFileSync,mkdirSync,readdirSync,existsSync,statSync} fr
 import {join,resolve,relative,sep} from 'node:path';
 import assert from 'node:assert/strict';
 import sharp from 'sharp';
-import {inspect,walkPages,ORIGIN} from './him-publication-draft.mjs';
+import {inspect,walkPages,ORIGIN,decodeHtml} from './him-publication-draft.mjs';
 import {PRIVATE_OUTPUT,requirePreview} from '../src/lib/him-publication-mode.mjs';
 import {listSeoDispositions} from '../src/lib/seo-publication.mjs';
 requirePreview();
 const root=resolve(PRIVATE_OUTPUT),out=resolve('evidence/extended-publication');mkdirSync(out,{recursive:true});
 assert(existsSync(join(root,'index.html')),'Missing isolated static build');
 const detach=s=>Buffer.from(s).toString();
-const decode=s=>s.replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#(?:39|x27);/gi,"'").replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(+n));
-const attr=(tag,name)=>{const match=tag.match(new RegExp('(?:^|\\s)'+name+'\\s*=\\s*(?:"([^"]*)"|\\\'([^\\\']*)\\\'|([^\\s>]+))','i'));return match?decode(match[1]??match[2]??match[3]):null};
+const attr=(tag,name)=>{const match=tag.match(new RegExp('(?:^|\\s)'+name+'\\s*=\\s*(?:"([^"]*)"|\\\'([^\\\']*)\\\'|([^\\s>]+))','i'));return match?decodeHtml(match[1]??match[2]??match[3]):null};
 const files=new Set();function inventory(dir){for(const e of readdirSync(dir,{withFileTypes:true})){const p=join(dir,e.name);if(e.isDirectory())inventory(p);else files.add('/'+relative(root,p).split(sep).join('/'));}}inventory(root);
 const norm=p=>p==='/'?'/':p.replace(/\/+$/,'');
 const dispositions=new Map(listSeoDispositions().map(r=>[norm(r.path),r.decision]));
@@ -23,7 +22,7 @@ const present=p=>files.has(p)||files.has(norm(p)+'/index.html')||(p==='/'&&files
 const localTarget=(href,path)=>{
  try{const u=new URL(href,ORIGIN+(path==='/'?'/':norm(path)+'/'));if(u.origin!==ORIGIN)return null;return decodeURIComponent(u.pathname);}catch{return undefined;}
 };
-const issue=(list,obj)=>{if(list.length<2000)list.push(obj)};
+const issueCounts=new Map();const issue=(list,obj)=>{issueCounts.set(list,(issueCounts.get(list)??0)+1);if(list.length<2000)list.push(obj)};
 for(const {path,html} of walkPages(root)){
  counts.pages++;const v=inspect(html);if(path==='/404'||v.redirect)continue;
  const index=dispositions.get(norm(path))==='INDEX';if(index){counts.indexed++;if(v.title.length>65){counts.longTitles++;issue(lengthExamples,{path,type:'title',length:v.title.length,title:v.title});}if(v.description[0]?.length>155){counts.longDescriptions++;issue(lengthExamples,{path,type:'description',length:v.description[0].length});}}
@@ -55,6 +54,6 @@ try{const manifest=JSON.parse(readFileSync(join(root,'site.webmanifest'),'utf8')
 const sitemapIndex=readFileSync(join(root,'sitemap.xml'),'utf8'),parts=[...sitemapIndex.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);const sitemapPaths=new Set(),sitemapErrors=[];
 for(const part of parts){const p=localTarget(part,'/');const xml=readFileSync(join(root,p.slice(1)),'utf8');const locs=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);if(locs.length>50000||Buffer.byteLength(xml)>50*1024*1024)sitemapErrors.push({part,error:'Sitemap size limit'});for(const loc of locs){const path=localTarget(loc,'/');if(!path||!present(path)||dispositions.get(norm(path))!=='INDEX'||sitemapPaths.has(norm(path)))issue(sitemapErrors,{part,path,error:'Missing, duplicated or ineligible sitemap URL'});sitemapPaths.add(norm(path));}}
 if(sitemapPaths.size!==counts.indexed)issue(sitemapErrors,{error:'Sitemap count mismatch',actual:sitemapPaths.size,expected:counts.indexed});
-const summary={...counts,uniqueInternalTargets:uniqueTargets.size,brokenTargetCount:broken.size,brokenLinks:[...broken].map(([target,row])=>({target,...row})).sort((a,b)=>b.count-a.count),schemaTypes:types,schemaErrors,socialErrors,assets,sitemapParts:parts,sitemapUrls:sitemapPaths.size,sitemapErrors,lengthExamples,scope:'Static internal href targets and JSON-LD structure; no external link checks, runtime fragment checks, or Google rich-result eligibility claims.'};
+const summary={...counts,uniqueInternalTargets:uniqueTargets.size,brokenTargetCount:broken.size,brokenLinks:[...broken].map(([target,row])=>({target,...row})).sort((a,b)=>b.count-a.count),schemaTypes:types,schemaErrorCount:issueCounts.get(schemaErrors)??0,socialErrorCount:issueCounts.get(socialErrors)??0,schemaErrors,socialErrors,assets,sitemapParts:parts,sitemapUrls:sitemapPaths.size,sitemapErrors,lengthExamples,scope:'Static internal href targets and JSON-LD structure; no external link checks, runtime fragment checks, or Google rich-result eligibility claims.'};
 writeFileSync(join(out,'summary.json'),JSON.stringify(summary,null,2));console.log('EXTENDED_AUDIT '+JSON.stringify({...summary,brokenLinks:summary.brokenLinks.slice(0,20),schemaErrors:schemaErrors.slice(0,12),socialErrors:socialErrors.slice(0,12),lengthExamples:lengthExamples.slice(0,12)}));
 assert.equal(broken.size,0,'Broken internal link targets');assert.equal(schemaErrors.length,0,'Schema validation failures');assert.equal(socialErrors.length,0,'Social/asset failures');assert.equal(sitemapErrors.length,0,'Sitemap failures');

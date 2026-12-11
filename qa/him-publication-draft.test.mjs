@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,rmSync,existsSync} from 'node:fs';import {tmpdir} from 'node:os';import {join} from 'node:path';
-import {audit,planParts,draftPublication,ORIGIN} from '../scripts/him-publication-draft.mjs';
+import {audit,planParts,draftPublication,ORIGIN,inspect,decodeHtml} from '../scripts/him-publication-draft.mjs';
 const page=(path,{origin=ORIGIN,robots='noindex, nofollow',title='Compare internet',description='Local plans and terms',redirect=false}={})=>({path,html:'<html><head><title>'+title+'</title><meta name="description" content="'+description+'"><meta name="robots" content="'+robots+'"><link href="'+origin+(path==='/'?'/':path+'/')+'" rel="canonical">'+(redirect?'<meta http-equiv="refresh" content="0;url=/">':'')+'</head><body>Substantial local content</body></html>'});
 const eligibility=[{path:'/',family:'main'},{path:'/internet-providers/ohio',family:'states'}];
 test('actual pages drive the draft; utility, redirect and error pages remain excluded without deletion',()=>{const pages=[page('/'),page('/internet-providers/ohio'),page('/zip-results'),page('/provider-programs',{redirect:true}),page('/404')];const r=audit({pages,eligibility});assert.deepEqual(r.errors,[]);assert.deepEqual(r.counts,{rendered:5,eligible:2,excluded:1,redirects:1,notFound:1});assert.equal(r.duplicateTitles.length,1);assert.equal(r.duplicateDescriptions.length,1);assert.equal(planParts(r.entries).parts.length,1);});
@@ -18,3 +18,5 @@ test('large independent page strings do not retain HTML backing storage',async()
  const r=audit({pages:pages(),eligibility:Array.from({length:count},(_,i)=>({path:'/test-'+i,family:'cities'}))});if(r.errors.length||r.counts.eligible!==count)process.exit(1);console.log('Scanned '+count+' distinct 100KB pages under 96MB heap');`;
  const run=spawnSync(process.execPath,['--max-old-space-size=96','--input-type=module','-e',script],{encoding:'utf8',timeout:90000});assert.equal(run.status,0,run.stderr);assert.match(run.stdout,/Scanned 5000/);
 });
+
+test('identical metadata decodes Astro numeric ampersands and apostrophes consistently',()=>{assert.equal(decodeHtml('AT&#38;T &#x26; Cox &amp; Verizon &#x27; &apos;'),'AT&T & Cox & Verizon \' \'');assert.equal(decodeHtml('&amp;#38;'),'&#38;');const p=page('/',{title:'AT&#38;T Internet',description:'AT&#38;T offers'});assert.equal(inspect(p.html).description[0],'AT&T offers');assert.equal(inspect(p.html).title,'AT&T Internet');});

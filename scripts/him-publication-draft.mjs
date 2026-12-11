@@ -6,13 +6,18 @@ export const ORIGIN='https://homeinternetmatch.com';
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 // Copy short metadata strings out of the large HTML backing store. V8 substring views can otherwise retain entire pages.
 const detach=s=>Buffer.from(s,'utf8').toString('utf8');
-const decode=s=>s.replaceAll('&amp;','&').replaceAll('&quot;','"').replaceAll('&#39;',"'").replaceAll('&#x27;',"'");
-const attrs=s=>Object.fromEntries([...s.matchAll(/([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)].map(m=>[m[1].toLowerCase(),decode(m[2]??m[3])]));
+// One shared single-pass decoder: Astro may emit decimal or hexadecimal entities.
+export const decodeHtml=s=>String(s).replace(/&(?:amp|quot|apos|lt|gt|nbsp|#\d+|#x[0-9a-f]+);/gi,entity=>{
+ const key=entity.slice(1,-1).toLowerCase(),named={amp:'&',quot:'"',apos:"'",lt:'<',gt:'>',nbsp:'\u00a0'};
+ if(Object.hasOwn(named,key))return named[key];
+ const n=key.startsWith('#x')?parseInt(key.slice(2),16):Number(key.slice(1));return Number.isInteger(n)&&n>=0&&n<=0x10ffff?String.fromCodePoint(n):entity;
+});
+const attrs=s=>Object.fromEntries([...s.matchAll(/([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g)].map(m=>[m[1].toLowerCase(),decodeHtml(m[2]??m[3])]));
 const canon=(origin,path)=>origin+(path==='/'?'/':path.replace(/\/+$/,'')+'/');
 export function inspect(html){
  const head=html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1]??'';
  const tags=[...head.matchAll(/<(?:link|meta)\b[^>]*>/gi)].map(m=>attrs(m[0]));
- return {canonicals:tags.filter(t=>t.rel==='canonical').map(t=>t.href),robots:tags.filter(t=>t.name==='robots').map(t=>t.content),description:tags.filter(t=>t.name==='description').map(t=>t.content),title:decode(head.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]?.trim()??''),redirect:tags.some(t=>t['http-equiv']?.toLowerCase()==='refresh')};
+ return {canonicals:tags.filter(t=>t.rel==='canonical').map(t=>t.href),robots:tags.filter(t=>t.name==='robots').map(t=>t.content),description:tags.filter(t=>t.name==='description').map(t=>t.content),title:decodeHtml(head.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1]?.trim()??''),redirect:tags.some(t=>t['http-equiv']?.toLowerCase()==='refresh')};
 }
 export function audit({pages,eligibility,origin=ORIGIN,preview=true,legacyArticleSlugs=[],expectedRedirects=null}){
  const wanted=new Map(eligibility.map(x=>[canon(origin,x.path),x]));

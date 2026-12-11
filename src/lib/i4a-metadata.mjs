@@ -3,7 +3,7 @@ import {readFileSync,readdirSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {getRouteRecord} from './geographic-routes.mjs';
 import {getTemplateMarket,listTemplatePaths} from './template-market.mjs';
-import {listRecoveredCityPaths} from './recovered-city-shopping.mjs';
+import {listRecoveredNeighborhoodPaths} from './recovered-neighborhood-shopping.mjs';
 import {getNationalAdvertisedMarket,getStateMarket} from './commercial-market.mjs';
 import {supplementalLocalContext,getSupplementalExpansionFamily,expansionStateDirectory} from './supplemental-local.mjs';
 import {historicalEditorialGuide} from './historical-editorial-guides.mjs';
@@ -57,20 +57,25 @@ const staticPages={
 const blog=new Map();for(const file of readdirSync(resolve('src/content/blog')).filter(f=>f.endsWith('.md'))){const f=readFileSync(resolve('src/content/blog',file),'utf8').split('---')[1];const val=k=>f.match(new RegExp('^'+k+':\\s*(.+)$','m'))?.[1].trim().replace(/^['"]|['"]$/g,'');const t=val('title'),d=val('description');if(t&&d)blog.set('/blog/'+file.slice(0,-3),meta(t.replace(/\s+(?:in|for) 2027\b/g,'').replace(/2027 buyer's guide/g,'buyer’s guide').replace(/2027 guide/g,'buyer’s guide').replace(/\s{2,}/g,' ').trim(),d));}
 const categories={guides:['Internet Buying & Setup Guides','Find practical help choosing a provider, comparing plan prices and getting your home connected.'],comparisons:['Internet Provider & Technology Comparisons','Compare connection types, plan costs and speed needs before choosing your next home internet service.'],deals:['Internet Deals Articles & Savings Guides','Explore plan offers, ways to reduce your internet bill and questions to ask before ordering.'],moving:['Moving & Internet Setup Guides','Get ready for moving day with tips for ordering internet, scheduling setup and testing your new connection.'],technology:['Home Internet Technology Explained','Learn how different internet connections work and compare equipment, speeds and installation needs.'],tips:['Home Internet Tips & Troubleshooting','Get practical tips for Wi-Fi, household speed needs and making better use of your internet plan.'],news:['Internet Industry News & Updates','Read updates about broadband and home internet services.']};
 // Identical price-first title structure for every geographic market. Keep full geography when needed for uniqueness.
-const cityNames=new Map();
-for(const path of new Set([...listTemplatePaths('city'),...listRecoveredCityPaths()])){
+// Keep full city/state identity. For an overlong neighborhood title, omit the
+// parent city only when that neighborhood name is unique within its state.
+const neighborhoodNames=new Map();
+for(const path of new Set([...listTemplatePaths('neighborhood'),...listRecoveredNeighborhoodPaths()])){
  const r=getRouteRecord(path);if(!r?.name)continue;
- const key=r.name.toLowerCase(),states=cityNames.get(key)||new Set();states.add(r.state);cityNames.set(key,states);
+ const key=r.name.toLowerCase()+'|'+r.state;neighborhoodNames.set(key,(neighborhoodNames.get(key)??0)+1);
 }
-function localMeta(f,place,rows,{provider,zip,area}={}){
+function localMeta(f,place,rows,{provider,zip,area,neighborhood,state}={}){
  const h=strongest(provider?[provider]:rows,{local:true}),brand=provider?.name;
- const name=place.replace(/, [A-Z]{2}$/,'');
- const location=zip?`${place} (${zip})`:f==='city'&&cityNames.get(name.toLowerCase())?.size===1?name:place;
+ const location=zip?`${place} (${zip})`:place;
  const providerName=brand&&`${brand}${/internet|fiber|fios|starlink/i.test(brand)?'':' Internet'}`;
  const base=provider?`${providerName} in ${place}`:zip?`${zip} Internet Providers | ${place}`:area?`${place} Internet`:`${place} Internet Providers`;
- const compact=provider?`${brand} in ${place}`:zip?`${zip} Internet`: `${place} Internet`;
+ const conciseBrand=brand==='T-Mobile Home Internet'?'T-Mobile Home Internet':brand;
+ const compact=provider?`${conciseBrand} in ${place}`:zip?`${zip} Internet`:`${place} Internet`;
+ const alternatives=[];
+ if(area&&neighborhood&&state&&neighborhoodNames.get(neighborhood.toLowerCase()+'|'+state)===1)alternatives.push(`${neighborhood}, ${state} Internet`);
+ if(brand==='T-Mobile Home Internet')alternatives.push(`T-Mobile 5G in ${place}`);
  const lead=provider?`Shop ${providerName} in ${location}`:`Shop the best internet deals in ${location}`;
- return meta(priceTitle(base,h,{compact}),shoppingDescription(lead,h));
+ return meta(priceTitle(base,h,{compact,alternatives}),shoppingDescription(lead,h));
 }
 function providerMeta(p,deals=false){
  const h=strongest([p]),brand=`${p.name}${/internet|fiber|fios|starlink/i.test(p.name)?'':' Internet'}`;
@@ -95,7 +100,7 @@ function providerMeta(p,deals=false){
 }
 function comparisonMeta(names,path){
  const a=names[0],b=names[1];
- return meta(`${names.join(' vs. ')} | Plans, Prices & Speeds`,`Choosing between ${a} and ${b}? Compare monthly prices, download speeds and plan benefits before you switch.`);
+ const pair=names.join(' vs. ');const title=pair+' | Plans, Prices & Speeds';return meta(title.length<=65?title:pair+' | Plans & Prices',`Choosing between ${a} and ${b}? Compare monthly prices, download speeds and plan benefits before you switch.`);
 }
 const nationalOffers=offerRows(wired), low=nationalOffers[0], max=Math.max(...nationalOffers.filter(o=>!o.speedEvidence).map(o=>o.downloadMbps||0));
 const noContract=offerRows(wired.filter(p=>/no annual contract/i.test(p.contract||'')))[0];
@@ -302,7 +307,7 @@ export function internet4AllMetadata(input,fallback={}){
  }
  if(family==='cheap-state'){const state=expansionStateDirectory().find(x=>x.state===slug.toUpperCase()||x.name.toLowerCase().replace(/\s+/g,'-')===slug);const st=state?.name||label(slug),market=state?getStateMarket(state.state):null;const h=strongest((market?.providers??[]).map(p=>({...p,offers:p.offers.filter(o=>o.monthlyPrice>0&&o.monthlyPrice<=55)})),{local:true});return meta(priceTitle(`Cheap Internet in ${st}`,h),shoppingDescription(`Shop affordable internet deals in ${st}`,h));}
  const r=getRouteRecord(path);if(r&&['city','neighborhood','zip','state','provider-city','provider-state'].includes(family)){
-  const m=getTemplateMarket(path);if(m){const p=family.startsWith('provider-')?m.providers[0]:null;const place=family.endsWith('state')?label(slug):family==='neighborhood'?`${m.name}, ${getRouteRecord(r.parent)?.name||m.name}, ${r.state}`:`${m.name}, ${r.state}`;return localMeta(family,place,!family.startsWith('provider-')&&['city','neighborhood','zip'].includes(family)?[...m.providers,...getSupplementalMarket(m.zipCodes)]:m.providers,{provider:p,zip:family==='zip'?r.market:null,area:family==='neighborhood'});}
+  const m=getTemplateMarket(path);if(m){const p=family.startsWith('provider-')?m.providers[0]:null;const place=family.endsWith('state')?label(slug):family==='neighborhood'?`${m.name}, ${getRouteRecord(r.parent)?.name||m.name}, ${r.state}`:`${m.name}, ${r.state}`;return localMeta(family,place,!family.startsWith('provider-')&&['city','neighborhood','zip'].includes(family)?[...m.providers,...getSupplementalMarket(m.zipCodes)]:m.providers,{provider:p,zip:family==='zip'?r.market:null,area:family==='neighborhood',neighborhood:m.name,state:r.state});}
  }
  if((family==='provider'||family==='deals-provider')&&providers.has(slug)){const p=providers.get(slug);return providerMeta(p,family==='deals-provider');}
  if(family==='comparison'||family==='historical-comparison'){const h=historicalEditorialGuide(path),names=h?h.options.map(o=>o.name):r.identity.split('|').map(x=>providers.get(x==='verizon'?'verizon-fios':x==='t-mobile-fiber'?'tmobile-fiber':x)?.name||label(x));return comparisonMeta(names,path);}

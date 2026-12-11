@@ -28,11 +28,15 @@ export function shoppingDescription(lead,h,{order=true,limit=155,comma=true}={})
  if(result.length>limit&&items.includes('unlimited data'))result=make(items.filter(x=>x!=='unlimited data'));
  if(result.length>limit&&result.includes('special savings for new customers'))result=result.replace('special savings for new customers','new-customer savings');
  if(result.length>limit&&end)result=result.slice(0,-end.length);
+ // Drop optional hooks rather than cutting words or geographic identity.
+ if(result.length>limit)result=lead+(h.max?' with speeds up to '+speed(h.max):'')+'.';
+ if(result.length>limit)result=lead+'.';
  return result;
 }
-export function priceTitle(base,h,{compact=base,limit=65}={}){
+export function priceTitle(base,h,{compact=base,alternatives=[],limit=65}={}){
  const full=base+' | '+h.text;if(full.length<=limit)return full;
  const short=base+' | '+(h.entry?'From '+dollars(h.entry.monthlyPrice):'Plans & Deals');
  if(short.length<=limit)return short;
- return compact+' | '+(h.entry?'From '+dollars(h.entry.monthlyPrice):'Plans & Deals');
+ const tail=' | '+(h.entry?'From '+dollars(h.entry.monthlyPrice):'Plans & Deals');
+ const candidates=[compact,...alternatives].map(x=>x+tail);return candidates.find(t=>t.length<=limit)??candidates.reduce((a,b)=>b.length<a.length?b:a);
 }
