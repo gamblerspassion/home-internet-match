@@ -16,7 +16,9 @@ const topProviders = partners;
 const entryOffers=partners.flatMap(p=>p.offers).filter(o=>Number.isFinite(o.monthlyPrice)&&o.monthlyPrice>0).sort((a,b)=>a.monthlyPrice-b.monthlyPrice);
 const gigOffer=entryOffers.find(o=>o.technology==='fiber'&&o.downloadMbps===1000);
 const displayMonthly=(n:number)=>'$'+n.toFixed(2).replace(/\.00$/,'')+'/mo';
-const heroLogos = [...partners,...supplemental];
+// Homepage merchandising only: keep Internet Air in the full catalog and ZIP search.
+const featuredProviders = [...topProviders,...sortSupplementalPartners(supplemental)].filter(p=>p.slug!=='att-air');
+const heroLogos = featuredProviders;
 const allStates=homeStateDirectory(stateNames);
 const network=homeNetworkSnapshot();
 
@@ -100,7 +102,7 @@ const faqs = [
         <p class="section-subtitle" style="max-width: 550px;">Compare partner plans and prices. Service and offer eligibility vary by address.</p>
       </div>
       <div class="him-home-provider-grid">
-        {[...topProviders,...sortSupplementalPartners(supplemental)].map((p)=><div class="him-home-provider-item"><ProviderCard marketProvider={p}/></div>)}
+        {featuredProviders.map((p)=><div class="him-home-provider-item"><ProviderCard marketProvider={p}/></div>)}
       </div>
       <p class="him-provider-note">Compare wired, wireless and satellite options. Shop Starlink directly. We may earn compensation on qualifying orders, which may influence featured placement. <a href="/methodology/">How we compare</a>.</p>
       <div class="text-center" style="margin-top: var(--space-xl);">
@@ -410,3 +412,16 @@ const faqs = [
 
 <style>.home-network-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:1rem;margin-block:1rem}.home-network-grid a{display:block;padding:1rem;text-decoration:none;color:inherit}.home-network-grid strong{font-size:clamp(1.4rem,3vw,2rem);color:var(--brand-blue)}.home-network-grid h3{margin:.4rem 0}.home-network-grid p{margin:.5rem 0;color:var(--text-secondary)}.home-network-grid span{color:var(--brand-blue);font-weight:700}</style>
 
+
+<style is:global>
+/* Viasat's source artwork includes transparent margins. Enlarge its visible
+   wordmark without changing the card's grid, dimensions, or other logos. */
+body#i4a-marketplace[data-him-home] .him-home-provider-grid [data-provider-slug="viasat"] .pc-logo-link img:not([hidden]) {
+  transform:translateX(-6px) scale(1.6)!important;
+  transform-origin:left center;
+}
+body#i4a-marketplace[data-him-home] .hero-logo-chip img[src="/viasat-logo.webp"] {
+  transform:scale(1.2);
+  transform-origin:center;
+}
+</style>
