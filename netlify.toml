@@ -8,3 +8,7 @@
   NODE_OPTIONS = "--max-old-space-size=4096"
   I4A_RELEASE_AUTHORIZED = "false"
   HIM_ORDER_SUBMISSION_ENABLED = "false"
+
+# IndexNow submits only after successful production publication.
+[[plugins]]
+  package = "./plugins/indexnow"
