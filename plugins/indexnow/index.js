@@ -92,20 +92,32 @@ async function onSuccess({utils}){
   }
   const pending=diff(prior,current);
   await saveLedger(m.deployId,prior,'ready',previous?.deployId);
-  for(const urls of batches(pending)){
+  // First release: establish key validation with one real sitemap URL before bulk POSTs.
+  const first=Object.keys(prior).length===0&&pending.length ? (pending.includes(origin+'/')?origin+'/':pending[0]) : null;
+  const groups=first?[[first],...batches(pending.filter(u=>u!==first))]:batches(pending);
+  const trace=async(status,http=0,batch=0)=>{
+   // Read-only release-marker probe records aggregate receipt state in site traffic logs.
+   // No credentials or submitted URL list are included.
+   try{await get(markerURL()+'?deploy='+m.deployId+'&indexnow_status='+status+'&indexnow_http='+http+'&indexnow_batch='+batch+'&indexnow_received='+accepted+'&indexnow_total='+Object.keys(current).length)}catch(e){log('Receipt trace unavailable: '+e.message)}
+  };
+  for(const urls of groups){
    await verifyLive(m);
    await saveLedger(m.deployId,prior,'submitting',previous?.deployId,urls);
    posting=true;
    const r=await fetch('https://api.indexnow.org/indexnow',{method:'POST',headers:{'content-type':'application/json; charset=utf-8'},body:JSON.stringify({host,key,urlList:urls}),signal:AbortSignal.timeout(30000)});
    if(![200,202].includes(r.status)){
     posting=false;await saveLedger(m.deployId,prior,'retryable',previous?.deployId);
+    await trace('rejected',r.status,urls.length);
     throw Error('HTTP '+r.status+' after '+accepted+' URLs received; stopped. '+(await r.text()).slice(0,1000))
    }
    for(const u of urls){if(Object.hasOwn(current,u))prior[u]=current[u];else delete prior[u]}
    await saveLedger(m.deployId,prior,'ready',previous?.deployId);
    posting=false;accepted+=urls.length;log('HTTP '+r.status+' for '+urls.length+' URLs (receipt only)');
+   await trace('received',r.status,urls.length);
+   if(first&&accepted===1&&r.status===202&&groups.length>1)await new Promise(resolve=>setTimeout(resolve,15000));
   }
   await saveLedger(m.deployId,prior,'complete',previous?.deployId);
+  await trace('complete');
   utils.status.show({title:'IndexNow',summary:accepted+' URLs notified; '+Object.keys(current).length+' current sitemap URLs'});
  }catch(e){
   // If a request timed out or its receipt could not be persisted, its acceptance
